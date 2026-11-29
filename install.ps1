@@ -56,8 +56,8 @@ if ($rootOk) {
   Info "dr-claw 目录：$InstallDir"
 } else {
   $InstallDir = ""
-  Write-Host "[install] 没找到 dr-claw-离线版：插件本体照装，但技能与 agent 执行暂时不可用。" -ForegroundColor Yellow
-  Write-Host "[install]   补上就重跑一次：-InstallDir ""<解压路径>\dr-claw-离线版""" -ForegroundColor Yellow
+    Write-Host "[install] 技能库随插件自带，无需 dr-claw 即可使用知识库与流水线。" -ForegroundColor Green
+    Write-Host "[install] 只有 paper_claw_ask（交 dr-claw agent 执行）需要本机引擎；有的话重跑一次：-InstallDir ""<解压路径>\dr-claw-离线版""" -ForegroundColor DarkGray
 }
 
 if (-not (Test-Path $ProfileDir)) { Fail "DSH profile 不存在：$ProfileDir" }
@@ -250,9 +250,9 @@ Write-Host ""
 Write-Host "完成。重启 DeepSeek Harness 后生效：" -ForegroundColor Green
 Write-Host "  · 10 个工具：status / skills / skill / progress / knowledge / advisor / image / pipeline / ask / launch"
 if ($rootOk) {
-  Write-Host "  · dr-claw 引擎技能进入技能目录，面板「知识库」可按中文意图检索"
+    Write-Host "  · 技能库随插件分发，已链接进 DSH 技能目录，面板「知识库」可按中文意图检索"
 } else {
-  Write-Host "  · 还没接 dr-claw-离线版：技能库为空，只装了插件本体和面板" -ForegroundColor Yellow
+    Write-Host "  · 未接 dr-claw 引擎：paper_claw_ask 不可用，其余功能不受影响" -ForegroundColor DarkGray
 }
 Write-Host "  · 面板「模型编队」把四个角色指到 provider 后，「流水线」页可一键跑 文献→选题→实验→写作→审稿"
 Write-Host "  · 在对话里 @paper-claw 说「把这个项目走一遍全流程」，模型会调 paper_claw_pipeline 在后台跑"

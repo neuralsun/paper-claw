@@ -1,0 +1,5161 @@
+{
+  "generatedAt": "2026-03-24T17:51:17.721Z",
+  "schema": "skills-taxonomy-v2",
+  "totalSkills": 121,
+  "skills": [
+    {
+      "name": "academic-researcher",
+      "primaryIntent": "research",
+      "intents": [
+        "research",
+        "writing"
+      ],
+      "capabilities": [
+        "search-retrieval"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "academic-researcher",
+        "survey",
+        "search-retrieval",
+        "cs-ai",
+        "academic",
+        "researcher",
+        "research",
+        "assistant",
+        "literature",
+        "reviews",
+        "paper",
+        "analysis"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Academic research assistant for literature reviews, paper analysis, and scholarly writing. Use when: reviewing academic papers, conducting literature reviews, writing research summaries, analyzing methodologies, formatting citations, or wh...",
+      "legacy": {
+        "dirPath": "academic-researcher",
+        "skillFile": "skills/academic-researcher/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Survey",
+        "domain": "cs"
+      },
+      "owner": "awesome-llm-apps",
+      "relatedSkills": [
+        "gemini-deep-research",
+        "inno-code-survey"
+      ]
+    },
+    {
+      "name": "init-analysis",
+      "primaryIntent": "data",
+      "intents": [
+        "data",
+        "evaluation"
+      ],
+      "capabilities": [
+        "data-processing",
+        "visualization-reporting"
+      ],
+      "domains": [
+        "bioinformatics"
+      ],
+      "keywords": [
+        "init-analysis",
+        "bioinformatics init analysis",
+        "data-processing",
+        "visualization-reporting",
+        "bioinformatics",
+        "init",
+        "analysis",
+        "this",
+        "should",
+        "be",
+        "used",
+        "when"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "This skill should be used when the user asks to \"run initial analysis\", \"analyze single-cell data\", \"QC my data\", \"run bioinformatics pipeline\", \"generate analysis report\", \"explore my dataset\", \"do exploratory data analysis\", \"initial dat...",
+      "legacy": {
+        "dirPath": "bioinformatics-init-analysis/skills/init-analysis",
+        "skillFile": "skills/bioinformatics-init-analysis/skills/init-analysis/SKILL.md",
+        "topLevelGroup": "Bioinformatics Init Analysis",
+        "collection": "Bioinformatics Init Analysis",
+        "domain": "Data"
+      },
+      "relatedSkills": [
+        "dataset-discovery",
+        "inno-prepare-resources",
+        "biorxiv-database",
+        "huggingface-tokenizers"
+      ]
+    },
+    {
+      "name": "biorxiv-database",
+      "primaryIntent": "research",
+      "intents": [
+        "research",
+        "data"
+      ],
+      "capabilities": [
+        "search-retrieval",
+        "data-processing"
+      ],
+      "domains": [
+        "bioinformatics"
+      ],
+      "keywords": [
+        "biorxiv-database",
+        "resource prep",
+        "search-retrieval",
+        "data-processing",
+        "bioinformatics",
+        "biorxiv",
+        "database",
+        "efficient",
+        "search",
+        "tool",
+        "preprint",
+        "server"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Efficient database search tool for bioRxiv preprint server. Use this skill when searching for life sciences preprints by keywords, authors, date ranges, or categories, retrieving paper metadata, downloading PDFs, or conducting literature r...",
+      "legacy": {
+        "dirPath": "biorxiv-database",
+        "skillFile": "skills/biorxiv-database/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Resource Prep",
+        "domain": "q-bio"
+      },
+      "relatedSkills": [
+        "dataset-discovery",
+        "academic-researcher",
+        "gemini-deep-research",
+        "inno-code-survey"
+      ]
+    },
+    {
+      "name": "nemo-curator",
+      "primaryIntent": "data",
+      "intents": [
+        "data",
+        "experiment"
+      ],
+      "capabilities": [
+        "data-processing",
+        "training-tuning",
+        "multimodal"
+      ],
+      "domains": [
+        "cs-ai",
+        "vision",
+        "nlp"
+      ],
+      "keywords": [
+        "data processing",
+        "nemo curator",
+        "data curation",
+        "gpu acceleration",
+        "deduplication",
+        "quality filtering",
+        "nvidia",
+        "rapids",
+        "pii redaction",
+        "multimodal",
+        "llm training data",
+        "nemo-curator"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "GPU-accelerated data curation for LLM training. Supports text/image/video/audio. Features fuzzy deduplication (16× faster), quality filtering (30+ heuristics), semantic deduplication, PII redaction, NSFW detection. Scales across GPUs with...",
+      "legacy": {
+        "dirPath": "data-processing/nemo-curator",
+        "skillFile": "skills/data-processing/nemo-curator/SKILL.md",
+        "topLevelGroup": "Data Processing",
+        "collection": "Data & Applications",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "ray-data",
+        "huggingface-tokenizers",
+        "llava"
+      ]
+    },
+    {
+      "name": "ray-data",
+      "primaryIntent": "data",
+      "intents": [
+        "data",
+        "experiment"
+      ],
+      "capabilities": [
+        "data-processing",
+        "training-tuning",
+        "inference-serving"
+      ],
+      "domains": [
+        "cs-ai",
+        "data-engineering"
+      ],
+      "keywords": [
+        "data processing",
+        "ray data",
+        "distributed computing",
+        "ml pipelines",
+        "batch inference",
+        "etl",
+        "scalable",
+        "ray",
+        "pytorch",
+        "tensorflow",
+        "ray-data",
+        "data & applications"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Scalable data processing for ML workloads. Streaming execution across CPU/GPU, supports Parquet/CSV/JSON/images. Integrates with Ray Train, PyTorch, TensorFlow. Scales from single machine to 100s of nodes. Use for batch inference, data pre...",
+      "legacy": {
+        "dirPath": "data-processing/ray-data",
+        "skillFile": "skills/data-processing/ray-data/SKILL.md",
+        "topLevelGroup": "Data Processing",
+        "collection": "Data & Applications",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "nemo-curator",
+        "huggingface-tokenizers",
+        "dataset-discovery"
+      ]
+    },
+    {
+      "name": "dataset-discovery",
+      "primaryIntent": "data",
+      "intents": [
+        "data",
+        "research"
+      ],
+      "capabilities": [
+        "search-retrieval",
+        "data-processing"
+      ],
+      "domains": [
+        "data-engineering"
+      ],
+      "keywords": [
+        "dataset-discovery",
+        "resource prep",
+        "search-retrieval",
+        "data-processing",
+        "data-engineering",
+        "dataset",
+        "discovery",
+        "multi",
+        "source",
+        "ml",
+        "search",
+        "huggingface"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "Multi-source ML dataset discovery. Search HuggingFace Hub, OpenML, GitHub, and paper cross-references for datasets relevant to a research task. Use when asked to \"find datasets for\", \"search ML datasets\", \"what datasets exist for\", or \"dis...",
+      "legacy": {
+        "dirPath": "dataset-discovery",
+        "skillFile": "skills/dataset-discovery/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Resource Prep",
+        "domain": "Data"
+      },
+      "relatedSkills": [
+        "biorxiv-database",
+        "inno-prepare-resources",
+        "ray-data",
+        "faiss"
+      ]
+    },
+    {
+      "name": "huggingface-accelerate",
+      "primaryIntent": "training",
+      "intents": [
+        "training",
+        "experiment"
+      ],
+      "capabilities": [
+        "training-tuning",
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "distributed training",
+        "huggingface",
+        "accelerate",
+        "deepspeed",
+        "fsdp",
+        "mixed precision",
+        "pytorch",
+        "ddp",
+        "unified api",
+        "simple",
+        "huggingface-accelerate",
+        "training-tuning"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Simplest distributed training API. 4 lines to add distributed support to any PyTorch script. Unified API for DeepSpeed/FSDP/Megatron/DDP. Automatic device placement, mixed precision (FP16/BF16/FP8). Interactive config, single launch comman...",
+      "legacy": {
+        "dirPath": "distributed-training/accelerate",
+        "skillFile": "skills/distributed-training/accelerate/SKILL.md",
+        "topLevelGroup": "Distributed Training",
+        "collection": "Distributed Training",
+        "domain": "General"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "pytorch-fsdp2"
+      ]
+    },
+    {
+      "name": "pytorch-fsdp2",
+      "primaryIntent": "training",
+      "intents": [
+        "training",
+        "experiment"
+      ],
+      "capabilities": [
+        "training-tuning",
+        "infrastructure-ops",
+        "data-processing"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "pytorch",
+        "fsdp2",
+        "fully sharded data parallel",
+        "distributed training",
+        "dtensor",
+        "device mesh",
+        "sharded checkpointing",
+        "mixed precision",
+        "offload",
+        "torch distributed",
+        "pytorch-fsdp2",
+        "training & tuning"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Adds PyTorch FSDP2 (fully_shard) to training scripts with correct init, sharding, mixed precision/offload config, and distributed checkpointing. Use when models exceed single-GPU memory or when you need DTensor-based sharding with DeviceMe...",
+      "legacy": {
+        "dirPath": "distributed-training/pytorch-fsdp2",
+        "skillFile": "skills/distributed-training/pytorch-fsdp2/SKILL.md",
+        "topLevelGroup": "Distributed Training",
+        "collection": "Training & Tuning",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "huggingface-accelerate",
+        "peft-fine-tuning"
+      ]
+    },
+    {
+      "name": "knowledge-distillation",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "training"
+      ],
+      "capabilities": [
+        "training-tuning",
+        "inference-serving"
+      ],
+      "domains": [
+        "cs-ai",
+        "nlp"
+      ],
+      "keywords": [
+        "emerging techniques",
+        "knowledge distillation",
+        "model compression",
+        "teacher-student",
+        "minillm",
+        "reverse kld",
+        "soft targets",
+        "temperature scaling",
+        "logit distillation",
+        "model transfer",
+        "knowledge-distillation",
+        "model & research"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Compress large language models using knowledge distillation from teacher to student models. Use when deploying smaller models with retained performance, transferring GPT-4 capabilities to open-source models, or reducing inference costs. Co...",
+      "legacy": {
+        "dirPath": "emerging-techniques/knowledge-distillation",
+        "skillFile": "skills/emerging-techniques/knowledge-distillation/SKILL.md",
+        "topLevelGroup": "Emerging Techniques",
+        "collection": "Model & Research",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "model-pruning",
+        "mamba-architecture",
+        "speculative-decoding",
+        "pytorch-fsdp2"
+      ]
+    },
+    {
+      "name": "long-context",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "training"
+      ],
+      "capabilities": [
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "emerging techniques",
+        "long context",
+        "rope",
+        "yarn",
+        "alibi",
+        "position interpolation",
+        "extended context",
+        "rotary embeddings",
+        "attention bias",
+        "context extension",
+        "positional encoding",
+        "long-context"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Extend context windows of transformer models using RoPE, YaRN, ALiBi, and position interpolation techniques. Use when processing long documents (32k-128k+ tokens), extending pre-trained models beyond original context limits, or implementin...",
+      "legacy": {
+        "dirPath": "emerging-techniques/long-context",
+        "skillFile": "skills/emerging-techniques/long-context/SKILL.md",
+        "topLevelGroup": "Emerging Techniques",
+        "collection": "Model & Research",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "knowledge-distillation",
+        "model-merging",
+        "model-pruning",
+        "moe-training"
+      ]
+    },
+    {
+      "name": "model-merging",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "training"
+      ],
+      "capabilities": [
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "emerging techniques",
+        "model merging",
+        "mergekit",
+        "slerp",
+        "ties",
+        "dare",
+        "task arithmetic",
+        "model fusion",
+        "no retraining",
+        "multi-capability",
+        "arcee ai",
+        "model-merging"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Merge multiple fine-tuned models using mergekit to combine capabilities without retraining. Use when creating specialized models by blending domain-specific expertise (math + coding + chat), improving performance beyond single models, or e...",
+      "legacy": {
+        "dirPath": "emerging-techniques/model-merging",
+        "skillFile": "skills/emerging-techniques/model-merging/SKILL.md",
+        "topLevelGroup": "Emerging Techniques",
+        "collection": "Model & Research",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "knowledge-distillation",
+        "long-context",
+        "model-pruning",
+        "moe-training"
+      ]
+    },
+    {
+      "name": "model-pruning",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "training"
+      ],
+      "capabilities": [
+        "training-tuning",
+        "inference-serving"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "emerging techniques",
+        "model pruning",
+        "wanda",
+        "sparsegpt",
+        "sparsity",
+        "model compression",
+        "n:m sparsity",
+        "one-shot pruning",
+        "structured pruning",
+        "unstructured pruning",
+        "fast inference",
+        "model-pruning"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Reduce LLM size and accelerate inference using pruning techniques like Wanda and SparseGPT. Use when compressing models without retraining, achieving 50% sparsity with minimal accuracy loss, or enabling faster inference on hardware acceler...",
+      "legacy": {
+        "dirPath": "emerging-techniques/model-pruning",
+        "skillFile": "skills/emerging-techniques/model-pruning/SKILL.md",
+        "topLevelGroup": "Emerging Techniques",
+        "collection": "Model & Research",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "knowledge-distillation",
+        "speculative-decoding",
+        "mamba-architecture",
+        "long-context"
+      ]
+    },
+    {
+      "name": "moe-training",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "training"
+      ],
+      "capabilities": [
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "emerging techniques",
+        "moe",
+        "mixture of experts",
+        "sparse models",
+        "deepspeed",
+        "expert parallelism",
+        "mixtral",
+        "deepseek",
+        "routing",
+        "load balancing",
+        "efficient training",
+        "moe-training"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Train Mixture of Experts (MoE) models using DeepSpeed or HuggingFace. Use when training large-scale models with limited compute (5× cost reduction vs dense models), implementing sparse architectures like Mixtral 8x7B or DeepSeek-V3, or sca...",
+      "legacy": {
+        "dirPath": "emerging-techniques/moe-training",
+        "skillFile": "skills/emerging-techniques/moe-training/SKILL.md",
+        "topLevelGroup": "Emerging Techniques",
+        "collection": "Model & Research",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "knowledge-distillation",
+        "long-context",
+        "model-merging",
+        "model-pruning"
+      ]
+    },
+    {
+      "name": "speculative-decoding",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "training"
+      ],
+      "capabilities": [
+        "training-tuning",
+        "inference-serving"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "emerging techniques",
+        "speculative decoding",
+        "medusa",
+        "lookahead decoding",
+        "fast inference",
+        "draft models",
+        "tree attention",
+        "parallel generation",
+        "latency reduction",
+        "inference optimization",
+        "speculative-decoding",
+        "model & research"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Accelerate LLM inference using speculative decoding, Medusa multiple heads, and lookahead decoding techniques. Use when optimizing inference speed (1.5-3.6× speedup), reducing latency for real-time applications, or deploying models with li...",
+      "legacy": {
+        "dirPath": "emerging-techniques/speculative-decoding",
+        "skillFile": "skills/emerging-techniques/speculative-decoding/SKILL.md",
+        "topLevelGroup": "Emerging Techniques",
+        "collection": "Model & Research",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "knowledge-distillation",
+        "model-pruning",
+        "mamba-architecture",
+        "long-context"
+      ]
+    },
+    {
+      "name": "evaluating-code-models",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "experiment"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "cs-ai",
+        "nlp"
+      ],
+      "keywords": [
+        "evaluation",
+        "code generation",
+        "humaneval",
+        "mbpp",
+        "multipl-e",
+        "pass@k",
+        "bigcode",
+        "benchmarking",
+        "code models",
+        "evaluating-code-models",
+        "bigcode-evaluation-harness",
+        "evaluation-benchmarking"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Evaluates code generation models across HumanEval, MBPP, MultiPL-E, and 15+ benchmarks with pass@k metrics. Use when benchmarking code models, comparing coding abilities, testing multi-language support, or measuring code generation quality...",
+      "legacy": {
+        "dirPath": "evaluation/bigcode-evaluation-harness",
+        "skillFile": "skills/evaluation/bigcode-evaluation-harness/SKILL.md",
+        "topLevelGroup": "Evaluation",
+        "collection": "Evaluation",
+        "domain": "NLP"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "evaluating-llms-harness"
+      ]
+    },
+    {
+      "name": "evaluating-llms-harness",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "experiment"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking",
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai",
+        "nlp"
+      ],
+      "keywords": [
+        "evaluation",
+        "lm evaluation harness",
+        "benchmarking",
+        "mmlu",
+        "humaneval",
+        "gsm8k",
+        "eleutherai",
+        "model quality",
+        "academic benchmarks",
+        "industry standard",
+        "evaluating-llms-harness",
+        "lm-evaluation-harness"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Evaluates LLMs across 60+ academic benchmarks (MMLU, HumanEval, GSM8K, TruthfulQA, HellaSwag). Use when benchmarking model quality, comparing models, reporting academic results, or tracking training progress. Industry standard used by Eleu...",
+      "legacy": {
+        "dirPath": "evaluation/lm-evaluation-harness",
+        "skillFile": "skills/evaluation/lm-evaluation-harness/SKILL.md",
+        "topLevelGroup": "Evaluation",
+        "collection": "Evaluation",
+        "domain": "NLP"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "evaluating-code-models",
+        "tensorboard",
+        "weights-and-biases"
+      ]
+    },
+    {
+      "name": "axolotl",
+      "primaryIntent": "training",
+      "intents": [
+        "training",
+        "experiment"
+      ],
+      "capabilities": [
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "fine-tuning",
+        "axolotl",
+        "llm",
+        "lora",
+        "qlora",
+        "dpo",
+        "kto",
+        "orpo",
+        "grpo",
+        "yaml",
+        "huggingface",
+        "deepspeed"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Expert guidance for fine-tuning LLMs with Axolotl - YAML configs, 100+ models, LoRA/QLoRA, DPO/KTO/ORPO/GRPO, multimodal support",
+      "legacy": {
+        "dirPath": "fine-tuning/axolotl",
+        "skillFile": "skills/fine-tuning/axolotl/SKILL.md",
+        "topLevelGroup": "Fine-Tuning",
+        "collection": "Training & Tuning",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "peft-fine-tuning",
+        "huggingface-accelerate"
+      ]
+    },
+    {
+      "name": "peft-fine-tuning",
+      "primaryIntent": "training",
+      "intents": [
+        "training",
+        "experiment"
+      ],
+      "capabilities": [
+        "training-tuning",
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai",
+        "nlp"
+      ],
+      "keywords": [
+        "fine-tuning",
+        "peft",
+        "lora",
+        "qlora",
+        "parameter-efficient",
+        "adapters",
+        "low-rank",
+        "memory optimization",
+        "multi-adapter",
+        "peft-fine-tuning",
+        "training-tuning",
+        "infrastructure-ops"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Parameter-efficient fine-tuning for LLMs using LoRA, QLoRA, and 25+ methods. Use when fine-tuning large models (7B-70B) with limited GPU memory, when you need to train <1% of parameters with minimal accuracy loss, or for multi-adapter serv...",
+      "legacy": {
+        "dirPath": "fine-tuning/peft",
+        "skillFile": "skills/fine-tuning/peft/SKILL.md",
+        "topLevelGroup": "Fine-Tuning",
+        "collection": "Fine-Tuning",
+        "domain": "NLP"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "axolotl",
+        "huggingface-accelerate",
+        "openrlhf-training"
+      ]
+    },
+    {
+      "name": "gemini-deep-research",
+      "primaryIntent": "research",
+      "intents": [
+        "research"
+      ],
+      "capabilities": [
+        "search-retrieval",
+        "agent-workflow"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "gemini-deep-research",
+        "survey",
+        "search-retrieval",
+        "agent-workflow",
+        "gemini",
+        "deep",
+        "research",
+        "perform",
+        "multi",
+        "source",
+        "google",
+        "agent"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Perform deep, multi-source research using Google Gemini's Deep Research Agent. Use this skill whenever the user asks for comprehensive research, literature reviews, competitive analysis, market research, technology surveys, or any investig...",
+      "legacy": {
+        "dirPath": "gemini-deep-research",
+        "skillFile": "skills/gemini-deep-research/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Survey",
+        "domain": "General"
+      },
+      "owner": "clawdbot",
+      "relatedSkills": [
+        "inno-deep-research",
+        "inno-code-survey",
+        "inno-pipeline-planner"
+      ]
+    },
+    {
+      "name": "serving-llms-vllm",
+      "primaryIntent": "deployment",
+      "intents": [
+        "deployment",
+        "evaluation"
+      ],
+      "capabilities": [
+        "inference-serving",
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai",
+        "nlp"
+      ],
+      "keywords": [
+        "vllm",
+        "inference serving",
+        "pagedattention",
+        "continuous batching",
+        "high throughput",
+        "production",
+        "openai api",
+        "quantization",
+        "tensor parallelism",
+        "serving-llms-vllm",
+        "inference-serving",
+        "infrastructure-ops"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Serves LLMs with high throughput using vLLM's PagedAttention and continuous batching. Use when deploying production LLM APIs, optimizing inference latency/throughput, or serving models with limited GPU memory. Supports OpenAI-compatible en...",
+      "legacy": {
+        "dirPath": "inference-serving/vllm",
+        "skillFile": "skills/inference-serving/vllm/SKILL.md",
+        "topLevelGroup": "Inference Serving",
+        "collection": "Inference Serving",
+        "domain": "NLP"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "quantizing-models-bitsandbytes"
+      ]
+    },
+    {
+      "name": "skypilot-multi-cloud-orchestration",
+      "primaryIntent": "deployment",
+      "intents": [
+        "deployment"
+      ],
+      "capabilities": [
+        "infrastructure-ops",
+        "training-tuning"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "infrastructure",
+        "multi-cloud",
+        "orchestration",
+        "gpu",
+        "cost optimization",
+        "skypilot",
+        "skypilot-multi-cloud-orchestration",
+        "infrastructure-ops",
+        "training-tuning",
+        "multi",
+        "cloud",
+        "ml"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Multi-cloud orchestration for ML workloads with automatic cost optimization. Use when you need to run training or batch jobs across multiple clouds, leverage spot instances with auto-recovery, or optimize GPU costs across providers.",
+      "legacy": {
+        "dirPath": "infrastructure/skypilot",
+        "skillFile": "skills/infrastructure/skypilot/SKILL.md",
+        "topLevelGroup": "Infrastructure",
+        "collection": "Infrastructure",
+        "domain": "General"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "optimizing-attention-flash",
+        "quantizing-models-bitsandbytes"
+      ]
+    },
+    {
+      "name": "inno-code-survey",
+      "primaryIntent": "research",
+      "intents": [
+        "research"
+      ],
+      "capabilities": [
+        "search-retrieval"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "inno-code-survey",
+        "survey",
+        "search-retrieval",
+        "inno",
+        "code",
+        "acquires",
+        "missing",
+        "repositories",
+        "selected",
+        "idea",
+        "phase",
+        "conducts"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "Acquires missing code repositories for the selected idea (Phase A) and conducts comprehensive code survey mapping academic concepts to implementations (Phase B). Outputs acquired_code_repos, updated_prepare_res, and model_survey for downst...",
+      "legacy": {
+        "dirPath": "inno-code-survey",
+        "skillFile": "skills/inno-code-survey/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Survey",
+        "domain": "General"
+      },
+      "relatedSkills": [
+        "inno-deep-research",
+        "gemini-deep-research",
+        "academic-researcher",
+        "biorxiv-database"
+      ]
+    },
+    {
+      "name": "inno-deep-research",
+      "primaryIntent": "research",
+      "intents": [
+        "research"
+      ],
+      "capabilities": [
+        "search-retrieval"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "inno-deep-research",
+        "survey",
+        "search-retrieval",
+        "inno",
+        "deep",
+        "research",
+        "comprehensive",
+        "assistant",
+        "that",
+        "synthesizes",
+        "information",
+        "from"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "Comprehensive research assistant that synthesizes information from multiple sources with citations. Use when: conducting in-depth research, gathering sources, writing research summaries, analyzing topics from multiple perspectives, or when...",
+      "legacy": {
+        "dirPath": "inno-deep-research",
+        "skillFile": "skills/inno-deep-research/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Survey",
+        "domain": "General"
+      },
+      "owner": "awesome-llm-apps",
+      "relatedSkills": [
+        "gemini-deep-research",
+        "inno-code-survey",
+        "academic-researcher"
+      ]
+    },
+    {
+      "name": "inno-experiment-analysis",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "experiment"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "research",
+        "analysis",
+        "statistics",
+        "visualization",
+        "paper writing",
+        "inno-experiment-analysis",
+        "evaluation-benchmarking",
+        "inno",
+        "experiment",
+        "this",
+        "should",
+        "be"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "This skill should be used when the user asks to \"analyze experimental results\", \"generate results section\", \"statistical analysis of experiments\", \"compare model performance\", \"create results visualization\", or mentions connecting experime...",
+      "legacy": {
+        "dirPath": "inno-experiment-analysis",
+        "skillFile": "skills/inno-experiment-analysis/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Analysis",
+        "domain": "General"
+      },
+      "relatedSkills": [
+        "inno-reference-audit",
+        "tensorboard",
+        "evaluating-code-models",
+        "evaluating-llms-harness"
+      ]
+    },
+    {
+      "name": "inno-experiment-dev",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment"
+      ],
+      "capabilities": [
+        "research-planning"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "inno-experiment-dev",
+        "experiment dev",
+        "research-planning",
+        "inno",
+        "experiment",
+        "dev",
+        "creates",
+        "implementation",
+        "plan",
+        "writes",
+        "project",
+        "code"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "Creates implementation plan, writes project code with judge feedback loop, and submits final experiment run. Use after code-survey in both Idea and Plan branches.",
+      "legacy": {
+        "dirPath": "inno-experiment-dev",
+        "skillFile": "skills/inno-experiment-dev/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Experiment Dev",
+        "domain": "General"
+      },
+      "relatedSkills": [
+        "inno-pipeline-planner",
+        "mamba-architecture",
+        "inno-grant-proposal",
+        "inno-idea-eval"
+      ]
+    },
+    {
+      "name": "inno-figure-gen",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "visualization-reporting"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "inno-figure-gen",
+        "paper writing",
+        "visualization-reporting",
+        "inno",
+        "figure",
+        "gen",
+        "generate",
+        "edit",
+        "images",
+        "gemini",
+        "image",
+        "models"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "Generate/edit images with Gemini image models (default: gemini-3.1-flash-image-preview). Use for image create/modify requests incl. edits. Supports text-to-image + image-to-image; 1K/2K/4K; use --input-image. Use --model to select a differ...",
+      "legacy": {
+        "dirPath": "inno-figure-gen",
+        "skillFile": "skills/inno-figure-gen/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Paper Writing",
+        "domain": "Vision"
+      },
+      "relatedSkills": [
+        "inno-humanizer",
+        "ml-paper-writing",
+        "inno-grant-proposal",
+        "inno-rclone-to-overleaf"
+      ]
+    },
+    {
+      "name": "inno-grant-proposal",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing",
+        "research"
+      ],
+      "capabilities": [
+        "visualization-reporting",
+        "research-planning"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "inno-grant-proposal",
+        "grant writing",
+        "visualization-reporting",
+        "research-planning",
+        "inno",
+        "grant",
+        "proposal",
+        "help",
+        "professors",
+        "researchers",
+        "write",
+        "revise"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "Help professors and researchers write, revise, adapt, and polish grant proposals for US agencies (NSF, NIH, DOE, DARPA, NASA) and Chinese agencies (NSFC 国自然). Use this skill whenever the user mentions grants, proposals, funding application...",
+      "legacy": {
+        "dirPath": "inno-grant-proposal",
+        "skillFile": "skills/inno-grant-proposal/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Grant Writing",
+        "domain": "general"
+      },
+      "relatedSkills": [
+        "ml-paper-writing",
+        "scientific-writing",
+        "inno-figure-gen",
+        "inno-humanizer"
+      ]
+    },
+    {
+      "name": "inno-humanizer",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "visualization-reporting"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "inno-humanizer",
+        "paper writing",
+        "visualization-reporting",
+        "inno",
+        "humanizer",
+        "remove",
+        "signs",
+        "ai",
+        "generated",
+        "writing",
+        "from",
+        "text"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "Remove signs of AI-generated writing from text. Use when editing or reviewing text to make it sound more natural and human-written. Based on Wikipedia's comprehensive \"Signs of AI writing\" guide. Detects and fixes patterns including: infla...",
+      "legacy": {
+        "dirPath": "inno-humanizer",
+        "skillFile": "skills/inno-humanizer/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Paper Writing",
+        "domain": "NLP"
+      },
+      "relatedSkills": [
+        "inno-figure-gen",
+        "ml-paper-writing",
+        "inno-grant-proposal",
+        "inno-rclone-to-overleaf"
+      ]
+    },
+    {
+      "name": "inno-idea-eval",
+      "primaryIntent": "ideation",
+      "intents": [
+        "ideation",
+        "evaluation"
+      ],
+      "capabilities": [
+        "research-planning"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "inno-idea-eval",
+        "idea evaluation",
+        "research-planning",
+        "inno",
+        "idea",
+        "eval",
+        "multi",
+        "persona",
+        "evaluation",
+        "quality",
+        "gate",
+        "evaluates"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "Multi-persona idea evaluation with quality gate. Evaluates ideas across 5 InnoEval dimensions (Clarity, Novelty, Validity, Feasibility, Significance) using 3 reviewer personas and a meta-review. Sits between inno-idea-generation and inno-c...",
+      "legacy": {
+        "dirPath": "inno-idea-eval",
+        "skillFile": "skills/inno-idea-eval/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Idea Evaluation",
+        "domain": "General"
+      },
+      "relatedSkills": [
+        "inno-idea-generation",
+        "inno-experiment-dev"
+      ]
+    },
+    {
+      "name": "inno-idea-generation",
+      "primaryIntent": "ideation",
+      "intents": [
+        "ideation",
+        "research"
+      ],
+      "capabilities": [
+        "research-planning"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "inno-idea-generation",
+        "idea generation",
+        "research-planning",
+        "inno",
+        "idea",
+        "generation",
+        "generates",
+        "research",
+        "ideas",
+        "defined",
+        "problem",
+        "reads"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "Generates research ideas for a defined research problem. Reads the project's literature and context, explores directions with research ideation lenses, writes three full candidate proposals, and selects one through an explicit gate. Writes...",
+      "legacy": {
+        "dirPath": "inno-idea-generation",
+        "skillFile": "skills/inno-idea-generation/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Idea Generation",
+        "domain": "General"
+      },
+      "relatedSkills": [
+        "inno-idea-eval",
+        "inno-grant-proposal"
+      ]
+    },
+    {
+      "name": "inno-paper-reviewer",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "writing"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "inno-paper-reviewer",
+        "paper review",
+        "evaluation-benchmarking",
+        "inno",
+        "paper",
+        "reviewer",
+        "structured",
+        "manuscript",
+        "grant",
+        "review",
+        "checklist",
+        "based"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "Structured manuscript/grant review with checklist-based evaluation. Use when writing formal peer reviews with specific criteria methodology assessment, statistical validity, reporting standards compliance (CONSORT/STROBE), ML/CS conference...",
+      "legacy": {
+        "dirPath": "inno-paper-reviewer",
+        "skillFile": "skills/inno-paper-reviewer/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Paper Review",
+        "domain": "General"
+      },
+      "relatedSkills": [
+        "inno-rebuttal",
+        "inno-reference-audit",
+        "inno-experiment-analysis",
+        "constitutional-ai"
+      ]
+    },
+    {
+      "name": "inno-pipeline-planner",
+      "primaryIntent": "research",
+      "intents": [
+        "research",
+        "experiment"
+      ],
+      "capabilities": [
+        "research-planning",
+        "agent-workflow"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "inno-pipeline-planner",
+        "research-planning",
+        "agent-workflow",
+        "inno",
+        "pipeline",
+        "planner",
+        "guides",
+        "user",
+        "through",
+        "interactive",
+        "conversation",
+        "define"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Guides the user through an interactive conversation to define their research project, then generates research_brief.json and tasks.json. Use when starting a new project, when no research_brief.json exists, when the user wants to start from...",
+      "legacy": {
+        "dirPath": "inno-pipeline-planner",
+        "skillFile": "skills/inno-pipeline-planner/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Standalone",
+        "domain": "General"
+      },
+      "relatedSkills": [
+        "gemini-deep-research",
+        "inno-code-survey",
+        "inno-deep-research"
+      ]
+    },
+    {
+      "name": "inno-prepare-resources",
+      "primaryIntent": "data",
+      "intents": [
+        "data",
+        "research"
+      ],
+      "capabilities": [
+        "research-planning",
+        "data-processing"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "inno-prepare-resources",
+        "resource prep",
+        "research-planning",
+        "data-processing",
+        "inno",
+        "prepare",
+        "resources",
+        "prepares",
+        "research",
+        "materials",
+        "project",
+        "collects"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "Prepares the research materials for a project: collects the source papers, searches GitHub for their code, picks and clones reference codebases, describes the datasets, and downloads arXiv paper sources into Ideation/references/papers. Wor...",
+      "legacy": {
+        "dirPath": "inno-prepare-resources",
+        "skillFile": "skills/inno-prepare-resources/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Resource Prep",
+        "domain": "Data"
+      },
+      "relatedSkills": [
+        "dataset-discovery",
+        "init-analysis",
+        "biorxiv-database",
+        "huggingface-tokenizers"
+      ]
+    },
+    {
+      "name": "inno-rclone-to-overleaf",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing",
+        "deployment"
+      ],
+      "capabilities": [
+        "infrastructure-ops",
+        "visualization-reporting"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "inno-rclone-to-overleaf",
+        "publication sync",
+        "infrastructure-ops",
+        "visualization-reporting",
+        "inno",
+        "rclone",
+        "overleaf",
+        "access",
+        "projects",
+        "via",
+        "cli",
+        "reading"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "Access Overleaf projects via CLI. Use for reading/writing LaTeX files, syncing local .tex files to Overleaf, downloading projects, and managing Overleaf project structure. Triggers on Overleaf, LaTeX sync, or tex file uploads to Overleaf.",
+      "legacy": {
+        "dirPath": "inno-rclone-to-overleaf",
+        "skillFile": "skills/inno-rclone-to-overleaf/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Publication Sync",
+        "domain": "General"
+      },
+      "relatedSkills": [
+        "inno-figure-gen",
+        "inno-grant-proposal",
+        "inno-humanizer",
+        "ml-paper-writing"
+      ]
+    },
+    {
+      "name": "inno-rebuttal",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "writing"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "cs-ai",
+        "vision"
+      ],
+      "keywords": [
+        "inno-rebuttal",
+        "rebuttal",
+        "reviewer",
+        "review response",
+        "author response",
+        "area chair",
+        "meta-review",
+        "camera-ready",
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "CVPR",
+        "ECCV",
+        "AAAI",
+        "ARR",
+        "KDD",
+        "UAI",
+        "AISTATS",
+        "TMLR",
+        "写rebuttal",
+        "回复审稿人",
+        "审稿意见"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "Drafting and refining academic rebuttals for top-tier AI/CS conferences (NeurIPS, ICML, ICLR, CVPR, ECCV, AAAI, ARR, KDD, UAI, AISTATS, TMLR, etc.). Use whenever the user needs to respond to reviewer comments, write a rebuttal, handle rev...",
+      "legacy": {
+        "dirPath": "inno-rebuttal",
+        "skillFile": "skills/inno-rebuttal/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Paper Review",
+        "domain": "Vision"
+      },
+      "relatedSkills": [
+        "inno-paper-reviewer",
+        "inno-reference-audit",
+        "constitutional-ai",
+        "evaluating-code-models"
+      ]
+    },
+    {
+      "name": "inno-reference-audit",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "writing"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking",
+        "search-retrieval"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "research",
+        "academic",
+        "citation",
+        "reference",
+        "inno-reference-audit",
+        "paper review",
+        "evaluation-benchmarking",
+        "search-retrieval",
+        "inno",
+        "audit",
+        "this",
+        "provides"
+      ],
+      "source": "dr-claw",
+      "status": "verified",
+      "summary": "This skill provides reference guidance for citation verification in academic writing. Use when the user asks about \"citation verification best practices\", \"how to verify references\", \"preventing fake citations\", or needs guidance on citati...",
+      "legacy": {
+        "dirPath": "inno-reference-audit",
+        "skillFile": "skills/inno-reference-audit/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Paper Review",
+        "domain": "General"
+      },
+      "relatedSkills": [
+        "inno-paper-reviewer",
+        "inno-experiment-analysis",
+        "inno-rebuttal",
+        "constitutional-ai"
+      ]
+    },
+    {
+      "name": "making-academic-presentations",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "visualization-reporting"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "making-academic-presentations",
+        "promotion",
+        "visualization-reporting",
+        "making",
+        "academic",
+        "presentations",
+        "create",
+        "presentation",
+        "slide",
+        "decks",
+        "optionally",
+        "demo"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Create academic presentation slide decks and optionally demo videos from research papers. Use when the user asks to \"make slides\", \"create a deck\", \"make a presentation\", \"demo video\", \"paper slides\", \"conference talk slides\", or wants to...",
+      "legacy": {
+        "dirPath": "making-academic-presentations",
+        "skillFile": "skills/making-academic-presentations/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Promotion",
+        "domain": "General"
+      },
+      "relatedSkills": [
+        "inno-figure-gen",
+        "inno-grant-proposal",
+        "inno-humanizer",
+        "ml-paper-writing"
+      ]
+    },
+    {
+      "name": "nnsight-remote-interpretability",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "experiment"
+      ],
+      "capabilities": [
+        "interpretability",
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "nnsight",
+        "ndif",
+        "remote execution",
+        "mechanistic interpretability",
+        "model internals",
+        "nnsight-remote-interpretability",
+        "interpretability",
+        "infrastructure-ops",
+        "remote",
+        "provides",
+        "guidance",
+        "interpreting"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Provides guidance for interpreting and manipulating neural network internals using nnsight with optional NDIF remote execution. Use when needing to run interpretability experiments on massive models (70B+) without local GPU resources, or w...",
+      "legacy": {
+        "dirPath": "mechanistic-interpretability/nnsight",
+        "skillFile": "skills/mechanistic-interpretability/nnsight/SKILL.md",
+        "topLevelGroup": "Mechanistic Interpretability",
+        "collection": "Mechanistic Interpretability",
+        "domain": "General"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "sparse-autoencoder-training",
+        "transformer-lens-interpretability",
+        "pyvene-interventions",
+        "mlflow"
+      ]
+    },
+    {
+      "name": "pyvene-interventions",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "experiment"
+      ],
+      "capabilities": [
+        "interpretability",
+        "training-tuning"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "causal intervention",
+        "pyvene",
+        "activation patching",
+        "causal tracing",
+        "interpretability",
+        "pyvene-interventions",
+        "mechanistic interpretability",
+        "training-tuning",
+        "interventions",
+        "provides",
+        "guidance",
+        "performing"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Provides guidance for performing causal interventions on PyTorch models using pyvene's declarative intervention framework. Use when conducting causal tracing, activation patching, interchange intervention training, or testing causal hypoth...",
+      "legacy": {
+        "dirPath": "mechanistic-interpretability/pyvene",
+        "skillFile": "skills/mechanistic-interpretability/pyvene/SKILL.md",
+        "topLevelGroup": "Mechanistic Interpretability",
+        "collection": "Mechanistic Interpretability",
+        "domain": "General"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "sparse-autoencoder-training",
+        "transformer-lens-interpretability",
+        "nnsight-remote-interpretability",
+        "evaluating-llms-harness"
+      ]
+    },
+    {
+      "name": "sparse-autoencoder-training",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "experiment"
+      ],
+      "capabilities": [
+        "interpretability",
+        "training-tuning"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "sparse autoencoders",
+        "sae",
+        "mechanistic interpretability",
+        "feature discovery",
+        "superposition",
+        "sparse-autoencoder-training",
+        "saelens",
+        "interpretability",
+        "training-tuning",
+        "sparse",
+        "autoencoder",
+        "training"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Provides guidance for training and analyzing Sparse Autoencoders (SAEs) using SAELens to decompose neural network activations into interpretable features. Use when discovering interpretable features, analyzing superposition, or studying mo...",
+      "legacy": {
+        "dirPath": "mechanistic-interpretability/saelens",
+        "skillFile": "skills/mechanistic-interpretability/saelens/SKILL.md",
+        "topLevelGroup": "Mechanistic Interpretability",
+        "collection": "Mechanistic Interpretability",
+        "domain": "General"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "pyvene-interventions",
+        "nnsight-remote-interpretability",
+        "transformer-lens-interpretability",
+        "evaluating-llms-harness"
+      ]
+    },
+    {
+      "name": "transformer-lens-interpretability",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "experiment"
+      ],
+      "capabilities": [
+        "interpretability"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "mechanistic interpretability",
+        "transformerlens",
+        "activation patching",
+        "circuit analysis",
+        "transformer-lens-interpretability",
+        "transformer-lens",
+        "interpretability",
+        "transformer",
+        "lens",
+        "provides",
+        "guidance",
+        "mechanistic"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Provides guidance for mechanistic interpretability research using TransformerLens to inspect and manipulate transformer internals via HookPoints and activation caching. Use when reverse-engineering model algorithms, studying attention patt...",
+      "legacy": {
+        "dirPath": "mechanistic-interpretability/transformer-lens",
+        "skillFile": "skills/mechanistic-interpretability/transformer-lens/SKILL.md",
+        "topLevelGroup": "Mechanistic Interpretability",
+        "collection": "Mechanistic Interpretability",
+        "domain": "General"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "nnsight-remote-interpretability",
+        "pyvene-interventions",
+        "sparse-autoencoder-training",
+        "inno-experiment-analysis"
+      ]
+    },
+    {
+      "name": "ml-paper-writing",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing",
+        "research"
+      ],
+      "capabilities": [
+        "visualization-reporting"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "academic writing",
+        "neurips",
+        "icml",
+        "iclr",
+        "acl",
+        "aaai",
+        "colm",
+        "latex",
+        "paper writing",
+        "citations",
+        "research",
+        "ml-paper-writing"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Write publication-ready ML/AI papers for NeurIPS, ICML, ICLR, ACL, AAAI, COLM. Use when drafting papers from research repos, structuring arguments, verifying citations, or preparing camera-ready submissions. Includes LaTeX templates, revie...",
+      "legacy": {
+        "dirPath": "ml-paper-writing",
+        "skillFile": "skills/ml-paper-writing/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Model & Research",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "inno-grant-proposal",
+        "scientific-writing",
+        "inno-figure-gen"
+      ]
+    },
+    {
+      "name": "mlflow",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "experiment"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking",
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "mlops",
+        "mlflow",
+        "experiment tracking",
+        "model registry",
+        "ml lifecycle",
+        "deployment",
+        "model versioning",
+        "pytorch",
+        "tensorflow",
+        "scikit-learn",
+        "huggingface",
+        "infra & ops"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Track ML experiments, manage model registry with versioning, deploy models to production, and reproduce experiments with MLflow - framework-agnostic ML lifecycle platform",
+      "legacy": {
+        "dirPath": "mlops/mlflow",
+        "skillFile": "skills/mlops/mlflow/SKILL.md",
+        "topLevelGroup": "MLOps",
+        "collection": "Infra & Ops",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "weights-and-biases",
+        "tensorboard",
+        "evaluating-llms-harness"
+      ]
+    },
+    {
+      "name": "tensorboard",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "experiment"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking",
+        "infrastructure-ops",
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "mlops",
+        "tensorboard",
+        "visualization",
+        "training metrics",
+        "model debugging",
+        "pytorch",
+        "tensorflow",
+        "experiment tracking",
+        "performance profiling",
+        "infra & ops",
+        "evaluation-benchmarking",
+        "infrastructure-ops"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Visualize training metrics, debug models with histograms, compare experiments, visualize model graphs, and profile performance with TensorBoard - Google's ML visualization toolkit",
+      "legacy": {
+        "dirPath": "mlops/tensorboard",
+        "skillFile": "skills/mlops/tensorboard/SKILL.md",
+        "topLevelGroup": "MLOps",
+        "collection": "Infra & Ops",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "weights-and-biases",
+        "mlflow",
+        "evaluating-llms-harness"
+      ]
+    },
+    {
+      "name": "weights-and-biases",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "experiment"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking",
+        "infrastructure-ops",
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "mlops",
+        "weights and biases",
+        "wandb",
+        "experiment tracking",
+        "hyperparameter tuning",
+        "model registry",
+        "collaboration",
+        "real-time visualization",
+        "pytorch",
+        "tensorflow",
+        "huggingface",
+        "weights-and-biases"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Track ML experiments with automatic logging, visualize training in real-time, optimize hyperparameters with sweeps, and manage model registry with W&B - collaborative MLOps platform",
+      "legacy": {
+        "dirPath": "mlops/weights-and-biases",
+        "skillFile": "skills/mlops/weights-and-biases/SKILL.md",
+        "topLevelGroup": "MLOps",
+        "collection": "Infra & Ops",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "tensorboard",
+        "mlflow",
+        "evaluating-llms-harness"
+      ]
+    },
+    {
+      "name": "implementing-llms-litgpt",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "training"
+      ],
+      "capabilities": [
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai",
+        "nlp"
+      ],
+      "keywords": [
+        "model architecture",
+        "litgpt",
+        "lightning ai",
+        "llm implementation",
+        "lora",
+        "qlora",
+        "fine-tuning",
+        "llama",
+        "gemma",
+        "phi",
+        "mistral",
+        "educational"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Implements and trains LLMs using Lightning AI's LitGPT with 20+ pretrained architectures (Llama, Gemma, Phi, Qwen, Mistral). Use when need clean model implementations, educational understanding of architectures, or production fine-tuning w...",
+      "legacy": {
+        "dirPath": "model-architecture/litgpt",
+        "skillFile": "skills/model-architecture/litgpt/SKILL.md",
+        "topLevelGroup": "Model Architecture",
+        "collection": "Model Architecture",
+        "domain": "NLP"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "pytorch-fsdp2",
+        "mamba-architecture",
+        "knowledge-distillation",
+        "nanogpt"
+      ]
+    },
+    {
+      "name": "mamba-architecture",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "training"
+      ],
+      "capabilities": [
+        "training-tuning",
+        "inference-serving"
+      ],
+      "domains": [
+        "general",
+        "bioinformatics"
+      ],
+      "keywords": [
+        "model architecture",
+        "mamba",
+        "state space models",
+        "ssm",
+        "linear complexity",
+        "long context",
+        "efficient inference",
+        "hardware-aware",
+        "alternative to transformers",
+        "mamba-architecture",
+        "training-tuning",
+        "inference-serving"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "State-space model with O(n) complexity vs Transformers' O(n²). 5× faster inference, million-token sequences, no KV cache. Selective SSM with hardware-aware design. Mamba-1 (d_state=16) and Mamba-2 (d_state=128, multi-head). Models 130M-2.8...",
+      "legacy": {
+        "dirPath": "model-architecture/mamba",
+        "skillFile": "skills/model-architecture/mamba/SKILL.md",
+        "topLevelGroup": "Model Architecture",
+        "collection": "Model Architecture",
+        "domain": "General"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "knowledge-distillation",
+        "model-pruning",
+        "speculative-decoding"
+      ]
+    },
+    {
+      "name": "nanogpt",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "training"
+      ],
+      "capabilities": [
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "model architecture",
+        "nanogpt",
+        "gpt-2",
+        "educational",
+        "andrej karpathy",
+        "transformer",
+        "minimalist",
+        "from scratch",
+        "training",
+        "model & research",
+        "training-tuning",
+        "cs-ai"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Educational GPT implementation in ~300 lines. Reproduces GPT-2 (124M) on OpenWebText. Clean, hackable code for learning transformers. By Andrej Karpathy. Perfect for understanding GPT architecture from scratch. Train on Shakespeare (CPU) o...",
+      "legacy": {
+        "dirPath": "model-architecture/nanogpt",
+        "skillFile": "skills/model-architecture/nanogpt/SKILL.md",
+        "topLevelGroup": "Model Architecture",
+        "collection": "Model & Research",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "pytorch-fsdp2",
+        "implementing-llms-litgpt",
+        "mamba-architecture",
+        "knowledge-distillation"
+      ]
+    },
+    {
+      "name": "clip",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "deployment"
+      ],
+      "capabilities": [
+        "multimodal",
+        "search-retrieval",
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai",
+        "vision",
+        "nlp"
+      ],
+      "keywords": [
+        "multimodal",
+        "clip",
+        "vision-language",
+        "zero-shot",
+        "image classification",
+        "openai",
+        "image search",
+        "cross-modal retrieval",
+        "content moderation",
+        "model & research",
+        "search-retrieval",
+        "infrastructure-ops"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "OpenAI's model connecting vision and language. Enables zero-shot image classification, image-text matching, and cross-modal retrieval. Trained on 400M image-text pairs. Use for image search, content moderation, or vision-language tasks wit...",
+      "legacy": {
+        "dirPath": "multimodal/clip",
+        "skillFile": "skills/multimodal/clip/SKILL.md",
+        "topLevelGroup": "Multimodal",
+        "collection": "Model & Research",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "llava",
+        "segment-anything-model"
+      ]
+    },
+    {
+      "name": "llava",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "deployment"
+      ],
+      "capabilities": [
+        "multimodal",
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai",
+        "vision",
+        "nlp"
+      ],
+      "keywords": [
+        "llava",
+        "vision-language",
+        "multimodal",
+        "visual question answering",
+        "image chat",
+        "clip",
+        "vicuna",
+        "conversational ai",
+        "instruction tuning",
+        "vqa",
+        "model & research",
+        "training-tuning"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Large Language and Vision Assistant. Enables visual instruction tuning and image-based conversations. Combines CLIP vision encoder with Vicuna/LLaMA language models. Supports multi-turn image chat, visual question answering, and instructio...",
+      "legacy": {
+        "dirPath": "multimodal/llava",
+        "skillFile": "skills/multimodal/llava/SKILL.md",
+        "topLevelGroup": "Multimodal",
+        "collection": "Model & Research",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "clip"
+      ]
+    },
+    {
+      "name": "segment-anything-model",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "deployment"
+      ],
+      "capabilities": [
+        "multimodal"
+      ],
+      "domains": [
+        "cs-ai",
+        "vision"
+      ],
+      "keywords": [
+        "multimodal",
+        "image segmentation",
+        "computer vision",
+        "sam",
+        "zero-shot",
+        "segment-anything-model",
+        "segment-anything",
+        "cs-ai",
+        "vision",
+        "segment",
+        "anything",
+        "model"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Foundation model for image segmentation with zero-shot transfer. Use when you need to segment any object in images using points, boxes, or masks as prompts, or automatically generate all object masks in an image.",
+      "legacy": {
+        "dirPath": "multimodal/segment-anything",
+        "skillFile": "skills/multimodal/segment-anything/SKILL.md",
+        "topLevelGroup": "Multimodal",
+        "collection": "Multimodal",
+        "domain": "Vision"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "llava",
+        "clip"
+      ]
+    },
+    {
+      "name": "whisper",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "deployment"
+      ],
+      "capabilities": [
+        "multimodal"
+      ],
+      "domains": [
+        "cs-ai",
+        "nlp"
+      ],
+      "keywords": [
+        "whisper",
+        "speech recognition",
+        "asr",
+        "multimodal",
+        "multilingual",
+        "openai",
+        "speech-to-text",
+        "transcription",
+        "translation",
+        "audio processing",
+        "model & research",
+        "cs-ai"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "OpenAI's general-purpose speech recognition model. Supports 99 languages, transcription, translation to English, and language identification. Six model sizes from tiny (39M params) to large (1550M params). Use for speech-to-text, podcast t...",
+      "legacy": {
+        "dirPath": "multimodal/whisper",
+        "skillFile": "skills/multimodal/whisper/SKILL.md",
+        "topLevelGroup": "Multimodal",
+        "collection": "Model & Research",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "clip",
+        "llava"
+      ]
+    },
+    {
+      "name": "quantizing-models-bitsandbytes",
+      "primaryIntent": "deployment",
+      "intents": [
+        "deployment",
+        "training"
+      ],
+      "capabilities": [
+        "inference-serving",
+        "training-tuning",
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai",
+        "nlp"
+      ],
+      "keywords": [
+        "optimization",
+        "bitsandbytes",
+        "quantization",
+        "8-bit",
+        "4-bit",
+        "memory optimization",
+        "qlora",
+        "nf4",
+        "int8",
+        "huggingface",
+        "efficient inference",
+        "quantizing-models-bitsandbytes"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Quantizes LLMs to 8-bit or 4-bit for 50-75% memory reduction with minimal accuracy loss. Use when GPU memory is limited, need to fit larger models, or want faster inference. Supports INT8, NF4, FP4 formats, QLoRA training, and 8-bit optimi...",
+      "legacy": {
+        "dirPath": "optimization/bitsandbytes",
+        "skillFile": "skills/optimization/bitsandbytes/SKILL.md",
+        "topLevelGroup": "Optimization",
+        "collection": "Optimization",
+        "domain": "NLP"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "optimizing-attention-flash"
+      ]
+    },
+    {
+      "name": "optimizing-attention-flash",
+      "primaryIntent": "deployment",
+      "intents": [
+        "deployment",
+        "training"
+      ],
+      "capabilities": [
+        "inference-serving",
+        "training-tuning",
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "general",
+        "bioinformatics"
+      ],
+      "keywords": [
+        "optimization",
+        "flash attention",
+        "attention optimization",
+        "memory efficiency",
+        "speed optimization",
+        "long context",
+        "pytorch",
+        "sdpa",
+        "h100",
+        "fp8",
+        "transformers",
+        "optimizing-attention-flash"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Optimizes transformer attention with Flash Attention for 2-4x speedup and 10-20x memory reduction. Use when training/running transformers with long sequences (>512 tokens), encountering GPU memory issues with attention, or need faster infe...",
+      "legacy": {
+        "dirPath": "optimization/flash-attention",
+        "skillFile": "skills/optimization/flash-attention/SKILL.md",
+        "topLevelGroup": "Optimization",
+        "collection": "Optimization",
+        "domain": "General"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "quantizing-models-bitsandbytes",
+        "skypilot-multi-cloud-orchestration"
+      ]
+    },
+    {
+      "name": "paper-analyzer",
+      "primaryIntent": "research",
+      "intents": [
+        "research"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "paper-analyzer",
+        "paper analysis",
+        "evaluation-benchmarking",
+        "cs-ai",
+        "paper",
+        "analyzer",
+        "deep",
+        "analysis",
+        "single",
+        "generate",
+        "structured",
+        "notes"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Deep analysis of a single paper — generate structured notes with figures, evaluation, and knowledge graph updates",
+      "legacy": {
+        "dirPath": "paper-analyzer",
+        "skillFile": "skills/paper-analyzer/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Paper Analysis",
+        "domain": "cs"
+      },
+      "relatedSkills": [
+        "paper-image-extractor",
+        "academic-researcher"
+      ]
+    },
+    {
+      "name": "paper-image-extractor",
+      "primaryIntent": "research",
+      "intents": [
+        "research"
+      ],
+      "capabilities": [
+        "multimodal"
+      ],
+      "domains": [
+        "cs-ai",
+        "vision"
+      ],
+      "keywords": [
+        "paper-image-extractor",
+        "image extraction",
+        "multimodal",
+        "cs-ai",
+        "vision",
+        "paper",
+        "image",
+        "extractor",
+        "extract",
+        "figures",
+        "from",
+        "papers"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Extract figures from papers — prioritizes arXiv source package for high-quality images",
+      "legacy": {
+        "dirPath": "paper-image-extractor",
+        "skillFile": "skills/paper-image-extractor/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Image Extraction",
+        "domain": "cs"
+      },
+      "relatedSkills": [
+        "paper-analyzer",
+        "sentence-transformers",
+        "academic-researcher"
+      ]
+    },
+    {
+      "name": "openrlhf-training",
+      "primaryIntent": "training",
+      "intents": [
+        "training",
+        "evaluation"
+      ],
+      "capabilities": [
+        "training-tuning",
+        "inference-serving",
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai",
+        "nlp"
+      ],
+      "keywords": [
+        "post-training",
+        "openrlhf",
+        "rlhf",
+        "ppo",
+        "grpo",
+        "rloo",
+        "dpo",
+        "ray",
+        "vllm",
+        "distributed training",
+        "large models",
+        "zero-3"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "High-performance RLHF framework with Ray+vLLM acceleration. Use for PPO, GRPO, RLOO, DPO training of large models (7B-70B+). Built on Ray, vLLM, ZeRO-3. 2× faster than DeepSpeedChat with distributed architecture and GPU resource sharing.",
+      "legacy": {
+        "dirPath": "post-training/openrlhf",
+        "skillFile": "skills/post-training/openrlhf/SKILL.md",
+        "topLevelGroup": "Post-Training",
+        "collection": "Post-Training",
+        "domain": "NLP"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "verl-rl-training",
+        "fine-tuning-with-trl"
+      ]
+    },
+    {
+      "name": "fine-tuning-with-trl",
+      "primaryIntent": "training",
+      "intents": [
+        "training",
+        "evaluation"
+      ],
+      "capabilities": [
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai",
+        "nlp"
+      ],
+      "keywords": [
+        "post-training",
+        "trl",
+        "reinforcement learning",
+        "fine-tuning",
+        "sft",
+        "dpo",
+        "ppo",
+        "grpo",
+        "rlhf",
+        "preference alignment",
+        "huggingface",
+        "fine-tuning-with-trl"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Fine-tune LLMs using reinforcement learning with TRL - SFT for instruction tuning, DPO for preference alignment, PPO/GRPO for reward optimization, and reward model training. Use when need RLHF, align model with preferences, or train from h...",
+      "legacy": {
+        "dirPath": "post-training/trl-fine-tuning",
+        "skillFile": "skills/post-training/trl-fine-tuning/SKILL.md",
+        "topLevelGroup": "Post-Training",
+        "collection": "Post-Training",
+        "domain": "NLP"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "verl-rl-training",
+        "openrlhf-training"
+      ]
+    },
+    {
+      "name": "verl-rl-training",
+      "primaryIntent": "training",
+      "intents": [
+        "training",
+        "evaluation"
+      ],
+      "capabilities": [
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai",
+        "nlp"
+      ],
+      "keywords": [
+        "reinforcement learning",
+        "rlhf",
+        "grpo",
+        "ppo",
+        "post-training",
+        "distributed training",
+        "verl-rl-training",
+        "verl",
+        "training-tuning",
+        "cs-ai",
+        "nlp",
+        "rl"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Provides guidance for training LLMs with reinforcement learning using verl (Volcano Engine RL). Use when implementing RLHF, GRPO, PPO, or other RL algorithms for LLM post-training at scale with flexible infrastructure backends.",
+      "legacy": {
+        "dirPath": "post-training/verl",
+        "skillFile": "skills/post-training/verl/SKILL.md",
+        "topLevelGroup": "Post-Training",
+        "collection": "Post-Training",
+        "domain": "NLP"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "openrlhf-training",
+        "fine-tuning-with-trl"
+      ]
+    },
+    {
+      "name": "dspy",
+      "primaryIntent": "deployment",
+      "intents": [
+        "deployment"
+      ],
+      "capabilities": [
+        "prompt-structured-output",
+        "data-processing"
+      ],
+      "domains": [
+        "cs-ai",
+        "nlp"
+      ],
+      "keywords": [
+        "prompt engineering",
+        "dspy",
+        "declarative programming",
+        "rag",
+        "agents",
+        "prompt optimization",
+        "lm programming",
+        "stanford nlp",
+        "automatic optimization",
+        "modular ai",
+        "data & applications",
+        "prompt-structured-output"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Build complex AI systems with declarative programming, optimize prompts automatically, create modular RAG systems and agents with DSPy - Stanford NLP's framework for systematic LM programming",
+      "legacy": {
+        "dirPath": "prompt-engineering/dspy",
+        "skillFile": "skills/prompt-engineering/dspy/SKILL.md",
+        "topLevelGroup": "Prompt Engineering",
+        "collection": "Data & Applications",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "faiss"
+      ]
+    },
+    {
+      "name": "faiss",
+      "primaryIntent": "deployment",
+      "intents": [
+        "deployment",
+        "research"
+      ],
+      "capabilities": [
+        "search-retrieval",
+        "data-processing",
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai",
+        "data-engineering"
+      ],
+      "keywords": [
+        "rag",
+        "faiss",
+        "similarity search",
+        "vector search",
+        "facebook ai",
+        "gpu acceleration",
+        "billion-scale",
+        "k-nn",
+        "hnsw",
+        "high performance",
+        "large scale",
+        "data & applications"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Facebook's library for efficient similarity search and clustering of dense vectors. Supports billions of vectors, GPU acceleration, and various index types (Flat, IVF, HNSW). Use for fast k-NN search, large-scale vector retrieval, or when...",
+      "legacy": {
+        "dirPath": "rag/faiss",
+        "skillFile": "skills/rag/faiss/SKILL.md",
+        "topLevelGroup": "RAG",
+        "collection": "Data & Applications",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "sentence-transformers"
+      ]
+    },
+    {
+      "name": "sentence-transformers",
+      "primaryIntent": "deployment",
+      "intents": [
+        "deployment",
+        "research"
+      ],
+      "capabilities": [
+        "search-retrieval",
+        "data-processing",
+        "multimodal"
+      ],
+      "domains": [
+        "cs-ai",
+        "vision",
+        "nlp"
+      ],
+      "keywords": [
+        "sentence transformers",
+        "embeddings",
+        "semantic similarity",
+        "rag",
+        "multilingual",
+        "multimodal",
+        "pre-trained models",
+        "clustering",
+        "semantic search",
+        "production",
+        "sentence-transformers",
+        "data & applications"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Framework for state-of-the-art sentence, text, and image embeddings. Provides 5000+ pre-trained models for semantic similarity, clustering, and retrieval. Supports multilingual, domain-specific, and multimodal models. Use for generating em...",
+      "legacy": {
+        "dirPath": "rag/sentence-transformers",
+        "skillFile": "skills/rag/sentence-transformers/SKILL.md",
+        "topLevelGroup": "RAG",
+        "collection": "Data & Applications",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "faiss",
+        "llava"
+      ]
+    },
+    {
+      "name": "constitutional-ai",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "deployment"
+      ],
+      "capabilities": [
+        "safety-alignment",
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "safety alignment",
+        "constitutional ai",
+        "rlaif",
+        "self-critique",
+        "harmlessness",
+        "anthropic",
+        "ai safety",
+        "rl from ai feedback",
+        "claude",
+        "constitutional-ai",
+        "evaluation & safety",
+        "safety & alignment"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Anthropic's method for training harmless AI through self-improvement. Two-phase approach - supervised learning with self-critique/revision, then RLAIF (RL from AI Feedback). Use for safety alignment, reducing harmful outputs without human...",
+      "legacy": {
+        "dirPath": "safety-alignment/constitutional-ai",
+        "skillFile": "skills/safety-alignment/constitutional-ai/SKILL.md",
+        "topLevelGroup": "Safety & Alignment",
+        "collection": "Evaluation & Safety",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "evaluating-llms-harness",
+        "evaluating-code-models"
+      ]
+    },
+    {
+      "name": "scientific-writing",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing",
+        "research"
+      ],
+      "capabilities": [
+        "visualization-reporting"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "scientific-writing",
+        "paper writing",
+        "visualization-reporting",
+        "scientific",
+        "writing",
+        "write",
+        "journal",
+        "manuscripts",
+        "full",
+        "paragraphs",
+        "never",
+        "bullet"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Write scientific journal manuscripts in full paragraphs (never bullet points). Use a two-stage process: (1) create section outlines with key points from the literature you have gathered, (2) convert to flowing prose. IMRAD structure, citat...",
+      "legacy": {
+        "dirPath": "scientific-writing",
+        "skillFile": "skills/scientific-writing/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Paper Writing",
+        "domain": "cs"
+      },
+      "relatedSkills": [
+        "ml-paper-writing",
+        "inno-grant-proposal",
+        "inno-figure-gen",
+        "inno-humanizer"
+      ]
+    },
+    {
+      "name": "huggingface-tokenizers",
+      "primaryIntent": "data",
+      "intents": [
+        "data",
+        "training"
+      ],
+      "capabilities": [
+        "data-processing",
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai",
+        "nlp"
+      ],
+      "keywords": [
+        "tokenization",
+        "huggingface",
+        "bpe",
+        "wordpiece",
+        "unigram",
+        "fast tokenization",
+        "rust",
+        "custom tokenizer",
+        "alignment tracking",
+        "production",
+        "huggingface-tokenizers",
+        "data & applications"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Fast tokenizers optimized for research and production. Rust-based implementation tokenizes 1GB in <20 seconds. Supports BPE, WordPiece, and Unigram algorithms. Train custom vocabularies, track alignments, handle padding/truncation. Integra...",
+      "legacy": {
+        "dirPath": "tokenization/huggingface-tokenizers",
+        "skillFile": "skills/tokenization/huggingface-tokenizers/SKILL.md",
+        "topLevelGroup": "Tokenization",
+        "collection": "Data & Applications",
+        "domain": "cs"
+      },
+      "owner": "Orchestra Research",
+      "relatedSkills": [
+        "nemo-curator",
+        "ray-data"
+      ]
+    },
+    {
+      "name": "aris-infra",
+      "primaryIntent": "deployment",
+      "intents": [
+        "deployment"
+      ],
+      "capabilities": [
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "infrastructure",
+        "setup",
+        "config",
+        "mcp",
+        "server",
+        "registration",
+        "env",
+        "python",
+        "tool",
+        "installation",
+        "adversarial",
+        "review",
+        "pipeline"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "ARIS infrastructure setup: MCP server registration, env config, Python tool installation for cross-model adversarial review pipeline.",
+      "legacy": {
+        "dirPath": "aris-infra",
+        "skillFile": "skills/aris-infra/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-research-pipeline",
+        "aris-auto-review-loop",
+        "aris-run-experiment"
+      ]
+    },
+    {
+      "name": "aris-idea-discovery",
+      "primaryIntent": "ideation",
+      "intents": [
+        "ideation",
+        "research",
+        "evaluation"
+      ],
+      "capabilities": [
+        "agent-workflow",
+        "research-planning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "idea",
+        "discovery",
+        "literature",
+        "survey",
+        "novelty",
+        "verification",
+        "cross-model",
+        "review",
+        "method",
+        "refinement",
+        "brainstorming"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Full idea discovery pipeline: literature survey, idea generation, novelty verification, cross-model review, and method refinement.",
+      "legacy": {
+        "dirPath": "aris-idea-discovery",
+        "skillFile": "skills/aris-idea-discovery/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-research-lit",
+        "aris-idea-creator",
+        "aris-novelty-check",
+        "aris-research-review",
+        "aris-research-refine"
+      ]
+    },
+    {
+      "name": "aris-compute-guard",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "infrastructure-check"
+      ],
+      "capabilities": [
+        "compute-validation",
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "compute",
+        "guard",
+        "gpu",
+        "check",
+        "availability",
+        "stop",
+        "resource",
+        "nvidia-smi",
+        "mps",
+        "cuda",
+        "pre-flight"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Mandatory pre-flight compute resource check before running experiments. Detects GPU/compute availability and STOPS the pipeline if resources are unavailable, preventing hallucinated results.",
+      "legacy": {
+        "dirPath": "aris-compute-guard",
+        "skillFile": "skills/aris-compute-guard/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-run-experiment",
+        "aris-experiment-bridge",
+        "aris-monitor-experiment"
+      ]
+    },
+    {
+      "name": "aris-experiment-bridge",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "deployment"
+      ],
+      "capabilities": [
+        "agent-workflow",
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "experiment",
+        "bridge",
+        "deployment",
+        "gpu",
+        "ssh",
+        "vast.ai",
+        "modal",
+        "results",
+        "implementation"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Bridges idea discovery and review: implements experiments from plan, deploys to GPU (local/SSH/vast.ai/Modal), collects results.",
+      "legacy": {
+        "dirPath": "aris-experiment-bridge",
+        "skillFile": "skills/aris-experiment-bridge/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-run-experiment",
+        "aris-experiment-plan",
+        "aris-vast-gpu",
+        "aris-serverless-modal",
+        "inno-experiment-analysis"
+      ]
+    },
+    {
+      "name": "aris-auto-review-loop",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation"
+      ],
+      "capabilities": [
+        "agent-workflow",
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "auto",
+        "review",
+        "loop",
+        "cross-model",
+        "adversarial",
+        "external",
+        "llm",
+        "difficulty",
+        "debate",
+        "protocol",
+        "multi-round"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Autonomous multi-round cross-model adversarial review. External LLM critically reviews Claude's work with medium/hard/nightmare difficulty levels and debate protocol.",
+      "legacy": {
+        "dirPath": "aris-auto-review-loop",
+        "skillFile": "skills/aris-auto-review-loop/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-research-review",
+        "aris-auto-paper-improvement-loop",
+        "aris-meta-optimize",
+        "aris-rebuttal"
+      ]
+    },
+    {
+      "name": "aris-paper-writing",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing",
+        "evaluation"
+      ],
+      "capabilities": [
+        "agent-workflow",
+        "visualization-reporting"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "paper",
+        "writing",
+        "outline",
+        "figure",
+        "generation",
+        "latex",
+        "compilation",
+        "improvement",
+        "loop",
+        "section"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Full paper writing pipeline: outline planning, figure generation, section-by-section LaTeX writing, compilation, and multi-round improvement loop.",
+      "legacy": {
+        "dirPath": "aris-paper-writing",
+        "skillFile": "skills/aris-paper-writing/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-paper-plan",
+        "aris-paper-write",
+        "aris-paper-figure",
+        "aris-paper-compile",
+        "aris-auto-paper-improvement-loop"
+      ]
+    },
+    {
+      "name": "aris-rebuttal",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing",
+        "evaluation"
+      ],
+      "capabilities": [
+        "agent-workflow",
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "rebuttal",
+        "submission",
+        "reviews",
+        "concerns",
+        "strategy",
+        "safety",
+        "gates",
+        "stress",
+        "testing",
+        "post-submission"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Post-submission rebuttal pipeline: parses reviews, atomizes concerns, builds strategy, drafts rebuttal with safety gates and stress testing.",
+      "legacy": {
+        "dirPath": "aris-rebuttal",
+        "skillFile": "skills/aris-rebuttal/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-auto-review-loop",
+        "aris-paper-writing",
+        "aris-result-to-claim",
+        "aris-ablation-planner"
+      ]
+    },
+    {
+      "name": "aris-research-pipeline",
+      "primaryIntent": "research",
+      "intents": [
+        "research",
+        "ideation",
+        "experiment",
+        "writing",
+        "evaluation"
+      ],
+      "capabilities": [
+        "agent-workflow",
+        "research-planning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "research",
+        "pipeline",
+        "end-to-end",
+        "autonomous",
+        "idea",
+        "discovery",
+        "experiment",
+        "cross-model",
+        "review",
+        "paper",
+        "submission"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "End-to-end autonomous research pipeline: idea discovery through experiment implementation to cross-model review and paper submission.",
+      "legacy": {
+        "dirPath": "aris-research-pipeline",
+        "skillFile": "skills/aris-research-pipeline/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-idea-discovery",
+        "aris-experiment-bridge",
+        "aris-auto-review-loop",
+        "aris-paper-writing",
+        "aris-rebuttal"
+      ]
+    },
+    {
+      "name": "aris-research-lit",
+      "primaryIntent": "research",
+      "intents": [
+        "research"
+      ],
+      "capabilities": [
+        "search-retrieval"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "literature",
+        "search",
+        "zotero",
+        "obsidian",
+        "pdf",
+        "web",
+        "arxiv",
+        "semantic-scholar",
+        "landscape",
+        "mapping"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Literature search across Zotero, Obsidian, local PDFs, web, arXiv, and Semantic Scholar with structured landscape mapping.",
+      "legacy": {
+        "dirPath": "aris-research-lit",
+        "skillFile": "skills/aris-research-lit/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-idea-discovery",
+        "aris-arxiv",
+        "aris-semantic-scholar",
+        "aris-research-wiki"
+      ]
+    },
+    {
+      "name": "aris-idea-creator",
+      "primaryIntent": "ideation",
+      "intents": [
+        "ideation"
+      ],
+      "capabilities": [
+        "research-planning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "idea",
+        "creator",
+        "brainstorm",
+        "cross-model",
+        "generation",
+        "pilot",
+        "experiments",
+        "ranked",
+        "report"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Brainstorms 8-12 research ideas via cross-model generation, filters, runs pilot experiments, produces ranked IDEA_REPORT.md.",
+      "legacy": {
+        "dirPath": "aris-idea-creator",
+        "skillFile": "skills/aris-idea-creator/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-idea-discovery",
+        "aris-novelty-check",
+        "aris-research-refine",
+        "aris-research-review"
+      ]
+    },
+    {
+      "name": "aris-novelty-check",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "research"
+      ],
+      "capabilities": [
+        "search-retrieval",
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "novelty",
+        "check",
+        "verification",
+        "cross-model",
+        "gpt",
+        "literature",
+        "comparison"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Multi-source novelty verification with cross-model (GPT-5.4) verification against existing literature.",
+      "legacy": {
+        "dirPath": "aris-novelty-check",
+        "skillFile": "skills/aris-novelty-check/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-idea-discovery",
+        "aris-idea-creator",
+        "aris-research-lit",
+        "aris-semantic-scholar"
+      ]
+    },
+    {
+      "name": "aris-research-review",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "research",
+        "review",
+        "critical",
+        "external",
+        "llm",
+        "mcp",
+        "iterative",
+        "dialogue",
+        "scoring"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Deep critical review via external LLM MCP with iterative dialogue and structured scoring.",
+      "legacy": {
+        "dirPath": "aris-research-review",
+        "skillFile": "skills/aris-research-review/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-auto-review-loop",
+        "aris-idea-discovery",
+        "aris-novelty-check",
+        "aris-research-refine"
+      ]
+    },
+    {
+      "name": "aris-research-refine",
+      "primaryIntent": "ideation",
+      "intents": [
+        "ideation"
+      ],
+      "capabilities": [
+        "research-planning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "research",
+        "refine",
+        "method",
+        "refinement",
+        "problem-anchored",
+        "iterative",
+        "scoring",
+        "7-dimension"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Problem-anchored iterative method refinement with 7-dimension scoring, up to 5 rounds targeting score >= 9.",
+      "legacy": {
+        "dirPath": "aris-research-refine",
+        "skillFile": "skills/aris-research-refine/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-idea-discovery",
+        "aris-research-refine-pipeline",
+        "aris-research-review",
+        "aris-experiment-plan"
+      ]
+    },
+    {
+      "name": "aris-research-refine-pipeline",
+      "primaryIntent": "ideation",
+      "intents": [
+        "ideation",
+        "experiment"
+      ],
+      "capabilities": [
+        "agent-workflow"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "research",
+        "refine",
+        "pipeline",
+        "end-to-end",
+        "experiment-plan",
+        "chained"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Chains research-refine and experiment-plan into a single end-to-end refinement flow.",
+      "legacy": {
+        "dirPath": "aris-research-refine-pipeline",
+        "skillFile": "skills/aris-research-refine-pipeline/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-research-refine",
+        "aris-experiment-plan",
+        "aris-idea-discovery"
+      ]
+    },
+    {
+      "name": "aris-run-experiment",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "deployment"
+      ],
+      "capabilities": [
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "run",
+        "experiment",
+        "deploy",
+        "local",
+        "ssh",
+        "vast.ai",
+        "modal",
+        "gpu",
+        "auto-retry"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Deploys experiments to local, remote SSH, Vast.ai, or Modal GPU environments with auto-retry.",
+      "legacy": {
+        "dirPath": "aris-run-experiment",
+        "skillFile": "skills/aris-run-experiment/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-experiment-bridge",
+        "aris-vast-gpu",
+        "aris-serverless-modal",
+        "aris-monitor-experiment"
+      ]
+    },
+    {
+      "name": "aris-experiment-plan",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment"
+      ],
+      "capabilities": [
+        "research-planning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "experiment",
+        "plan",
+        "claim-driven",
+        "roadmap",
+        "milestone",
+        "run",
+        "ordering",
+        "compute",
+        "budget"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Claim-driven experiment roadmap with milestone structure, run ordering, and compute budget.",
+      "legacy": {
+        "dirPath": "aris-experiment-plan",
+        "skillFile": "skills/aris-experiment-plan/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-experiment-bridge",
+        "aris-research-refine",
+        "aris-ablation-planner",
+        "aris-run-experiment"
+      ]
+    },
+    {
+      "name": "aris-result-to-claim",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing",
+        "evaluation"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "result",
+        "claim",
+        "validated",
+        "paper",
+        "claims",
+        "cross-model",
+        "judgment",
+        "conversion"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Converts experiment results into validated paper claims via cross-model judgment.",
+      "legacy": {
+        "dirPath": "aris-result-to-claim",
+        "skillFile": "skills/aris-result-to-claim/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "inno-experiment-analysis",
+        "aris-paper-plan",
+        "aris-paper-writing",
+        "aris-auto-review-loop"
+      ]
+    },
+    {
+      "name": "aris-paper-plan",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "research-planning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "paper",
+        "plan",
+        "claims-evidence",
+        "matrix",
+        "section",
+        "structure",
+        "figure",
+        "citation",
+        "scaffolding",
+        "review"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Claims-evidence matrix, section structure, figure plan, and citation scaffolding with external LLM review.",
+      "legacy": {
+        "dirPath": "aris-paper-plan",
+        "skillFile": "skills/aris-paper-plan/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-paper-writing",
+        "aris-result-to-claim",
+        "aris-paper-write",
+        "aris-paper-figure"
+      ]
+    },
+    {
+      "name": "aris-paper-write",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "visualization-reporting"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "paper",
+        "write",
+        "latex",
+        "section",
+        "generation",
+        "bibtex",
+        "dblp",
+        "crossref",
+        "de-ai",
+        "polish"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Section-by-section LaTeX generation with DBLP/CrossRef BibTeX fetching and de-AI polish.",
+      "legacy": {
+        "dirPath": "aris-paper-write",
+        "skillFile": "skills/aris-paper-write/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-paper-writing",
+        "aris-paper-plan",
+        "aris-paper-compile",
+        "aris-paper-figure"
+      ]
+    },
+    {
+      "name": "aris-paper-figure",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "visualization-reporting"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "paper",
+        "figure",
+        "matplotlib",
+        "seaborn",
+        "plots",
+        "latex",
+        "tables",
+        "publication-quality"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Publication-quality matplotlib/seaborn plots and LaTeX tables from experiment data.",
+      "legacy": {
+        "dirPath": "aris-paper-figure",
+        "skillFile": "skills/aris-paper-figure/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-paper-writing",
+        "aris-paper-write",
+        "aris-paper-illustration",
+        "inno-experiment-analysis"
+      ]
+    },
+    {
+      "name": "aris-paper-compile",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "paper",
+        "compile",
+        "latex",
+        "compilation",
+        "auto-fix",
+        "page-count",
+        "submission",
+        "readiness"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "LaTeX compilation with auto-fix, page count verification, and submission readiness checks.",
+      "legacy": {
+        "dirPath": "aris-paper-compile",
+        "skillFile": "skills/aris-paper-compile/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-paper-writing",
+        "aris-paper-write",
+        "aris-auto-paper-improvement-loop"
+      ]
+    },
+    {
+      "name": "aris-auto-paper-improvement-loop",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "writing"
+      ],
+      "capabilities": [
+        "agent-workflow"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "auto",
+        "paper",
+        "improvement",
+        "loop",
+        "external",
+        "llm",
+        "review",
+        "fix",
+        "recompile",
+        "polishing"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "2-round external LLM review/fix/recompile cycle for paper polishing.",
+      "legacy": {
+        "dirPath": "aris-auto-paper-improvement-loop",
+        "skillFile": "skills/aris-auto-paper-improvement-loop/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-paper-writing",
+        "aris-paper-compile",
+        "aris-auto-review-loop"
+      ]
+    },
+    {
+      "name": "aris-paper-illustration",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "multimodal"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "paper",
+        "illustration",
+        "figure",
+        "gemini",
+        "generation",
+        "multi-stage",
+        "supervisor",
+        "reviewer"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Multi-stage figure generation using Gemini with Claude as strict supervisor/reviewer.",
+      "legacy": {
+        "dirPath": "aris-paper-illustration",
+        "skillFile": "skills/aris-paper-illustration/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-paper-figure",
+        "aris-paper-writing",
+        "aris-mermaid-diagram"
+      ]
+    },
+    {
+      "name": "aris-paper-poster",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "visualization-reporting"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "paper",
+        "poster",
+        "conference",
+        "venue-specific",
+        "styling",
+        "generation"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Conference poster generation from compiled papers with venue-specific styling.",
+      "legacy": {
+        "dirPath": "aris-paper-poster",
+        "skillFile": "skills/aris-paper-poster/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-paper-writing",
+        "aris-paper-slides",
+        "aris-paper-compile"
+      ]
+    },
+    {
+      "name": "aris-paper-slides",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "visualization-reporting"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "paper",
+        "slides",
+        "conference",
+        "presentation",
+        "beamer",
+        "latex",
+        "speaker",
+        "notes"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Conference presentation slide generation using beamer LaTeX with speaker notes.",
+      "legacy": {
+        "dirPath": "aris-paper-slides",
+        "skillFile": "skills/aris-paper-slides/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-paper-writing",
+        "aris-paper-poster",
+        "aris-paper-figure"
+      ]
+    },
+    {
+      "name": "aris-arxiv",
+      "primaryIntent": "research",
+      "intents": [
+        "research"
+      ],
+      "capabilities": [
+        "search-retrieval"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "arxiv",
+        "search",
+        "pdf",
+        "download",
+        "json",
+        "preprint"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "arXiv search and PDF download with structured JSON output.",
+      "legacy": {
+        "dirPath": "aris-arxiv",
+        "skillFile": "skills/aris-arxiv/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-research-lit",
+        "aris-semantic-scholar",
+        "aris-novelty-check"
+      ]
+    },
+    {
+      "name": "aris-semantic-scholar",
+      "primaryIntent": "research",
+      "intents": [
+        "research"
+      ],
+      "capabilities": [
+        "search-retrieval"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "semantic-scholar",
+        "paper",
+        "search",
+        "api",
+        "filters",
+        "de-duplication",
+        "published",
+        "venue"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Published venue paper search via Semantic Scholar API with filters and de-duplication.",
+      "legacy": {
+        "dirPath": "aris-semantic-scholar",
+        "skillFile": "skills/aris-semantic-scholar/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-research-lit",
+        "aris-arxiv",
+        "aris-novelty-check"
+      ]
+    },
+    {
+      "name": "aris-research-wiki",
+      "primaryIntent": "data",
+      "intents": [
+        "data"
+      ],
+      "capabilities": [
+        "data-processing"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "research",
+        "wiki",
+        "knowledge",
+        "base",
+        "papers",
+        "ideas",
+        "experiments",
+        "claims",
+        "relationships",
+        "persistent"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Persistent research knowledge base: papers, ideas, experiments, claims with typed relationships.",
+      "legacy": {
+        "dirPath": "aris-research-wiki",
+        "skillFile": "skills/aris-research-wiki/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-research-lit",
+        "aris-idea-discovery",
+        "inno-experiment-analysis"
+      ]
+    },
+    {
+      "name": "aris-monitor-experiment",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment"
+      ],
+      "capabilities": [
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "monitor",
+        "experiment",
+        "ssh",
+        "training",
+        "screen",
+        "wandb",
+        "metrics",
+        "gpu",
+        "utilization"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "SSH monitoring of remote training: screen output, W&B metrics, GPU utilization.",
+      "legacy": {
+        "dirPath": "aris-monitor-experiment",
+        "skillFile": "skills/aris-monitor-experiment/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-run-experiment",
+        "aris-training-check"
+      ]
+    },
+    {
+      "name": "aris-meta-optimize",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation"
+      ],
+      "capabilities": [
+        "agent-workflow"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "meta",
+        "optimize",
+        "outer-loop",
+        "harness",
+        "usage",
+        "logs",
+        "skill",
+        "patches",
+        "cross-model",
+        "review"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Workflow M: corpus-read-only usage analysis, bottleneck succession and advisory patch proposals; landing requires separate human-invoked aris-meta-apply.",
+      "legacy": {
+        "dirPath": "aris-meta-optimize",
+        "skillFile": "skills/aris-meta-optimize/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-meta-apply",
+        "aris-auto-review-loop",
+        "aris-research-pipeline",
+        "aris-infra"
+      ]
+    },
+    {
+      "name": "aris-meta-apply",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation"
+      ],
+      "capabilities": [
+        "agent-workflow"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "meta",
+        "apply",
+        "human-gated",
+        "provenance",
+        "cross-model",
+        "patches"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Human-invoked Workflow M landing gate: selected patches, fresh cross-family jury, backups and provenance receipts.",
+      "legacy": {
+        "dirPath": "aris-meta-apply",
+        "skillFile": "skills/aris-meta-apply/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-meta-optimize",
+        "aris-infra"
+      ]
+    },
+    {
+      "name": "aris-feishu-notify",
+      "primaryIntent": "deployment",
+      "intents": [
+        "deployment"
+      ],
+      "capabilities": [
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "feishu",
+        "lark",
+        "notification",
+        "mobile",
+        "human-in-the-loop",
+        "overnight",
+        "runs"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Feishu/Lark mobile notifications for human-in-the-loop during overnight runs.",
+      "legacy": {
+        "dirPath": "aris-feishu-notify",
+        "skillFile": "skills/aris-feishu-notify/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-infra",
+        "aris-monitor-experiment",
+        "aris-run-experiment"
+      ]
+    },
+    {
+      "name": "aris-training-check",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "evaluation"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "training",
+        "check",
+        "wandb",
+        "metrics",
+        "monitoring",
+        "nan",
+        "divergence",
+        "idle",
+        "gpu"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Periodic W&B metric monitoring during training. Catches NaN, divergence, idle GPUs.",
+      "legacy": {
+        "dirPath": "aris-training-check",
+        "skillFile": "skills/aris-training-check/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-monitor-experiment",
+        "aris-run-experiment"
+      ]
+    },
+    {
+      "name": "aris-vast-gpu",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "deployment"
+      ],
+      "capabilities": [
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "vast",
+        "gpu",
+        "lifecycle",
+        "task-driven",
+        "selection",
+        "cost",
+        "optimization",
+        "rent",
+        "setup",
+        "destroy"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Full vast.ai GPU lifecycle: task-driven selection, cost optimization, rent, setup, destroy.",
+      "legacy": {
+        "dirPath": "aris-vast-gpu",
+        "skillFile": "skills/aris-vast-gpu/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-run-experiment",
+        "aris-serverless-modal",
+        "aris-experiment-bridge"
+      ]
+    },
+    {
+      "name": "aris-serverless-modal",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "deployment"
+      ],
+      "capabilities": [
+        "infrastructure-ops"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "serverless",
+        "modal",
+        "gpu",
+        "cost",
+        "estimation",
+        "launcher",
+        "patterns",
+        "per-second",
+        "billing"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Modal serverless GPU skill: cost estimation, launcher patterns, per-second billing.",
+      "legacy": {
+        "dirPath": "aris-serverless-modal",
+        "skillFile": "skills/aris-serverless-modal/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-run-experiment",
+        "aris-vast-gpu",
+        "aris-experiment-bridge"
+      ]
+    },
+    {
+      "name": "aris-ablation-planner",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment"
+      ],
+      "capabilities": [
+        "research-planning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "ablation",
+        "planner",
+        "study",
+        "design",
+        "reviewer",
+        "perspective",
+        "cross-model",
+        "feasibility"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Designs ablation studies from reviewer perspective using cross-model feasibility review.",
+      "legacy": {
+        "dirPath": "aris-ablation-planner",
+        "skillFile": "skills/aris-ablation-planner/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-experiment-plan",
+        "aris-rebuttal",
+        "aris-auto-review-loop"
+      ]
+    },
+    {
+      "name": "aris-dse-loop",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment"
+      ],
+      "capabilities": [
+        "agent-workflow"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "dse",
+        "design",
+        "space",
+        "exploration",
+        "computer",
+        "architecture",
+        "eda",
+        "pareto",
+        "frontier",
+        "autonomous"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Autonomous design space exploration for computer architecture/EDA with Pareto frontier.",
+      "legacy": {
+        "dirPath": "aris-dse-loop",
+        "skillFile": "skills/aris-dse-loop/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-experiment-bridge",
+        "aris-experiment-plan",
+        "inno-experiment-analysis"
+      ]
+    },
+    {
+      "name": "aris-formula-derivation",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "research-planning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "formula",
+        "derivation",
+        "invariant",
+        "assumption",
+        "normalization",
+        "step",
+        "classification",
+        "mathematical"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Structures formula derivations: invariant selection, assumption normalization, step classification.",
+      "legacy": {
+        "dirPath": "aris-formula-derivation",
+        "skillFile": "skills/aris-formula-derivation/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-proof-writer",
+        "aris-paper-write",
+        "aris-paper-writing"
+      ]
+    },
+    {
+      "name": "aris-mermaid-diagram",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "visualization-reporting"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "mermaid",
+        "diagram",
+        "katex",
+        "math",
+        "syntax",
+        "verification",
+        "academic",
+        "style",
+        "guidelines"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Mermaid diagram generation with KaTeX math, syntax verification, and academic style guidelines.",
+      "legacy": {
+        "dirPath": "aris-mermaid-diagram",
+        "skillFile": "skills/aris-mermaid-diagram/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-paper-illustration",
+        "aris-paper-figure"
+      ]
+    },
+    {
+      "name": "aris-proof-writer",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "research-planning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "aris",
+        "proof",
+        "writer",
+        "mathematical",
+        "rigorous",
+        "claim",
+        "classification",
+        "dependency",
+        "maps"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "Rigorous mathematical proof writing with claim classification and dependency maps.",
+      "legacy": {
+        "dirPath": "aris-proof-writer",
+        "skillFile": "skills/aris-proof-writer/SKILL.md",
+        "topLevelGroup": "ARIS",
+        "collection": "ARIS Research Pipeline"
+      },
+      "owner": "wanshuiyin/ARIS",
+      "relatedSkills": [
+        "aris-formula-derivation",
+        "aris-paper-write",
+        "aris-paper-writing"
+      ]
+    },
+    {
+      "name": "autoresearch",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment",
+        "evaluation",
+        "deployment"
+      ],
+      "capabilities": [
+        "agent-workflow"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "autoresearch",
+        "karpathy",
+        "autonomous",
+        "iteration",
+        "loop",
+        "debug",
+        "fix",
+        "ship",
+        "security",
+        "predict",
+        "scenario",
+        "learn"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Autonomous goal-directed iteration engine with 9 subcommands: main loop, plan, debug, fix, security audit, ship, scenario generation, multi-persona prediction, and documentation. Zero dependencies.",
+      "legacy": {
+        "dirPath": "autoresearch",
+        "skillFile": "skills/autoresearch/SKILL.md",
+        "topLevelGroup": "Autoresearch",
+        "collection": "Autoresearch"
+      },
+      "owner": "uditgoenka/autoresearch",
+      "relatedSkills": []
+    },
+    {
+      "name": "ds-scout",
+      "primaryIntent": "research",
+      "intents": [
+        "research"
+      ],
+      "capabilities": [
+        "search-retrieval",
+        "research-planning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "deepscientist",
+        "scout",
+        "autonomous",
+        "research"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "DeepScientist: Literature scouting, problem framing, dataset/metric clarification, and baseline discovery.",
+      "legacy": {
+        "dirPath": "ds-scout",
+        "skillFile": "skills/ds-scout/SKILL.md",
+        "topLevelGroup": "DeepScientist",
+        "collection": "DeepScientist"
+      },
+      "owner": "ResearAI/DeepScientist",
+      "relatedSkills": [
+        "ds-baseline",
+        "ds-idea",
+        "ds-experiment",
+        "ds-analysis-campaign",
+        "ds-optimize"
+      ]
+    },
+    {
+      "name": "ds-baseline",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment"
+      ],
+      "capabilities": [
+        "agent-workflow"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "deepscientist",
+        "baseline",
+        "autonomous",
+        "research"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "DeepScientist: Reproduce, repair, verify, and compare baselines for a research quest.",
+      "legacy": {
+        "dirPath": "ds-baseline",
+        "skillFile": "skills/ds-baseline/SKILL.md",
+        "topLevelGroup": "DeepScientist",
+        "collection": "DeepScientist"
+      },
+      "owner": "ResearAI/DeepScientist",
+      "relatedSkills": [
+        "ds-scout",
+        "ds-idea",
+        "ds-experiment",
+        "ds-analysis-campaign",
+        "ds-optimize"
+      ]
+    },
+    {
+      "name": "ds-idea",
+      "primaryIntent": "ideation",
+      "intents": [
+        "ideation"
+      ],
+      "capabilities": [
+        "research-planning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "deepscientist",
+        "idea",
+        "autonomous",
+        "research"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "DeepScientist: Generate concrete hypotheses, analyze limitations, propose candidate research directions.",
+      "legacy": {
+        "dirPath": "ds-idea",
+        "skillFile": "skills/ds-idea/SKILL.md",
+        "topLevelGroup": "DeepScientist",
+        "collection": "DeepScientist"
+      },
+      "owner": "ResearAI/DeepScientist",
+      "relatedSkills": [
+        "ds-scout",
+        "ds-baseline",
+        "ds-experiment",
+        "ds-analysis-campaign",
+        "ds-optimize"
+      ]
+    },
+    {
+      "name": "ds-experiment",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment"
+      ],
+      "capabilities": [
+        "agent-workflow",
+        "training-tuning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "deepscientist",
+        "experiment",
+        "autonomous",
+        "research"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "DeepScientist: Implementation pass or main experiment run tied to a selected idea and baseline.",
+      "legacy": {
+        "dirPath": "ds-experiment",
+        "skillFile": "skills/ds-experiment/SKILL.md",
+        "topLevelGroup": "DeepScientist",
+        "collection": "DeepScientist"
+      },
+      "owner": "ResearAI/DeepScientist",
+      "relatedSkills": [
+        "ds-scout",
+        "ds-baseline",
+        "ds-idea",
+        "ds-analysis-campaign",
+        "ds-optimize"
+      ]
+    },
+    {
+      "name": "ds-analysis-campaign",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation",
+        "experiment"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "deepscientist",
+        "analysis-campaign",
+        "autonomous",
+        "research"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "DeepScientist: Follow-up ablations, robustness checks, error analysis, and failure analysis.",
+      "legacy": {
+        "dirPath": "ds-analysis-campaign",
+        "skillFile": "skills/ds-analysis-campaign/SKILL.md",
+        "topLevelGroup": "DeepScientist",
+        "collection": "DeepScientist"
+      },
+      "owner": "ResearAI/DeepScientist",
+      "relatedSkills": [
+        "ds-scout",
+        "ds-baseline",
+        "ds-idea",
+        "ds-experiment",
+        "ds-optimize"
+      ]
+    },
+    {
+      "name": "ds-optimize",
+      "primaryIntent": "experiment",
+      "intents": [
+        "experiment"
+      ],
+      "capabilities": [
+        "agent-workflow"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "deepscientist",
+        "optimize",
+        "autonomous",
+        "research"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "DeepScientist: Algorithm-first iterative improvement with optimization frontier and branch promotion.",
+      "legacy": {
+        "dirPath": "ds-optimize",
+        "skillFile": "skills/ds-optimize/SKILL.md",
+        "topLevelGroup": "DeepScientist",
+        "collection": "DeepScientist"
+      },
+      "owner": "ResearAI/DeepScientist",
+      "relatedSkills": [
+        "ds-scout",
+        "ds-baseline",
+        "ds-idea",
+        "ds-experiment",
+        "ds-analysis-campaign"
+      ]
+    },
+    {
+      "name": "ds-write",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "visualization-reporting"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "deepscientist",
+        "write",
+        "autonomous",
+        "research"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "DeepScientist: Draft or refine a paper, report, or research summary from accepted evidence.",
+      "legacy": {
+        "dirPath": "ds-write",
+        "skillFile": "skills/ds-write/SKILL.md",
+        "topLevelGroup": "DeepScientist",
+        "collection": "DeepScientist"
+      },
+      "owner": "ResearAI/DeepScientist",
+      "relatedSkills": [
+        "ds-scout",
+        "ds-baseline",
+        "ds-idea",
+        "ds-experiment",
+        "ds-analysis-campaign"
+      ]
+    },
+    {
+      "name": "ds-review",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "deepscientist",
+        "review",
+        "autonomous",
+        "research"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "DeepScientist: Independent skeptical audit of a draft/paper before finalization.",
+      "legacy": {
+        "dirPath": "ds-review",
+        "skillFile": "skills/ds-review/SKILL.md",
+        "topLevelGroup": "DeepScientist",
+        "collection": "DeepScientist"
+      },
+      "owner": "ResearAI/DeepScientist",
+      "relatedSkills": [
+        "ds-scout",
+        "ds-baseline",
+        "ds-idea",
+        "ds-experiment",
+        "ds-analysis-campaign"
+      ]
+    },
+    {
+      "name": "ds-rebuttal",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing",
+        "evaluation"
+      ],
+      "capabilities": [
+        "agent-workflow"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "deepscientist",
+        "rebuttal",
+        "autonomous",
+        "research"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "DeepScientist: Map reviewer feedback into experiments, manuscript deltas, and rebuttal response.",
+      "legacy": {
+        "dirPath": "ds-rebuttal",
+        "skillFile": "skills/ds-rebuttal/SKILL.md",
+        "topLevelGroup": "DeepScientist",
+        "collection": "DeepScientist"
+      },
+      "owner": "ResearAI/DeepScientist",
+      "relatedSkills": [
+        "ds-scout",
+        "ds-baseline",
+        "ds-idea",
+        "ds-experiment",
+        "ds-analysis-campaign"
+      ]
+    },
+    {
+      "name": "ds-figure-polish",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "visualization-reporting"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "deepscientist",
+        "figure-polish",
+        "autonomous",
+        "research"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "DeepScientist: Publication-quality figure refinement with render-inspect-revise workflow.",
+      "legacy": {
+        "dirPath": "ds-figure-polish",
+        "skillFile": "skills/ds-figure-polish/SKILL.md",
+        "topLevelGroup": "DeepScientist",
+        "collection": "DeepScientist"
+      },
+      "owner": "ResearAI/DeepScientist",
+      "relatedSkills": [
+        "ds-scout",
+        "ds-baseline",
+        "ds-idea",
+        "ds-experiment",
+        "ds-analysis-campaign"
+      ]
+    },
+    {
+      "name": "ds-finalize",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "agent-workflow"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "deepscientist",
+        "finalize",
+        "autonomous",
+        "research"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "DeepScientist: Consolidate final claims, limitations, recommendations, and summary state.",
+      "legacy": {
+        "dirPath": "ds-finalize",
+        "skillFile": "skills/ds-finalize/SKILL.md",
+        "topLevelGroup": "DeepScientist",
+        "collection": "DeepScientist"
+      },
+      "owner": "ResearAI/DeepScientist",
+      "relatedSkills": [
+        "ds-scout",
+        "ds-baseline",
+        "ds-idea",
+        "ds-experiment",
+        "ds-analysis-campaign"
+      ]
+    },
+    {
+      "name": "ds-intake-audit",
+      "primaryIntent": "evaluation",
+      "intents": [
+        "evaluation"
+      ],
+      "capabilities": [
+        "evaluation-benchmarking"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "deepscientist",
+        "intake-audit",
+        "autonomous",
+        "research"
+      ],
+      "source": "imported",
+      "status": "candidate",
+      "summary": "DeepScientist: Audit, trust-rank, and reconcile existing baselines/results/drafts.",
+      "legacy": {
+        "dirPath": "ds-intake-audit",
+        "skillFile": "skills/ds-intake-audit/SKILL.md",
+        "topLevelGroup": "DeepScientist",
+        "collection": "DeepScientist"
+      },
+      "owner": "ResearAI/DeepScientist",
+      "relatedSkills": [
+        "ds-scout",
+        "ds-baseline",
+        "ds-idea",
+        "ds-experiment",
+        "ds-analysis-campaign"
+      ]
+    },
+    {
+      "name": "ds-full-pipeline",
+      "primaryIntent": "research",
+      "intents": [
+        "research",
+        "experiment",
+        "writing"
+      ],
+      "capabilities": [
+        "agent-workflow",
+        "research-planning"
+      ],
+      "domains": [
+        "cs-ai"
+      ],
+      "keywords": [
+        "deepscientist",
+        "full-pipeline",
+        "end-to-end",
+        "autonomous",
+        "research"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "DeepScientist full pipeline: scout → baseline → idea → experiment → analysis → optimize → write → review → finalize.",
+      "legacy": {
+        "dirPath": "ds-full-pipeline",
+        "skillFile": "skills/ds-full-pipeline/SKILL.md",
+        "topLevelGroup": "DeepScientist",
+        "collection": "DeepScientist"
+      },
+      "owner": "ResearAI/DeepScientist",
+      "relatedSkills": [
+        "ds-scout",
+        "ds-experiment",
+        "ds-write",
+        "ds-review"
+      ]
+    },
+    {
+      "name": "writing-style",
+      "primaryIntent": "writing",
+      "intents": [
+        "writing"
+      ],
+      "capabilities": [
+        "visualization-reporting"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "writing-style",
+        "paper writing",
+        "visualization-reporting",
+        "writing",
+        "style",
+        "apply",
+        "21",
+        "prose",
+        "rules",
+        "from",
+        "elements",
+        "agent"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Apply the 21 prose rules from \"The Elements of Agent Style\" — 12 canonical rules (Strunk, Orwell, Pinker) plus 9 field-observed AI-output patterns. Use when the user says \"writing style\", \"agent style\", \"apply style rules\", \"style review\",...",
+      "legacy": {
+        "dirPath": "writing-style",
+        "skillFile": "skills/writing-style/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Paper Writing",
+        "domain": "General"
+      },
+      "owner": "yzhao062/agent-style",
+      "relatedSkills": [
+        "ml-paper-writing",
+        "scientific-writing",
+        "inno-figure-gen",
+        "inno-humanizer"
+      ]
+    },
+    {
+      "name": "news-idea-briefing",
+      "primaryIntent": "research",
+      "intents": [
+        "research"
+      ],
+      "capabilities": [
+        "research-planning",
+        "data-processing"
+      ],
+      "domains": [
+        "general"
+      ],
+      "keywords": [
+        "news-idea-briefing",
+        "research-planning",
+        "data-processing",
+        "news",
+        "idea",
+        "briefing",
+        "read",
+        "latest",
+        "feed",
+        "results",
+        "server",
+        "data"
+      ],
+      "source": "imported",
+      "status": "verified",
+      "summary": "Read the latest news feed results (server/data/news-results-*.json), cluster items by topic, and generate grounded research idea seeds with citations. Use when the user wants to turn their daily news into actionable ideation proposals, or...",
+      "legacy": {
+        "dirPath": "news-idea-briefing",
+        "skillFile": "skills/news-idea-briefing/SKILL.md",
+        "topLevelGroup": "Standalone",
+        "collection": "Standalone",
+        "domain": "General"
+      },
+      "relatedSkills": [
+        "autoresearch",
+        "ds-full-pipeline",
+        "inno-pipeline-planner",
+        "inno-prepare-resources"
+      ]
+    }
+  ]
+}

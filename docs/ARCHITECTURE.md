@@ -119,7 +119,7 @@ start({template, projectPath, goal})
 
 1. 面板不新增第二条执行路径：要跑东西，要么 `/api/agent`，要么统一 `callers.chat`。
 2. 角色名固定四个（`advisor` / `worker` / `reviewer` / `image`），新增的应该是 provider，不是角色。
-3. 技能正文只从 dr-claw 的 `skills-repo` 读，插件不复制、不改写技能文件；暴露给 DSH 的方式是链接，不是拷贝。
+3. 技能正文来自 `skills-repo/`：插件自带一份（`skills.json` + 每个技能一份 `SKILL.md`），解析顺序是先插件目录、再 `installDir` / `DR_CLAW_HOME` / `~` 下的 dr-claw 目录，所以装了引擎就能指向更新的一份。暴露给 DSH 的方式是链接，不是拷贝。
 4. 对 `~/.dsh/skills` 的写入只增删 `.paper-claw-skills.json` 清单里属于本插件的条目，用户目录永不覆盖。
 5. 任何「缺模型」的路径都必须给出人能读懂的原因（`missing` / `keyless` / `attempts`），不允许静默返回空。
 6. 前端不引入构建依赖，所有样式进 `client.js` 的 `CSS` 字符串，靠 `currentColor` 与半透明边框适配明暗主题。

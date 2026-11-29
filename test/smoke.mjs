@@ -20,6 +20,17 @@ const pluginRoot = join(here, '..')
 const drClawRoot = process.env.DR_CLAW_ROOT ?? join(homedir(), 'dr-claw')
 
 const work = mkdtempSync(join(tmpdir(), 'paper-claw-smoke-'))
+// A stand-in dr-claw engine: the plugin ships its own skills, but first-run
+// provider seeding reads the engine's .env / codex config, so the test needs
+// one on disk instead of the author's machine.
+const engineRoot = join(work, 'dr-claw-engine')
+mkdirSync(join(engineRoot, 'app', 'dr-claw', '.codex-home'), { recursive: true })
+writeFileSync(join(engineRoot, 'app', 'dr-claw', '.env'), 'SCOSINE_API_KEY=sk-test-fixture-key\n', 'utf8')
+writeFileSync(
+  join(engineRoot, 'app', 'dr-claw', '.codex-home', 'config.toml'),
+  ['model = "relay-model"', 'model_provider = "relay"', '', '[model_providers.relay]', 'name = "relay"', 'base_url = "https://api.example/v1"', 'env_key = "SCOSINE_API_KEY"'].join('\n'),
+  'utf8',
+)
 process.env.DR_CLAW_STATE_DIR = work
 
 const load = (relative) => import(pathToFileURL(join(pluginRoot, relative)).href)
@@ -95,7 +106,7 @@ assert.equal(plugin.VERSION, '1.4.0', 'plugin version')
 assert.equal(plugin.name, 'paper-claw', 'loader identity')
 
 const config = {
-  installDir: drClawRoot,
+  installDir: engineRoot,
   port: 3999,
   apiKeyEnv: 'DR_CLAW_API_KEY',
   defaultProvider: 'codex',
@@ -368,7 +379,7 @@ assert.ok(badUrl.error.includes('base URL'), 'refusal names the missing field')
 // ── 11) settings: safe writes only ─────────────────────────────────────────
 const settings = await call('settings')
 assert.equal(settings.status, 200, 'settings 200')
-assert.equal(settings.body.config.installDir, drClawRoot, 'install dir reported')
+assert.equal(settings.body.config.installDir, engineRoot, 'install dir reported')
 assert.ok(settings.body.runtime.codex.wireApi === 'responses' || settings.body.runtime.codex.wireApi === undefined, 'wire_api untouched')
 assert.equal(settings.body.runtime.envKeyName.length > 0, true, 'env key name resolved')
 

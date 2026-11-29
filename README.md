@@ -109,7 +109,7 @@ git clone https://github.com/neuralsun/paper-claw.git "$HOME\plugins\paper-claw"
 powershell -ExecutionPolicy Bypass -File "$HOME\plugins\paper-claw\install.ps1" -SkipPnpm
 ```
 
-脚本做三件事：注册本地插件、把技能链接进 `~/.dsh/skills`、跑一次自检。装完**重启 DSH**，右侧栏出现 paper-claw 图标。
+脚本做三件事：注册本地插件、把技能链接进 `~/.dsh/skills`、跑一次自检。技能库随包自带（`skills-repo/`），不依赖任何外部目录。装完**重启 DSH**，右侧栏出现 paper-claw 图标。
 
 已有 pnpm 环境可去掉 `-SkipPnpm`。挂进 workspace 的 `dependencies`：`"paper-claw": "link:C:/Users/<you>/plugins/paper-claw"`。卸载：`uninstall.ps1 -RestoreBackup`。macOS / Linux 目录同为 `~/plugins/paper-claw`，`install.ps1` 在 `pwsh` 下执行。
 
@@ -217,6 +217,8 @@ node test/preview-panel.mjs --dark   # 生成面板静态预览 HTML
 
 ---
 
-底层引擎沿用本机 **dr-claw** 的技能库与执行能力，插件把它的技能与多模型角色搬进 DSH；引擎目录、环境变量、端口沿用 dr-claw 的命名，只有面板与工具前缀是 `paper-claw` / `paper_claw_*`，旧状态会自动从 `~/.dsh/dr-claw/state.json` 迁移。
+技能库**随插件分发**：`skills-repo/` 一起打包（约 10 MB），装好就能检索、就能 `/技能名` 调用，不需要另装引擎。
+
+本机若已有 **dr-claw** 引擎，`paper_claw_ask` 可以把完整技能流水线交给它的 agent 执行（能跑 CLI、能改文件）；没有也不影响其余功能。引擎的目录、环境变量、端口沿用 dr-claw 的命名，只有面板与工具前缀是 `paper-claw` / `paper_claw_*`，旧状态会自动从 `~/.dsh/dr-claw/state.json` 迁移。
 
 MIT © 2026 YG · [LICENSE](LICENSE) · 问题与建议走 [Issues](https://github.com/neuralsun/paper-claw/issues)
