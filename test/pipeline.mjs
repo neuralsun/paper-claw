@@ -8,13 +8,13 @@
  */
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const pluginRoot = join(here, '..')
-const drClawRoot = 'B:\\桌面\\RAE\\paper_工具\\dr-claw-离线版'
+const drClawRoot = process.env.DR_CLAW_ROOT ?? join(homedir(), 'dr-claw')
 
 const work = mkdtempSync(join(tmpdir(), 'paper-claw-pipeline-'))
 process.env.DR_CLAW_STATE_DIR = work
