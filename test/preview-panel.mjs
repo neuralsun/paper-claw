@@ -52,13 +52,13 @@ const html = `<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>
       <span class="drc-logo">${logo}</span>
       <div class="drc-hero-text">
         <h2>paper-claw 控制台 <span class="drc-ver">v${version}</span></h2>
-        <p>多模型科研编队 · 导师定方向 · 研究生干活 · 审稿人挑错 · 画图出图 · 121 技能内置</p>
+        <p>多模型科研编队 · 导师定方向 · 研究生干活 · 审稿人挑错 · 画图出图 · 技能全内置</p>
       </div>
     </div>
     <div class="drc-hero-meta">
       <span class="drc-live">运行中</span>
       ${badge('ok', '编队 3/4')}
-      ${badge('info', '技能 121')}
+      ${badge('info', '技能库')}
       ${badge('ok', '服务 在线')}
       ${badge('', '工具 9')}
     </div>
@@ -77,11 +77,11 @@ const html = `<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>
     <div class="drc-grid">
       <div class="drc-card">
         <div class="drc-row-between"><h3>插件状态</h3>${badge('ok', '已加载')}</div>
-        ${kv([['版本', `${version}（运行 ${version}）`], ['进程', 'pid 43120 · 路由 27 个'], ['技能', '121 个 · 8 阶段'], ['路由', '前端工具 9 个']])}
+        ${kv([['版本', `${version}（运行 ${version}）`], ['进程', 'pid 43120 · 路由 27 个'], ['技能', '全内置 · 8 阶段'], ['路由', '前端工具 9 个']])}
       </div>
       <div class="drc-card">
         <div class="drc-row-between"><h3>paper-claw 服务</h3>${badge('ok', '在线 42 ms')}</div>
-        ${kv([['端口', '3001'], ['目录', 'B:\\桌面\\RAE\\paper_工具\\dr-claw-离线版', true], ['应用 Key', '已配置（文件）'], ['模型 Key', '已填写 sk-a…z123']])}
+        ${kv([['端口', '3001'], ['目录', 'D:\\research\\dr-claw', true], ['应用 Key', '已配置（文件）'], ['模型 Key', '已填写 sk-demo…demo']])}
         <p class="drc-hint">执行方式：优先走 agent（有 CLI / 文件权限），失败自动降级为直连模型。</p>
       </div>
     </div>

@@ -56,7 +56,7 @@ if ($rootOk) {
   Info "dr-claw 目录：$InstallDir"
 } else {
   $InstallDir = ""
-  Write-Host "[install] 没找到 dr-claw-离线版：插件本体照装，但 121 个技能与 agent 执行暂时不可用。" -ForegroundColor Yellow
+  Write-Host "[install] 没找到 dr-claw-离线版：插件本体照装，但技能与 agent 执行暂时不可用。" -ForegroundColor Yellow
   Write-Host "[install]   补上就重跑一次：-InstallDir ""<解压路径>\dr-claw-离线版""" -ForegroundColor Yellow
 }
 
@@ -114,7 +114,7 @@ if (Test-Path $patchPath) {
   } else {
     $block = @"
 
-# ── paper-claw（本地插件：121 个技能 + 10 个工具 + 七页面板 + 科研流水线）──
+# ── paper-claw（本地插件：技能库 + 10 个工具 + 七页面板 + 科研流水线）──
 # tools: status / skills / skill / progress / knowledge / advisor / image / pipeline / ask / launch
 # 面板：/api/paper-claw/*（27 个端点），模型 Key 在面板「模型编队」里填。
 - id: paper-claw
@@ -235,7 +235,7 @@ import('file:///$($linkPath -replace '\\','/')/index.js').then(async (m) => {
   const skills = catalog ? catalog.candidates.length : 0;
   console.log('OK name=' + m.name + ' tools=' + tools.length + ' routes=' + routes.length + ' skills=' + skills);
   if (tools.length !== 10 || routes.length !== 31) process.exit(2);
-  if (services.provider && catalog && catalog.candidates.length !== 121) process.exit(3);
+  if (services.provider && catalog && catalog.candidates.length === 0) process.exit(3);
 }).catch((e) => { console.error('LOAD FAILED: ' + (e && e.message)); process.exit(1) });
 "@
 
@@ -250,7 +250,7 @@ Write-Host ""
 Write-Host "完成。重启 DeepSeek Harness 后生效：" -ForegroundColor Green
 Write-Host "  · 10 个工具：status / skills / skill / progress / knowledge / advisor / image / pipeline / ask / launch"
 if ($rootOk) {
-  Write-Host "  · 121 个 dr-claw 引擎技能进入技能目录，面板「知识库」可按中文意图检索"
+  Write-Host "  · dr-claw 引擎技能进入技能目录，面板「知识库」可按中文意图检索"
 } else {
   Write-Host "  · 还没接 dr-claw-离线版：技能库为空，只装了插件本体和面板" -ForegroundColor Yellow
 }

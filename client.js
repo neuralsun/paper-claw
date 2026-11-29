@@ -18,7 +18,7 @@ window.__ModuleLoader__.load({
 
     const zh = {
       title: 'paper-claw 控制台',
-      subtitle: '多模型科研编队 · 导师定方向 · 研究生干活 · 审稿人挑错 · 画图出图 · 121 技能内置 · provider 随时换',
+      subtitle: '多模型科研编队 · 导师定方向 · 研究生干活 · 审稿人挑错 · 画图出图 · 技能全内置 · provider 随时换',
       tabOverview: '概览',
       tabModels: '模型编队',
       tabKnowledge: '知识库',
@@ -812,7 +812,7 @@ window.__ModuleLoader__.load({
 
       return h('div', { className: 'drc-body' },
         h(Card, { title: '技能知识库', sub: `${result?.total ?? stages?.total ?? 0} 个` },
-          h('p', { className: 'drc-hint' }, '121 个技能已内置进插件：任何模型（导师/研究生/画图）都能按意图检索并读取 SKILL.md，不依赖 dr-claw 是否在跑。'),
+          h('p', { className: 'drc-hint' }, '技能已全部内置进插件：任何模型（导师/研究生/画图）都能按意图检索并读取 SKILL.md，不依赖 dr-claw 是否在跑。'),
           h('div', { className: 'drc-role-state', 'data-ready': links?.ok && (links?.missing ?? 1) === 0 ? 1 : 0 },
             h('span', null, links
               ? `DSH 技能目录：${links.linked}/${links.total} 已链接 → ${links.dir}`
@@ -879,7 +879,7 @@ window.__ModuleLoader__.load({
 
       useEffect(() => {
         let alive = true
-        api('knowledge/search', { query: '', limit: 121 })
+        api('knowledge/search', { query: '', limit: 200 })
           .then((result) => { if (alive) setSkills(result.skills ?? []) })
           .catch(() => {})
         return () => { alive = false }
@@ -1043,7 +1043,7 @@ window.__ModuleLoader__.load({
             ? null
             : h('p', { className: 'drc-hint' }, '还没添加项目目录，下面是自动扫描到的候选；添加后进度会一直跟踪。'),
           h('div', { className: 'drc-row' },
-            h('input', { className: 'drc-input', value, placeholder: '添加项目根目录，例如 B:\\桌面\\RAE\\paper_工具\\prodect', onChange: (event) => setValue(event.target.value) }),
+            h('input', { className: 'drc-input', value, placeholder: '添加项目根目录，例如 D:\\research\\my-project', onChange: (event) => setValue(event.target.value) }),
             h('button', { className: 'drc-btn', 'data-kind': 'primary', disabled: !value.trim(), onClick: async () => { await addRoot(value.trim()); setValue('') } }, t('add'))),
           (found?.candidates ?? []).length > 0
             ? h('div', { className: 'drc-list' },
@@ -1161,7 +1161,7 @@ window.__ModuleLoader__.load({
             h(Field, { label: '调用超时 ms' }, h('input', { className: 'drc-input', value: form.timeoutMs, onChange: (event) => set({ timeoutMs: Number(event.target.value) || 600000 }) }))),
           h('div', { className: 'drc-row' },
             h('label', { className: 'drc-hint', style: { display: 'flex', gap: 5, alignItems: 'center' } },
-              h('input', { type: 'checkbox', checked: form.exposeSkills, onChange: (event) => set({ exposeSkills: event.target.checked }) }), '把 121 个技能注册进 DSH'),
+              h('input', { type: 'checkbox', checked: form.exposeSkills, onChange: (event) => set({ exposeSkills: event.target.checked }) }), '把技能注册进 DSH'),
             h('label', { className: 'drc-hint', style: { display: 'flex', gap: 5, alignItems: 'center' } },
               h('input', { type: 'checkbox', checked: form.allowLaunch, onChange: (event) => set({ allowLaunch: event.target.checked }) }), '允许面板/工具启动 dr-claw')),
           note ? h('div', { className: 'drc-ok' }, note) : null,
@@ -1453,7 +1453,7 @@ window.__ModuleLoader__.load({
     const en = {
       ...zh,
       title: 'dr-claw console',
-      subtitle: 'Multi-model research team: advisor plans, worker executes, image role draws, 121 skills built in',
+      subtitle: 'Multi-model research team: advisor plans, worker executes, image role draws, bundled skills built in',
       tabOverview: 'Overview',
       tabModels: 'Model team',
       tabKnowledge: 'Knowledge',

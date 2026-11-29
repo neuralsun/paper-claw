@@ -10,7 +10,7 @@
 | DeepSeek Harness（0.2.x，已初始化 `desktop` profile） | 是 | 插件挂在 `%USERPROFILE%\.dsh\profiles\desktop`。判断标准：这个目录存在，且有 `package.json` |
 | `paper-claw-1.4.0.zip` | 是 | 解压到任意目录，例如 `%USERPROFILE%\plugins\paper-claw` |
 | Node.js 20+ | 否 | PATH 里没有 node 时，脚本会用 DSH 自带的 `resources\app\runtime\...\node.exe` |
-| `dr-claw-离线版`（1.7 GB） | 否 | 有它才有 121 个技能 + `paper_claw_ask` 的 agent 执行 |
+| `dr-claw-离线版`（1.7 GB） | 否 | 有它才有完整技能库 + `paper_claw_ask` 的 agent 执行 |
 | 只含 `skills-repo\skills.json` 的目录（10 MB） | 否 | 轻量分发：技能检索/知识库可用，agent 执行不可用 |
 
 **没有 dr-claw 也能装**：9 个工具、六页面板、模型编队照常工作，只是技能库为空、`paper_claw_ask` 直接走模型不出图 agent 流程。装完再补 dr-claw 就重跑一次脚本。
@@ -64,5 +64,5 @@ Compress-Archive -Path "D:\tools\dr-claw-离线版\skills-repo" -DestinationPath
 - **`DSH profile 不存在`**：先启动一次 DSH 桌面版，让它把 `%USERPROFILE%\.dsh\profiles\desktop` 建出来。
 - **中文路径**：`powershell -File` 传中文参数在某些代码页下会乱码，最稳的写法是设环境变量再跑：`$env:DR_CLAW_HOME = "D:\工具\dr-claw-离线版"`，然后不带 `-InstallDir` 执行。
 - **插件装了但面板没变**：插件是宿主侧代码，必须重启 DSH；gui 里刷新页面不够。
-- **技能在 DSH 技能面板里看不到**：面板「知识库」页点一次「重建链接」，它会把 `skills-repo` 里 121 个技能软链到 `%USERPROFILE%\.dsh\skills`。
+- **技能在 DSH 技能面板里看不到**：面板「知识库」页点一次「重建链接」，它会把 `skills-repo` 里的技能软链到 `%USERPROFILE%\.dsh\skills`。
 - **要撤回**：`powershell -ExecutionPolicy Bypass -File .\uninstall.ps1 -RestoreBackup`。

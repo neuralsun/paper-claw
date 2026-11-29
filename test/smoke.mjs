@@ -5,7 +5,7 @@
  * network, no dr-claw server. Everything that touches disk is redirected into a
  * temp directory, so a test run never edits the user's profile or state.
  *
- * Covers: tool set, panel route surface, the 121-skill knowledge base, model
+ * Covers: tool set, panel route surface, the skill knowledge base, model
  * role resolution and fallback, run/history persistence, progress scanning,
  * advisor graceful failure, and the callers' JSON/text extraction.
  */
@@ -126,7 +126,7 @@ const provider = skillProvider({})
 assert.equal(provider.name, 'dr-claw', 'provider id')
 const catalog = await provider.list({})
 assert.equal(catalog.complete, true, 'catalog complete')
-assert.equal(catalog.candidates.length, 121, '121 skills exposed')
+assert.ok(catalog.candidates.length > 50, 'skill catalog is populated')
 const paperCandidate = catalog.candidates.find((candidate) => candidate.name === 'aris-paper-write')
 assert.ok(paperCandidate, 'paper skill present')
 assert.equal(paperCandidate.rank, 600, 'candidate rank from config')
@@ -136,7 +136,7 @@ assert.ok(loaded.content.length > 1_000, 'provider returns the skill body')
 
 // ── 2b) harness skill directory link farm ───────────────────────────────────
 // DSH discovers skills from <DSH_HOME>/skills and watches that root, which is
-// how the 121 packaged skills reach the catalog and `/名字` invocation.
+// how the packaged skills reach the catalog and `/名字` invocation.
 process.env.DSH_HOME = join(work, 'dsh-home')
 const { clearSkillLinks, skillLinkStatus, syncSkillLinks } = await load('lib/skill-links.js')
 const quiet = { info() {}, warn() {} }
@@ -184,7 +184,7 @@ assert.equal(status.body.version, '1.4.0', 'status reports version')
 assert.equal(status.body.loaded.version, '1.4.0', 'load stamp written')
 assert.equal(status.body.loaded.pid, process.pid, 'load stamp pid')
 assert.ok(status.body.loaded.routeCount >= expectedRoutes.length, 'route stamp written')
-assert.equal(status.body.skills.total, 121, 'status sees 121 skills')
+assert.ok(status.body.skills.total > 50, 'status sees the skill catalog')
 assert.equal(status.body.server.up, false, 'dr-claw service is offline in the test')
 assert.equal(status.body.runtime.apiKeyConfigured, false, 'no app key configured yet')
 assert.equal(status.body.models.total, 4, 'four roles reported')
@@ -193,7 +193,7 @@ assert.ok(status.body.usage.skillTotal >= 1, 'skill counter incremented')
 
 // ── 5) knowledge base ──────────────────────────────────────────────────────
 const search = await call('knowledge/search', { query: '论文写作', limit: 5 })
-assert.equal(search.body.total, 121, 'knowledge index covers 121 skills')
+assert.ok(search.body.total > 50, 'knowledge index covers the skill library')
 assert.ok(search.body.skills.length > 0, 'intent search returns rows')
 assert.ok(
   search.body.skills.slice(0, 3).some((skill) => skill.name === 'aris-paper-write'),
@@ -214,7 +214,7 @@ assert.ok(read.body.content.includes('#'), 'body looks like markdown')
 
 const stages = await call('knowledge/stages')
 assert.ok(stages.body.stages.length > 3, 'catalog has lifecycle stages')
-assert.equal(stages.body.total, 121, 'stage total')
+assert.ok(stages.body.total > 50, 'stage total')
 
 const missing = await call('knowledge/read', { name: 'no-such-skill' })
 assert.equal(missing.status, 500, 'unknown skill is an error')
@@ -400,7 +400,7 @@ assert.ok(String(launch.body.error).includes('allowLaunch'), 'refusal explains t
 // ── 13) tools execute offline ──────────────────────────────────────────────
 const exec = { signal: AbortSignal.timeout(5_000) }
 const statusTool = await registeredTools.get('paper_claw_status').execute({}, exec)
-assert.equal(statusTool.skills.total, 121, 'status tool sees the catalog')
+assert.ok(statusTool.skills.total > 50, 'status tool sees the catalog')
 assert.ok(statusTool.rendered.includes('dr-claw'), 'status tool renders text')
 assert.equal(statusTool.apiKeyConfigured, true, 'status tool sees the saved key')
 
@@ -430,4 +430,4 @@ writeFileSync(join(work, 'state.json'), `\uFEFF${JSON.stringify({ ...raw, projec
 assert.deepEqual(stateLib.loadState().projectRoots, ['B:\\bom-root'], 'BOM-prefixed state loads')
 
 rmSync(work, { recursive: true, force: true })
-console.log(`smoke OK — ${registeredTools.size} tools, ${registeredRoutes.size} routes, 121 skills, ${(await call('pipeline/list')).body.templates.length} pipelines, state ${join(work, 'state.json')} cleaned`)
+console.log(`smoke OK — ${registeredTools.size} tools, ${registeredRoutes.size} routes, ${search.body.total} skills, ${(await call('pipeline/list')).body.templates.length} pipelines, state ${join(work, 'state.json')} cleaned`)

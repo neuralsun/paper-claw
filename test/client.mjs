@@ -205,7 +205,7 @@ const richStatus = {
     modelKeyFilled: true, modelKeyHint: 'sk-M…5AG', config: { port: 3001, defaultProvider: 'codex', allowLaunch: false, installDir: 'B:\\demo\\dr-claw', timeoutMs: 600000, skillRank: 600, exposeSkills: true },
   },
   server: { up: true, latencyMs: 12, status: 200 },
-  skills: { total: 121, stages: 8 },
+  skills: { total: 100, stages: 8 }, // 示例数量，不代表真实技能条数
   usage: { used: true, toolTotal: 12, skillTotal: 5, ask: 3, images: 1, launches: 0, lastUsedAt: Date.now(), topSkills: [['aris-paper-write', 3]] },
   runs: [],
   roots: ['B:\\demo\\prodect'],
@@ -259,8 +259,8 @@ const responses = {
   progress: richProgress,
   'run/list': richRuns,
   timeline: richTimeline,
-  'knowledge/search': { total: 121, matched: 121, skills: [{ name: 'aris-paper-write', stage: '论文撰写', description: '逐节写 LaTeX' }] },
-  'knowledge/stages': { total: 121, stages: [{ stage: '论文撰写', hint: '写作', skills: [{ name: 'aris-paper-write', description: '写' }] }] },
+  'knowledge/search': { total: 100, matched: 100, skills: [{ name: 'aris-paper-write', stage: '论文撰写', description: '逐节写 LaTeX' }] },
+  'knowledge/stages': { total: 100, stages: [{ stage: '论文撰写', hint: '写作', skills: [{ name: 'aris-paper-write', description: '写' }] }] },
   'knowledge/read': { name: 'aris-paper-write', displayName: '写论文', stage: '论文撰写', content: '# 内容' },
   'advisor/history': { reviews: [], plans: [], critiques: [], timeline: [] },
 }

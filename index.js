@@ -2,7 +2,7 @@
  * paper-claw — dr-claw（本地 AI 科研助手）的 DeepSeek Harness 接入插件。
  *
  * 三层能力：
- *  1. 121 个 SKILL.md 注册成 DSH 原生技能（技能目录 / `/名字`）。
+ *  1. SKILL.md 技能注册成 DSH 原生技能（技能目录 / `/名字`）。
  *  2. 9 个工具：status / skills / skill / progress / knowledge / advisor / image / ask / launch。
  *  3. 多模型编队：导师(GPT) / 研究生(DeepSeek) / 审稿人 / 画图，角色与 provider/URL/Key 全可热换，缺模型自动降级。
  *  3. 可视化面板：DSH 设置页的「dr-claw」段 + 右侧栏「dr-claw」标签页，
@@ -65,7 +65,7 @@ export function apply(ctx, rawConfig) {
 
   // The harness discovers skills from `<DSH_HOME>/skills` and watches that root,
   // which works in every composition. Keep one link per packaged skill there so
-  // the 121 dr-claw skills show up in the catalog and `/名字` invocation.
+  // the bundled dr-claw skills show up in the catalog and `/名字` invocation.
   try {
     const links = syncSkillLinks(getConfig(), ctx.logger)
     if (links.ok && links.linked > 0) {

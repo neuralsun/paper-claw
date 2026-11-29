@@ -10,7 +10,7 @@ DSH 的插件是 Cordis 插件：导出 `name`、`inject`、`apply(ctx, config)`
 apply(ctx, rawConfig)
 ├─ markLoaded(VERSION)                    写入加载时间戳/pid，供面板判断是否运行旧版本
 ├─ ctx.tools.register(tool) × 9           模型侧工具
-├─ skillLinks.syncSkillLinks(config)      121 个技能各建一条链接到 ~/.dsh/skills
+├─ skillLinks.syncSkillLinks(config)      每一条技能各建一条链接到 ~/.dsh/skills
 ├─ ctx.inject(['skills'], …)              同一份技能再注册成原生 provider（注得到就注）
 └─ ctx.inject(['connection'], …)          面板 HTTP 端点，走 DSH 自己的鉴权通道
 ```

@@ -15,7 +15,7 @@
         apiKeyEnv: DR_CLAW_API_KEY
         # 调用 paper_claw_ask 时默认用哪个 provider：codex / claude / cursor / gemini / openrouter / local / nano
         defaultProvider: codex
-        # 把 dr-claw 的 121 个技能注册成 DSH 原生技能（出现在技能目录里，可被 /名字 调用）
+        # 把 dr-claw 的技能注册成 DSH 原生技能（出现在技能目录里，可被 /名字 调用）
         exposeSkills: true
         # 技能优先级（同层内数字小的先赢；DSH 内置 bundled 为 600）
         skillRank: 600

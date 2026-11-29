@@ -2,7 +2,7 @@
 // scroll layout and the per-role editor can be checked without restarting DSH.
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const dir = 'B:/桌面/RAE/paper_工具/new_my_tool/paper-claw'
+const dir = process.cwd()
 const client = readFileSync(`${dir}/client.js`, 'utf8')
 const start = client.indexOf('const CSS = `') + 'const CSS = `'.length
 const css = client.slice(start, client.indexOf('\n`\n', start))
@@ -53,12 +53,12 @@ const html = `<!doctype html><html lang="zh"><head><meta charset="utf-8"><style>
       <span class="drc-logo">${emblem}</span>
       <div class="drc-hero-text">
         <h2>paper-claw 控制台 <span class="drc-ver">v1.4.0</span></h2>
-        <p>多模型科研编队 · 导师定方向 · 研究生干活 · 审稿人挑错 · 画图出图 · 121 技能内置 · provider 随时换</p>
+        <p>多模型科研编队 · 导师定方向 · 研究生干活 · 审稿人挑错 · 画图出图 · 技能全内置 · provider 随时换</p>
       </div>
     </div>
     <div class="drc-hero-meta">
       <span class="drc-badge" data-tone="warn">编队 2/4</span>
-      <span class="drc-badge" data-tone="info">技能 121</span>
+      <span class="drc-badge" data-tone="info">技能库</span>
       <span class="drc-badge" data-tone="ok">服务 在线</span>
       <span class="drc-badge">工具 9</span>
     </div>
@@ -80,7 +80,7 @@ const html = `<!doctype html><html lang="zh"><head><meta charset="utf-8"><style>
       </div>
       <p class="drc-hint">导师、研究生、审稿人、画图各自填自己的 kind / 地址 / Key / 模型名，互不影响；同一家的地址也可以四个角色共用同一个 Key。填完点右上「保存」。</p>
       <div class="drc-grid" style="grid-template-columns:minmax(0,1fr)">
-        ${roleCard({ tone: 'advisor', label: '导师 · 大脑', desc: '定方向、拆任务、审初稿、纠错', ready: true, mode: 'self', kind: 'OpenAI', model: 'gpt-5.1', baseUrl: 'https://api.openai.com/v1', keyHint: 'sk-o…9f2c', state: 'gpt-5.1 · 独立配置 · openai', kindOptions: kinds })}
+        ${roleCard({ tone: 'advisor', label: '导师 · 大脑', desc: '定方向、拆任务、审初稿、纠错', ready: true, mode: 'self', kind: 'OpenAI', model: 'gpt-5.1', baseUrl: 'https://api.openai.com/v1', keyHint: 'sk-demo…demo', state: 'gpt-5.1 · 独立配置 · openai', kindOptions: kinds })}
         ${roleCard({ tone: 'worker', label: '研究生 · 执行', desc: '照方案跑实验、整理结果、写初稿', ready: true, mode: 'provider', kind: 'OpenAI', model: 'deepseek-v4.1-flash', baseUrl: '', keyHint: '', state: 'deepseek-v4.1-flash · dr-claw 中转 · openai', kindOptions: kinds })}
         ${roleCard({ tone: 'reviewer', label: '审稿人 · 质检', desc: '模拟顶会审稿，挑硬伤（可空=复用导师）', ready: false, mode: 'self', kind: 'Anthropic', model: '', baseUrl: '', keyHint: '', state: '未绑定模型', kindOptions: kinds })}
         ${roleCard({ tone: 'image', label: '画图 · 出图', desc: '按导师/研究生的措辞出图', ready: true, mode: 'self', kind: 'Gemini', model: 'gemini-3-pro-image', baseUrl: 'https://generativelanguage.googleapis.com', keyHint: 'AIza…7f1', state: 'gemini-3-pro-image · 独立配置 · gemini', kindOptions: kinds })}

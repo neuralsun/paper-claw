@@ -83,7 +83,7 @@ const html = `<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>
     <div class="drc-hero-meta">
       <span class="drc-live">运行中</span>
       ${badge('ok', '编队 4/4')}
-      ${badge('info', '技能 121')}
+      ${badge('info', '技能库')}
       ${badge('ok', '服务 在线')}
       ${badge('', '工具 10')}
     </div>
