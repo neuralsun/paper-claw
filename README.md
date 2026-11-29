@@ -1,5 +1,7 @@
 # paper-claw
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![version](https://img.shields.io/badge/version-1.4.0-green.svg)](package.json) [![tools](https://img.shields.io/badge/tools-10%20%C2%B7%20routes-31-informational.svg)](docs/ARCHITECTURE.md) [![skills](https://img.shields.io/badge/skills-121-purple.svg)](docs/ARCHITECTURE.md) [![node](https://img.shields.io/badge/node-%E2%89%A522-brightgreen.svg)](package.json)
+
 <img src="./icon.svg" width="76" align="right" alt="paper-claw" />
 
 **DSH 里的多模型科研编队控制台。** 一个 GPT 当导师定方向，DeepSeek 当研究生干活，审稿人把关，画图模型出图；121 个科研技能全部内置成插件自己的知识库，任何模型都能按意图检索；每个模型的 API Key、Base URL、模型名都能随时换，额度不够就换一家顶上。
@@ -18,8 +20,8 @@
 
 ![paper-claw 面板（浅色）](docs/preview-panel.png)
 
-*七页：概览 / 模型编队 / 知识库 / 流水线 / 导师工作台 / 论文进度 / 设置。上面是静态渲染的样式示意（
-ode test/preview-panel.mjs [--dark] 可自己生成），真实面板随 DSH 主题走：所有颜色都从 currentColor 和半透明边框推导，深浅色都不需要额外配置。*
+*七页：概览 / 模型编队 / 知识库 / 流水线 / 导师工作台 / 论文进度 / 设置。上面是静态渲染的样式示意（`node test/preview-panel.mjs --dark` 可自己重新生成），真实面板随 DSH 主题走：所有颜色都从 currentColor 和半透明边框推导，深浅色都不需要额外配置。*
+
 
 ![应用图标](docs/icon.png)
 
