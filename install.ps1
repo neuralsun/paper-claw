@@ -69,7 +69,7 @@ $pluginPath = ""
 if (Test-Path -LiteralPath $PluginDir) { $pluginPath = (Resolve-Path -LiteralPath $PluginDir).Path }
 if ($sourcePath -ne $pluginPath) {
   New-Item -ItemType Directory -Force -Path $PluginDir | Out-Null
-  foreach ($item in @("package.json", "index.js", "client.js", "cordis.patch.yml", "README.md", "LICENSE", "CONTRIBUTING.md", "install.ps1", "uninstall.ps1", "icon.svg", ".gitignore")) {
+  foreach ($item in @("package.json", "index.js", "client.js", "cordis.patch.yml", "README.md", "LICENSE", "install.ps1", "uninstall.ps1", "icon.svg", ".gitignore")) {
     if (Test-Path (Join-Path $source $item)) { Copy-Item (Join-Path $source $item) $PluginDir -Force }
   }
   foreach ($dir in @("lib", "test", "docs")) {
