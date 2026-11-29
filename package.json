@@ -1,0 +1,74 @@
+{
+  "name": "paper-claw",
+  "version": "1.4.0",
+  "description": "paper-claw: a multi-model research team inside DeepSeek Harness — GPT advisor plans, DeepSeek worker executes, reviewer audits, image role draws, 121 built-in skills, hot-swappable providers. / paper-claw：把 dr-claw 变成 DSH 里的多模型科研编队，导师定方向、研究生干活、画图出图、技能全内置、provider 随时换。",
+  "type": "module",
+  "license": "MIT",
+  "author": "YG",
+
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs && node test/client.mjs",
+    "test:server": "node test/smoke.mjs",
+    "test:client": "node test/client.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    },
+    "manifestVersion": 1
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "paper-claw",
+    "dr-claw",
+    "skills",
+    "research",
+    "paper-writing",
+    "multi-model",
+    "llm-router",
+    "panel"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neuralsun/paper-claw.git"
+  },
+  "bugs": {
+    "url": "https://github.com/neuralsun/paper-claw/issues"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/",
+    "cordis.patch.yml",
+    "install.ps1",
+    "uninstall.ps1",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "homepage": "https://github.com/neuralsun/paper-claw#readme"
+}

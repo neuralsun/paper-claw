@@ -1,0 +1,3 @@
+﻿# Keep the PowerShell installers byte-exact: they carry a UTF-8 BOM and CRLF.
+*.ps1 -text
+* text=auto

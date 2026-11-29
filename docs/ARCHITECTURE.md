@@ -1,0 +1,125 @@
+# 架构说明
+
+这份文档解释 `paper-claw` 为什么这样分层，以及改代码时哪些边界不能破。
+
+## 1. 插件在 DSH 里的位置
+
+DSH 的插件是 Cordis 插件：导出 `name`、`inject`、`apply(ctx, config)`。本插件只强制依赖 `tools`，另外两个能力按需注入：
+
+```
+apply(ctx, rawConfig)
+├─ markLoaded(VERSION)                    写入加载时间戳/pid，供面板判断是否运行旧版本
+├─ ctx.tools.register(tool) × 9           模型侧工具
+├─ skillLinks.syncSkillLinks(config)      121 个技能各建一条链接到 ~/.dsh/skills
+├─ ctx.inject(['skills'], …)              同一份技能再注册成原生 provider（注得到就注）
+└─ ctx.inject(['connection'], …)          面板 HTTP 端点，走 DSH 自己的鉴权通道
+```
+
+技能暴露走两条路，哪条在目标宿主里可靠就以哪条为准：
+
+1. **harness 技能目录（主路径）**。`lib/skill-links.js` 在 `~/.dsh/skills` 下给每个技能建一条 junction 指向 `skills-repo/.../<name>`，并写一份 `.paper-claw-skills.json` 记录「这些链接是本插件建的」。DSH 自带的 `skill-filesystem` provider 本来就在监听这个目录，所以插件一加载技能就进目录，连重启都不需要；技能里的 `references/`、`scripts/`、`assets/` 相对路径仍然指向原目录，不复制、不改写。重复同步是幂等的，只替换/删除清单里属于本插件的链接，用户自己放进去的技能目录既不会被覆盖也不会被删；`uninstall.ps1` 按清单逐条删。
+2. **原生 provider（可选路径）**。`lib/skills-provider.js` 仍然实现 DSH 的 provider 契约（`list`/`get`，rank 600），能在 profile 级插件里拿到 `skills` 服务时就直接注册。实测某些 composition 下 profile 插件 `ctx.inject(['skills'], …)` 的 fiber 等不到服务就绪（服务挂在更里层的 scope 上），所以这条路只当锦上添花，不作为唯一依赖。
+
+前端是另一个产物：`client.js` 通过 `window.__ModuleLoader__.load({ id, factory })` 加载，`factory(require)` 里只允许 `require('react')`。注册的插槽：
+
+- `settings.section`（id `dr-claw`）
+- `sidebar.right.pane.tab` + `sidebar.right.pane.tab.title` + `sidebarRightTabs`（右侧栏标签：内容 + 标签 chip）
+- `conversation.session.header.actions`（会话头部快捷按钮）
+- `tool.call.toolview` × 9（每个工具一个卡片视图）
+
+面板外的三处标识都用同一枚矢量图标（`Mark`，与 `icon.svg` 同源）：右侧栏 chip、右栏 doorway 引导卡片（`guide[].icon` 收一个组件，由 `EntryBox` 以 `{size,className}` 渲染）、会话头部按钮。DSH 的设置页导航不提供图标字段，所以那里只有文字。
+
+样式全部写在 `client.js` 的 `CSS` 字符串里（约 20 KB），只用 `currentColor`、半透明边框和 `color-mix()` 推导颜色，因此深色/浅色共用一套 token；`prefers-reduced-motion` 下关掉动效。`test/preview-panel.mjs` 从同一份 CSS 生成静态预览图，用来在没有重启 DSH 的情况下检查视觉。
+
+## 2. 五条数据流
+
+**(a) 角色调用链**
+
+```
+面板/工具 → models.resolveRole(document, role)
+          → chain: [{providerId, kind, baseUrl, apiKey, model}, …]
+          → callers.chat({kind, …}) 依次尝试
+          → 失败换下一层，全失败返回 {ok:false, error, attempts}
+```
+
+链路顺序（每个角色都有两条独立通路）：
+
+1. **角色自带 endpoint**：`role.api = {kind, baseUrl, apiKey, model}`，非空即第一优先，`providerId` 记成 `self:<role>`。这是面板「独立配置」那一栏，四个角色各填各的 Key，互不干扰。
+2. **共享 provider**：`role.providerId` 指向 provider 池里的一条，再往下是 `role.fallback[]` 降级链。
+
+`models.js` 是唯一知道「谁绑定到谁」的地方。任何新功能都不该自己读 state 里的 provider，一律走 `readModels` + `resolveRole`。`writeModels` 对角色做**稀疏合并**：只带 providers 的请求不会清掉某个角色的 endpoint 与 Key；前端回传空 Key 或 `sk-a…z123` 形式的掩码一律视为「不修改」。
+
+**(b) 知识库**
+
+`knowledge.indexSkills(root)` 按 `skills-repo/skills.json` 的 mtime 缓存索引；`searchSkills` 先用元数据打分（名字 8、显示名 5、阶段/领域 3、描述 2），再用缓存正文补齐剩余名额（每次 1 分）。中文没有空格，所以 tokenize 会保留整段、展开 2/3 字 n-gram，再过一张领域同义词表（`示意图 → figure/diagram/schematic`），否则中文意图永远打不中英文技能正文。
+
+**(c) 派活**
+
+`worker.startWorkerRun` 立即返回，后台推进并把状态写进 `state.runs`：
+
+- `mode: 'dr-claw'` → `http.callAgent` 发 `/api/agent`（dr-claw 有 CLI、能改文件）
+- `mode: 'direct'` → 直连 `worker` 角色，把技能正文与项目上下文（`main.tex`/`outline.md`/`plan.md`…）拼进消息
+- `mode: 'auto'` → 先探 3001，通就用第一种，否则第二种
+
+并发上限 2，避免面板把 DSH 自己的任务饿死。
+
+**(d) 科研流水线**
+
+`pipeline.createPipelineEngine` 是插件自己的编排器，**不进程间调用 dr-claw**：每一步都是一次 `resolveRole` + `callers.chat`，技能正文从知识库读，产出写项目目录。
+
+```
+start({template, projectPath, goal})
+  → job（steps 全部 pending）+ recordPipeline(state)
+  → void loop(job)                    // 立即返回 summary，后台推进
+      for step of steps:
+        gate(job)                     // status==='paused' 时每 250ms 轮询
+        runStep → callRole(role) → chat 链
+        writeArtifact(projectPath/paper-claw-pipeline/NN-id.md)
+        persist(job)                  // 每步落盘，断电也有中间态
+```
+
+几条硬约束，改代码时不要放松：
+
+- **一步一角色**：模板里每步声明 `role`，链路解析复用 (a)，所以换 provider 不影响流水线定义。
+- **角色可缺**：该步链路为空或全部失败 → 该步 `skipped`，链条继续；只有「一步都没产出」才整体 `error`。
+- **只写项目内**：产物路径固定 `<projectPath>/paper-claw-pipeline/`，不接受外部路径。
+- **单条并发**：`MAX_ACTIVE=1`（外部最多排队到 2），面板与工具共享同一个引擎实例。
+- **重启诚实**：`reconcile()` 在 `apply()` 里把残留的 running/queued/paused 改成 `interrupted`，不假装还在跑。
+- **取消的粒度**：`cancel` 只 abort 当前 HTTP 调用并停止后续步骤；已完成的步骤产出保留。
+
+测试用 `chatImpl` 注入桩函数（`test/pipeline.mjs`），因此引擎逻辑完全离线可测。
+
+**(e) 进度**
+
+`progress.scanRoots` 先判断 root 自己是项目还是容器，再只看直接子目录（必要时一层深的孙目录）。**不要**改回递归判断：任何项目目录的父亲都会被误判成项目（这个 bug 曾经真的存在，见 `test/smoke.mjs` 里的 `demo-paper` 用例）。
+
+## 3. 状态与密钥
+
+- 唯一持久化文件是 `~/.dsh/paper-claw/state.json`（含 `runs` 与 `pipelines` 两段历史；`pipelines` 保留最近 12 条）（`DR_CLAW_STATE_DIR` 可重定向，测试靠它隔离）；旧版 `~/.dsh/dr-claw/state.json` 会在首次加载时自动复制过来，Key 与编队不丢。
+- 写入是 `tmp + rename` 原子替换；读取容忍 BOM（PowerShell 的 `Set-Content -Encoding UTF8` 会加 BOM）。
+- provider 的 Key 只存在这个文件里：`maskModels` 把 `apiKey` 置空、只给 `sk-a…z123` 提示；保存时**空字符串表示不修改**，避免前端回写把 Key 擦掉。
+- dr-claw 自己的模型 Key 在它的 `.env` 里，写之前留一份 `.bak-dshdrclaw`。
+- `wire_api` 固定 `responses`：codex 只认这个值，写错会让 dr-claw 起不来。
+
+## 4. 错误语义
+
+面板端点的约定：
+
+| 情况 | 返回 |
+| --- | --- |
+| 正常 | `200` + 结果 |
+| 外部服务不可用 / 模型没绑定 / 调用失败 | `200` + `{ok:false, error}`（面板要展示原因，不该当异常） |
+| 参数缺失或非法 | `4xx` |
+| 能力被配置关闭（`allowLaunch`） | `403` |
+| 未预期异常 | `500` + `{error}` |
+
+模型侧工具相反：失败就抛错，让调用它的模型看到原因。
+
+## 5. 不变式
+
+1. 面板不新增第二条执行路径：要跑东西，要么 `/api/agent`，要么统一 `callers.chat`。
+2. 角色名固定四个（`advisor` / `worker` / `reviewer` / `image`），新增的应该是 provider，不是角色。
+3. 技能正文只从 dr-claw 的 `skills-repo` 读，插件不复制、不改写技能文件；暴露给 DSH 的方式是链接，不是拷贝。
+4. 对 `~/.dsh/skills` 的写入只增删 `.paper-claw-skills.json` 清单里属于本插件的条目，用户目录永不覆盖。
+5. 任何「缺模型」的路径都必须给出人能读懂的原因（`missing` / `keyless` / `attempts`），不允许静默返回空。
+6. 前端不引入构建依赖，所有样式进 `client.js` 的 `CSS` 字符串，靠 `currentColor` 与半透明边框适配明暗主题。

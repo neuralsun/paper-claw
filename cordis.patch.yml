@@ -1,0 +1,25 @@
+# dsh bundle patch: inserts this plugin into a profile's layer stack.
+# Override the config in your profile's cordis.patch.yml with a `- id: dr-claw`
+# row; an override replaces this whole `config`, so copy every key you keep.
+- insert:
+    - id: dr-claw
+      name: paper-claw
+      config:
+        # dr-claw 安装目录（解压出来的 dr-claw-离线版 文件夹）。
+        # 留空 = 自动探测：环境变量 DR_CLAW_HOME、以及几个常见位置。
+        installDir: ""
+        # 本地服务端口，与 app\dr-claw\.env 里的 PORT 保持一致。
+        port: 3001
+        # 外部 API Key 从哪个环境变量读取（dr-claw 界面里「API Keys」创建的那把）。
+        # 也可以在 DSH 设置 → dr-claw 面板里直接保存（存 ~/.dsh/dr-claw/state.json）。
+        apiKeyEnv: DR_CLAW_API_KEY
+        # 调用 paper_claw_ask 时默认用哪个 provider：codex / claude / cursor / gemini / openrouter / local / nano
+        defaultProvider: codex
+        # 把 dr-claw 的 121 个技能注册成 DSH 原生技能（出现在技能目录里，可被 /名字 调用）
+        exposeSkills: true
+        # 技能优先级（同层内数字小的先赢；DSH 内置 bundled 为 600）
+        skillRank: 600
+        # 允许 paper_claw_launch 工具启动 dr-claw（会真的执行 启动.bat）
+        allowLaunch: false
+        # 单次 HTTP 调用超时（毫秒）
+        timeoutMs: 600000
