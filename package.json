@@ -1,6 +1,6 @@
 {
   "name": "paper-claw",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "paper-claw: a multi-model research team inside DeepSeek Harness — GPT advisor plans, DeepSeek worker executes, reviewer audits, image role draws, bundled skill library, hot-swappable providers. / paper-claw：把 dr-claw 变成 DSH 里的多模型科研编队，导师定方向、研究生干活、画图出图、技能全内置、provider 随时换。",
   "type": "module",
   "license": "MIT",
@@ -51,7 +51,11 @@
     "multi-model",
     "llm-router",
     "panel",
-    "skill-library"
+    "skill-library",
+    "medical-writing",
+    "biomedical",
+    "figure-generation",
+    "topconf"
   ],
   "repository": {
     "type": "git",

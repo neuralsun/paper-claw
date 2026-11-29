@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/icon.png" width="88" alt="paper-claw" />
+<img src="docs/mark.png" width="124" alt="paper-claw" />
 
 # paper-claw
 
@@ -31,6 +31,10 @@ paper-claw 把这支队伍做进插件里——**导师定方向，研究生跑�
 **把流程固定下来，而不是每次重新讲一遍。** 六套流水线模板覆盖从"只有一个模糊方向"到"投稿前自虐一遍"的全程：调研 → 选题 → 新颖性 → 实验 → 写作 → 出图 → 评审。每步一份 markdown，做完就落盘，可以只重跑某一步。
 
 **让任何模型都能用上专业写法。** 插件自带一整套科研技能库（SKILL.md 编译进本地索引），面板里能用中文意图检索，模型侧也能按需读取；技能同时链接进 DSH 技能目录，`/技能名` 直接点名调用。
+
+其中方法主图有专门的技能 `topconf-figure`（顶会架构图工作室）：语义合同 → 参考风格 → 内置生图设计稿 → 原生矢量重建 → 质量门，交付可编辑的 PPTX / SVG 与同源 PNG。说「画方法主图」时知识库直接命中它，`paper_claw_image` 出图也会自动带上它的硬约束（不虚构层与数字、图必须讲清输入—模块—分支—融合—输出、终稿要原生矢量对象）。技能里还带 `scripts/export_scene.py`、`scripts/quality_gate.py` 等可直接跑的脚本。
+
+写医学/生物医学稿件走另一套内置技能：`nature-writing`（写作）、`nature-polishing`（润色）、`nature-statistics`（样本量与统计口径）、`nature-citation`（引文核验）、`nature-response`（审稿回复）、`nature-figure`（科研插图）、`nature-paper2word` / `nature-paper2ppt`（成稿转换）。说「写医学文章」「临床研究论文怎么写」「样本量怎么算」时，检索直接落到对应技能，`/nature-writing` 也能点名调用。
 
 **留证据，不留神话。** 每次调用记下 provider、模型、耗时、状态码、错误摘要。降级链往下试了几层、为什么失败，都能在步骤详情里查到；稿件里的每个数字都该对得回一个结果文件。
 
@@ -82,7 +86,7 @@ paper-claw 把这支队伍做进插件里——**导师定方向，研究生跑�
 | 实验落地 `experiment` | 方案 → 指标 → 消融 → 结果整理 | 方向已定，差实验设计 |
 | 成稿冲刺 `paper` | 结构 → 逐节写 → 一致性 → 摘要 | 数据和图都齐了 |
 | 审稿模拟 `review` | 多轮审稿 → 硬伤清单 → 修改建议 | 投出去之前 |
-| 出图专线 `figure` | 图注 → 版式 → 生成 → 复查 | 只差图 |
+| 出图专线 `figure` | 语义合同 → 风格与设计稿 → 原生矢量重建 | 方法主图待补 |
 
 产物结构：
 
@@ -159,7 +163,7 @@ Key 只写在本机状态文件，请求直接发给你配的 base URL；插件�
 | `paper_claw_knowledge` | 中文意图检索技能库（搜索 / 读取 / 阶段目录） |
 | `paper_claw_pipeline` | 启动 / 查看 / 暂停 / 继续 / 取消流水线 |
 | `paper_claw_advisor` | 单独问导师：定方向、审初稿、拆任务 |
-| `paper_claw_image` | 走画图角色生成图 |
+| `paper_claw_image` | 走画图角色出图，自动带上 `topconf-figure` 的方法主图约束，并提示做矢量重建 |
 | `paper_claw_progress` | 扫描项目目录，回报写作里程碑 |
 | `paper_claw_models` | 读写 provider 与角色绑定 |
 | `paper_claw_ask` | 有 dr-claw 运行时则转给它跑完整技能流水线 |
@@ -197,6 +201,15 @@ node test/preview-panel.mjs --dark   # 生成面板静态预览 HTML
 ```
 
 `node test/preview-*.mjs` 会输出 HTML，浏览器打开即可看样式，不必起 DSH。
+
+## 第三方技能
+
+包内有两套第三方技能，版权归各自作者，随包分发保持原许可：
+
+- [`Yuan1z0825/nature-skills`](https://github.com/Yuan1z0825/nature-skills) —— Apache-2.0，医学/生物医学写作全流程。许可与来源见 `skills-repo/bundled/NATURE-SKILLS-LICENSE.txt` 与 `NATURE-SKILLS-NOTICE.md`。
+- [`neuralsun/topconf-figure-skill`](https://github.com/neuralsun/topconf-figure-skill) —— MIT，顶会方法主图的画法与质量门。
+
+为控制包体，只内置技能正文与 `references/`、`scripts/`，示例图片、PDF、PPT 与上游测试夹具未打包。
 
 ## 常见问题
 

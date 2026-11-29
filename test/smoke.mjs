@@ -218,6 +218,27 @@ assert.ok(
   `figure intent reaches figure skills (got ${figureSearch.body.skills.map((skill) => skill.name).join(', ')})`,
 )
 
+// 方法主图必须命中内置的顶会架构图技能，而不是随便一个 figure 技能。
+const methodFigure = await call('knowledge/search', { query: '画方法主图', limit: 5 })
+assert.ok(
+  methodFigure.body.skills.some((skill) => skill.name === 'topconf-figure'),
+  `方法主图意图命中 topconf-figure (got ${methodFigure.body.skills.map((skill) => skill.name).join(', ')})`,
+)
+// 医学写作是重点场景：意图必须落到内置的 nature-writing。
+const medical = await call('knowledge/search', { query: '写医学文章', limit: 5 })
+assert.ok(
+  medical.body.skills.some((skill) => skill.name === 'nature-writing'),
+  `医学写作意图命中 nature-writing (got ${medical.body.skills.map((skill) => skill.name).join(', ')})`,
+)
+const medicalSkill = await call('knowledge/read', { name: 'nature-writing' })
+assert.equal(medicalSkill.status, 200, '内置 nature-writing 可读')
+assert.ok(medicalSkill.body.content.length > 200, '医学写作技能正文非空')
+
+const figureSkill = await call('knowledge/read', { name: 'topconf-figure' })
+assert.equal(figureSkill.status, 200, '内置 topconf-figure 可读')
+assert.ok(figureSkill.body.content.includes('语义合同'), '技能正文是顶会架构图工作流')
+assert.ok(figureSkill.body.content.includes('质量门'), '技能正文包含质量门')
+
 const read = await call('knowledge/read', { name: 'aris-paper-write' })
 assert.equal(read.status, 200, 'read one skill')
 assert.ok(read.body.content.length > 1_000, 'skill body is the real markdown')

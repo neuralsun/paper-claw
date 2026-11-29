@@ -1,19 +1,19 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-19T07:02:38.551Z",
+  "generatedAt": "2026-11-29T15:25:38.693Z",
   "app": "dr-claw offline 1.3.0 (cracked, local)",
-  "repoRoot": "B:/桌面/RAE/paper_工具/dr-claw-离线版/skills-repo",
+  "repoRoot": "skills-repo",
   "description": "dr-claw 专用技能仓库清单（JSON API）。bundled/ 为软件内置技能快照；library/ 为本应用独立用户技能库（个人全局技能已隔离，不会出现在本应用中）。",
   "sources": {
     "bundled": "bundled/",
     "library": "library/"
   },
   "env": {
-    "DR_CLAW_USER_SKILLS_DIR": "B:\\桌面\\RAE\\paper_工具\\dr-claw-离线版\\skills-repo\\library"
+    "DR_CLAW_USER_SKILLS_DIR": "./skills-repo/library"
   },
   "counts": {
-    "total": 121,
-    "shipped": 121
+    "total": 146,
+    "shipped": 146
   },
   "skills": [
     {
@@ -275,6 +275,18 @@
       "displayName": null,
       "displayNameEn": null,
       "description": null,
+      "shipped": true,
+      "stage": "阶段: 论文撰写",
+      "domain": "领域: cs",
+      "origin": "bundled"
+    },
+    {
+      "name": "topconf-figure",
+      "dir": "topconf-figure",
+      "command": "/topconf-figure",
+      "displayName": "顶会架构图工作室",
+      "displayNameEn": "Top-conference figure studio",
+      "description": "方法主图 / 架构图：语义合同 → 参考风格 → 内置生图设计稿 → 原生矢量重建 → 质量门，交付可编辑 PPTX + SVG + 同源 PNG。",
       "shipped": true,
       "stage": "阶段: 论文撰写",
       "domain": "领域: cs",
@@ -1466,6 +1478,294 @@
       "shipped": true,
       "stage": "阶段: 论文撰写",
       "domain": null,
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-academic-search",
+      "dir": "nature-academic-search",
+      "command": "/nature-academic-search",
+      "displayName": "文献检索",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 调研",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-citation",
+      "dir": "nature-citation",
+      "command": "/nature-citation",
+      "displayName": "引文溯源",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 调研",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-data",
+      "dir": "nature-data",
+      "command": "/nature-data",
+      "displayName": "数据可用性声明",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 实验",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-downloader",
+      "dir": "nature-downloader",
+      "command": "/nature-downloader",
+      "displayName": "全文获取",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 调研",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-experiment-log",
+      "dir": "nature-experiment-log",
+      "command": "/nature-experiment-log",
+      "displayName": "实验日志",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 实验",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-figure",
+      "dir": "nature-figure",
+      "command": "/nature-figure",
+      "displayName": "科研插图",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 论文撰写",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-image2ppt",
+      "dir": "nature-image2ppt",
+      "command": "/nature-image2ppt",
+      "displayName": "图转幻灯",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 论文撰写",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-literature-pipeline",
+      "dir": "nature-literature-pipeline",
+      "command": "/nature-literature-pipeline",
+      "displayName": "文献流水线",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 调研",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-paper-card",
+      "dir": "nature-paper-card",
+      "command": "/nature-paper-card",
+      "displayName": "论文卡片",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 调研",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-paper-to-patent",
+      "dir": "nature-paper-to-patent",
+      "command": "/nature-paper-to-patent",
+      "displayName": "论文转专利",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 论文撰写",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-paper-trans",
+      "dir": "nature-paper-trans",
+      "command": "/nature-paper-trans",
+      "displayName": "论文翻译",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 论文撰写",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-paper-xray",
+      "dir": "nature-paper-xray",
+      "command": "/nature-paper-xray",
+      "displayName": "论文拆解",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 调研",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-paper2ppt",
+      "dir": "nature-paper2ppt",
+      "command": "/nature-paper2ppt",
+      "displayName": "论文转幻灯",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 论文撰写",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-paper2word",
+      "dir": "nature-paper2word",
+      "command": "/nature-paper2word",
+      "displayName": "论文转文稿",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 论文撰写",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-polishing",
+      "dir": "nature-polishing",
+      "command": "/nature-polishing",
+      "displayName": "语言润色",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 论文撰写",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-proposal-writer",
+      "dir": "nature-proposal-writer",
+      "command": "/nature-proposal-writer",
+      "displayName": "基金标书",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 论文撰写",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-reader",
+      "dir": "nature-reader",
+      "command": "/nature-reader",
+      "displayName": "论文精读",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 调研",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-ref-verifier",
+      "dir": "nature-ref-verifier",
+      "command": "/nature-ref-verifier",
+      "displayName": "参考文献核验",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 调研",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-response",
+      "dir": "nature-response",
+      "command": "/nature-response",
+      "displayName": "审稿回复",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 评审",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-reviewer",
+      "dir": "nature-reviewer",
+      "command": "/nature-reviewer",
+      "displayName": "同行评审",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 评审",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-shared",
+      "dir": "nature-shared",
+      "command": "/nature-shared",
+      "displayName": "共享工具",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 论文撰写",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-social-science",
+      "dir": "nature-social-science",
+      "command": "/nature-social-science",
+      "displayName": "社科研究",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 论文撰写",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-statistics",
+      "dir": "nature-statistics",
+      "command": "/nature-statistics",
+      "displayName": "统计与报告",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 实验",
+      "domain": "领域: biomedical",
+      "origin": "bundled"
+    },
+    {
+      "name": "nature-writing",
+      "dir": "nature-writing",
+      "command": "/nature-writing",
+      "displayName": "学术写作（含医学）",
+      "displayNameEn": "",
+      "description": "",
+      "shipped": true,
+      "stage": "阶段: 论文撰写",
+      "domain": "领域: biomedical",
       "origin": "bundled"
     }
   ]
