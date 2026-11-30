@@ -94,7 +94,7 @@ bioinformatics-init-analysis/
             └── statistical_methods.md        # Stats glossary for non-experts
 ```
 
-Scripts and references sit inside the skill directory because Dr. Claw links
+Scripts and references sit inside the skill directory because paper-claw links
 only that directory into a project.
 
 ## License

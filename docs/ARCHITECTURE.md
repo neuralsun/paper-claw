@@ -9,7 +9,7 @@ DSH 的插件是 Cordis 插件：导出 `name`、`inject`、`apply(ctx, config)`
 ```
 apply(ctx, rawConfig)
 ├─ markLoaded(VERSION)                    写入加载时间戳/pid，供面板判断是否运行旧版本
-├─ ctx.tools.register(tool) × 9           模型侧工具
+├─ ctx.tools.register(tool) × 12          模型侧工具
 ├─ skillLinks.syncSkillLinks(config)      每一条技能各建一条链接到 ~/.dsh/skills
 ├─ ctx.inject(['skills'], …)              同一份技能再注册成原生 provider（注得到就注）
 └─ ctx.inject(['connection'], …)          面板 HTTP 端点，走 DSH 自己的鉴权通道
@@ -22,14 +22,14 @@ apply(ctx, rawConfig)
 
 前端是另一个产物：`client.js` 通过 `window.__ModuleLoader__.load({ id, factory })` 加载，`factory(require)` 里只允许 `require('react')`。注册的插槽：
 
-- `settings.section`（id `dr-claw`）
+- `settings.section`（id `paper-claw`）
 - `sidebar.right.pane.tab` + `sidebar.right.pane.tab.title` + `sidebarRightTabs`（右侧栏标签：内容 + 标签 chip）
 - `conversation.session.header.actions`（会话头部快捷按钮）
-- `tool.call.toolview` × 9（每个工具一个卡片视图）
+- `tool.call.toolview` × 12（每个工具一个卡片视图）
 
 面板外的三处标识都用同一枚矢量图标（`Mark`，与 `icon.svg` 同源）：右侧栏 chip、右栏 doorway 引导卡片（`guide[].icon` 收一个组件，由 `EntryBox` 以 `{size,className}` 渲染）、会话头部按钮。DSH 的设置页导航不提供图标字段，所以那里只有文字。
 
-样式全部写在 `client.js` 的 `CSS` 字符串里（约 20 KB），只用 `currentColor`、半透明边框和 `color-mix()` 推导颜色，因此深色/浅色共用一套 token；`prefers-reduced-motion` 下关掉动效。`test/preview-panel.mjs` 从同一份 CSS 生成静态预览图，用来在没有重启 DSH 的情况下检查视觉。
+样式全部写在 `client.js` 的 `CSS` 字符串里（约 33 KB），只用 `currentColor`、半透明边框和 `color-mix()` 推导颜色，因此深色/浅色共用一套 token；`prefers-reduced-motion` 下关掉动效。`test/render-panel.mjs` 从同一份 CSS 与假数据生成静态预览图（`--tab news` 换页、`--dark` 出深色），用来在没有重启 DSH 的情况下检查视觉。
 
 ## 2. 五条数据流
 
@@ -57,7 +57,7 @@ apply(ctx, rawConfig)
 
 `worker.startWorkerRun` 立即返回，后台推进并把状态写进 `state.runs`：
 
-- `mode: 'dr-claw'` → `http.callAgent` 发 `/api/agent`（dr-claw 有 CLI、能改文件）
+- `mode: 'paper-claw'` → `http.callAgent` 发 `/api/agent`（paper-claw 有 CLI、能改文件）
 - `mode: 'direct'` → 直连 `worker` 角色，把技能正文与项目上下文（`main.tex`/`outline.md`/`plan.md`…）拼进消息
 - `mode: 'auto'` → 先探 3001，通就用第一种，否则第二种
 
@@ -65,7 +65,7 @@ apply(ctx, rawConfig)
 
 **(d) 科研流水线**
 
-`pipeline.createPipelineEngine` 是插件自己的编排器，**不进程间调用 dr-claw**：每一步都是一次 `resolveRole` + `callers.chat`，技能正文从知识库读，产出写项目目录。
+`pipeline.createPipelineEngine` 是插件自己的编排器，**不进程间调用 paper-claw**：每一步都是一次 `resolveRole` + `callers.chat`，技能正文从知识库读，产出写项目目录。
 
 ```
 start({template, projectPath, goal})
@@ -89,17 +89,49 @@ start({template, projectPath, goal})
 
 测试用 `chatImpl` 注入桩函数（`test/pipeline.mjs`），因此引擎逻辑完全离线可测。
 
-**(e) 进度**
+**(e) 论文动态**
+
+`news.js` 只做四件事：抓、归一化、落盘、聚簇。四个源各一个 `fetch`（arXiv Atom、HuggingFace daily papers、GitHub 搜索、Semantic Scholar graph），带 20s 超时与真实 UA。
+
+- **不经模型**：解析是纯字符串/JSON，落到 `<state>/news/news-results-<源>.json`。
+- **失败不覆盖**：抓失败时保留上一次成功的 `items`，只把 `ok:false` 与 `error` 写进去，面板据此标 ⚠。这条最容易在重构里被写坏（先清空再写）。
+- **聚簇确定性**：标题/摘要/标签的 token 集合做贪心合并（共享 ≥2 个 token 且 Jaccard ≥ 0.16），同输入必得同输出，方便测试与复现。
+- **种子带依据**：每条种子都挂 `citations`（标题 + URL + 源），没有依据就不生成。
+
+**(f) 自动研究**
+
+`autoresearch.js` 是 `pipeline` 之上的一层**轮次编排**，不直接调模型：每一轮都是真实流水线任务，所以暂停/取消/降级链/产物落盘全部复用同一套语义。
+
+```
+start({projectPath, goal, rounds, template})
+  → run（round=0, status=running）+ persist(autoresearch.json)
+  → void drive(run)
+      for round in 1..rounds:
+        job = pipeline.start({goal: round===1 ? goal : goal + 上一轮修正要求})
+        while not terminal: sync(run, pipeline.get(job))   // 泳道/时间线/日志镜像
+        error → 整轮失败并停；done → 进下一轮
+```
+
+几条硬约束：
+
+- **角色即泳道**：`ROLE_LANES` 固定四列，`lanes()` 从当前 job 的 steps 反推出 `idle / running / done / error` 与正在做的那一步，不另存一份状态。
+- **日志双源**：流水线日志照搬，编排器自己写的行带 `own:true`，同步时保留并按时间重排——否则「第 2/2 轮启动」会被下一次同步冲掉。
+- **即时反馈**：`cancel` 当场把 `status` 改成 `cancelled` 再 abort，不然按钮点完界面还显示 running。
+- **重启诚实**：`reconcile()` 把 running/paused 的历史记录标成 `interrupted`，与流水线同一套做法。
+- **单实例**：同一时间只允许一次自动研究在跑（`status` 为 running/paused 即视为占用）。
+
+**(g) 进度**
 
 `progress.scanRoots` 先判断 root 自己是项目还是容器，再只看直接子目录（必要时一层深的孙目录）。**不要**改回递归判断：任何项目目录的父亲都会被误判成项目（这个 bug 曾经真的存在，见 `test/smoke.mjs` 里的 `demo-paper` 用例）。
 
 ## 3. 状态与密钥
 
-- 唯一持久化文件是 `~/.dsh/paper-claw/state.json`（含 `runs` 与 `pipelines` 两段历史；`pipelines` 保留最近 12 条）（`DR_CLAW_STATE_DIR` 可重定向，测试靠它隔离）；旧版 `~/.dsh/dr-claw/state.json` 会在首次加载时自动复制过来，Key 与编队不丢。
+- 主状态文件是 `~/.dsh/paper-claw/state.json`（含 `runs` 与 `pipelines` 两段历史；`pipelines` 保留最近 12 条）（`PAPER_CLAW_STATE_DIR` 可重定向，测试靠它隔离）。
+- 两份旁挂数据各自成文件，互不影响：`autoresearch.json`（最近 20 次自动研究，含每轮日志）与 `news/news-results-<源>.json` / `news/news-config.json`（`PAPER_CLAW_NEWS_DATA_DIR` 可重定向）。
 - 写入是 `tmp + rename` 原子替换；读取容忍 BOM（PowerShell 的 `Set-Content -Encoding UTF8` 会加 BOM）。
 - provider 的 Key 只存在这个文件里：`maskModels` 把 `apiKey` 置空、只给 `sk-a…z123` 提示；保存时**空字符串表示不修改**，避免前端回写把 Key 擦掉。
-- dr-claw 自己的模型 Key 在它的 `.env` 里，写之前留一份 `.bak-dshdrclaw`。
-- `wire_api` 固定 `responses`：codex 只认这个值，写错会让 dr-claw 起不来。
+- 若本机还装了独立运行时（`PAPER_CLAW_HOME`），它的模型 Key 在运行时自己的 `.env` 里，写入前留一份 `.bak` 备份，与本插件状态互不覆盖。
+- `wire_api` 固定 `responses`：codex 只认这个值，写错会让运行时起不来。
 
 ## 4. 错误语义
 
@@ -117,9 +149,9 @@ start({template, projectPath, goal})
 
 ## 5. 不变式
 
-1. 面板不新增第二条执行路径：要跑东西，要么 `/api/agent`，要么统一 `callers.chat`。
-2. 角色名固定四个（`advisor` / `worker` / `reviewer` / `image`），新增的应该是 provider，不是角色。
-3. 技能正文来自 `skills-repo/`：插件自带一份（`skills.json` + 每个技能一份 `SKILL.md`），解析顺序是先插件目录、再 `installDir` / `DR_CLAW_HOME` / `~` 下的 dr-claw 目录，所以装了引擎就能指向更新的一份。暴露给 DSH 的方式是链接，不是拷贝。
+1. 面板不新增第二条执行路径：要跑东西，要么转给本地运行时的 `/api/agent`，要么统一 `callers.chat`；论文动态只读网络、不产生模型调用。
+2. 角色名固定四个（`advisor` / `worker` / `reviewer` / `image`），自动研究的泳道也常量于此；新增的应该是 provider，不是角色。
+3. 技能正文来自 `skills-repo/`：插件自带一份（`skills.json` + 每个技能一份 `SKILL.md`），解析顺序是先插件目录、再 `installDir` / `PAPER_CLAW_HOME` / `~` 下的 paper-claw 目录，所以装了引擎就能指向更新的一份。暴露给 DSH 的方式是链接，不是拷贝。
 4. 对 `~/.dsh/skills` 的写入只增删 `.paper-claw-skills.json` 清单里属于本插件的条目，用户目录永不覆盖。
 5. 任何「缺模型」的路径都必须给出人能读懂的原因（`missing` / `keyless` / `attempts`），不允许静默返回空。
 6. 前端不引入构建依赖，所有样式进 `client.js` 的 `CSS` 字符串，靠 `currentColor` 与半透明边框适配明暗主题。

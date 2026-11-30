@@ -27,7 +27,7 @@ For Codex the executor identity is caller-declared and reviewer identity is
 requested/backend-reported: a different pair is `family_relation: different`
 but `independence_verified: unverified`, **not attested host proof**. Its optional
 native-evidence code is bundled to satisfy the helper's dependency, not to enable
-a Copilot landing route in Dr. Claw.
+a Copilot landing route in paper-claw.
 
 If the helper is missing, write those four artifacts directly: run metadata
 (skill, run ID, start time, project, executor); request (tool and exact arguments);

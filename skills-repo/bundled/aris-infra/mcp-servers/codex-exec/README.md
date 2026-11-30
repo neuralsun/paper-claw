@@ -5,7 +5,7 @@ Python server exposes `codex` / `codex-reply` tools via `codex exec`, without Py
 packages. Codex CLI 0.154.0 removed the old `codex mcp-server` entry point.
 
 After installing/authenticating Codex, explicitly register the bridge from the
-Dr. Claw checkout (do not run this during ordinary workflow execution):
+paper-claw checkout (do not run this during ordinary workflow execution):
 
 ```bash
 claude mcp add codex -s user -- python3 "$(pwd)/skills/aris-infra/mcp-servers/codex-exec/server.py"

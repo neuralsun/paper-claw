@@ -11,7 +11,7 @@ Project-scoped skills for the Research flow (idea generation, code survey, imple
 
 ## Project layout
 
-When a project is **created in Dr. Claw**, the app creates **`instance.json`** at the project root (single config with **absolute paths**) and these preset directories:
+When a project is **created in paper-claw**, the app creates **`instance.json`** at the project root (single config with **absolute paths**) and these preset directories:
 
 - `Survey/references`, `Survey/reports`
 - `Ideation/ideas`, `Ideation/references`
@@ -97,7 +97,7 @@ Orchestration ──► Research & Discovery ──► Ideation ──► Experi
 
 - `stageOverrides`: Per-skill stage tag override, keyed by skill folder name.
 - `domainOverrides`: Per-skill domain tag override, keyed by skill folder name.
-- `platformNativeSkills`: Skills that should show the source tag (`来源: 平台自研` / `Source: Dr. Claw`).
+- `platformNativeSkills`: Skills that should show the source tag (`来源: 平台自研` / `Source: paper-claw`).
 - `domainCsAiExceptions`: Exception list for the global `cs.AI` domain policy.
 
 ### Current policy
@@ -117,8 +117,8 @@ Orchestration ──► Research & Discovery ──► Ideation ──► Experi
   - Use the closest primary category for the skill's main capability; avoid overly broad custom names when a standard arXiv label exists.
 - `source`:
   - Use two levels:
-    - Internal: skills proposed/maintained by Dr. Claw (`来源: 平台自研` / `Source: Dr. Claw`).
-    - External: skills introduced from outside Dr. Claw (third-party/community/imported repositories).
+    - Internal: skills proposed/maintained by paper-claw (`来源: 平台自研` / `Source: paper-claw`).
+    - External: skills introduced from outside paper-claw (third-party/community/imported repositories).
   - `platformNativeSkills` should include all internal skills.
 - `stage`:
   - Keep stage tags aligned with the pipeline lifecycle. Recommended buckets:
@@ -137,7 +137,7 @@ Orchestration ──► Research & Discovery ──► Ideation ──► Experi
 
 ## Script reuse (plan-scripts-reuse)
 
-- **Call directly (same process / backend)**: All prompt builders (`build_*_query`, `build_*_query_for_plan`) and agents live in the research_agent Python codebase. When the Dr. Claw backend runs in an environment that can import `research_agent` (e.g. same repo or installed package), call the existing functions and agents directly; do not reimplement logic in SKILL.md.
+- **Call directly (same process / backend)**: All prompt builders (`build_*_query`, `build_*_query_for_plan`) and agents live in the research_agent Python codebase. When the paper-claw backend runs in an environment that can import `research_agent` (e.g. same repo or installed package), call the existing functions and agents directly; do not reimplement logic in SKILL.md.
 - **Thin wrappers when needed**: If the backend cannot import the Medical_ai_scientist_idea project, add a thin API or CLI that invokes `run_infer_idea_ours.py` / `run_infer.py` (or a small runner that calls `load_instance`, `github_search`, etc.) and returns structured outputs. Skills then reference "call backend endpoint X" or "run script Y" instead of in-process calls.
 - **Critical helpers**: Parsing `[REPO_ACQUIRED]` and scanning `.tex` in `workplace/papers_engineering` are small; either call the existing Python helpers or reimplement in a shared `scripts/` or `inno-utils/` folder and document the contract in the relevant SKILL.md (inno-code-survey, inno-idea-generation). The `github_search_clone.py` script in `inno-code-survey/scripts/` provides standalone GitHub repo search + clone.
 
@@ -150,6 +150,6 @@ Orchestration ──► Research & Discovery ──► Ideation ──► Experi
 
 ## Built-in and user skills
 
-The skills in this folder ship with Dr. Claw and are read-only at runtime (in the desktop app this folder is inside the app bundle). `bundled-skills.json` lists them. After adding, moving or removing a skill here, run `npm run skills:manifest`; a test fails when the list is out of date.
+The skills in this folder ship with paper-claw and are read-only at runtime (in the desktop app this folder is inside the app bundle). `bundled-skills.json` lists them. After adding, moving or removing a skill here, run `npm run skills:manifest`; a test fails when the list is out of date.
 
-Skills a user imports, uploads or copies from a built-in skill are stored in `~/.dr-claw/skills` (or `DR_CLAW_USER_SKILLS_DIR`). On startup the server moves any skill found here that is not in `bundled-skills.json` to that folder. It skips this when running from a git checkout (a `.git` next to `skills/`), so a skill you just added is not moved before you regenerate the list; set `DR_CLAW_MIGRATE_BUNDLED_SKILLS=1` to run it anyway.
+Skills a user imports, uploads or copies from a built-in skill are stored in `~/.paper-claw/skills` (or `PAPER_CLAW_USER_SKILLS_DIR`). On startup the server moves any skill found here that is not in `bundled-skills.json` to that folder. It skips this when running from a git checkout (a `.git` next to `skills/`), so a skill you just added is not moved before you regenerate the list; set `PAPER_CLAW_MIGRATE_BUNDLED_SKILLS=1` to run it anyway.

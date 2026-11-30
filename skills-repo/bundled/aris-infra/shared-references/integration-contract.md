@@ -1,9 +1,9 @@
-# Workflow M integration contract (Dr. Claw)
+# Workflow M integration contract (paper-claw)
 
 Scoped adaptation of upstream §2, not a full upgrade of other ARIS workflows.
 Run Workflow M from the **research project root**; `.aris/` belongs there, not
 in the bundled skill checkout. Keep `aris-infra` beside both meta skills when
-copying or symlinking skills. Dr. Claw's project skill links do this already.
+copying or symlinking skills. paper-claw's project skill links do this already.
 
 ## 1. Activation
 
@@ -14,7 +14,7 @@ merger defaults to preview and never replaces unrelated settings.
 ## 2. Canonical helper resolution
 
 Resolve the bundle once, using the first existing directory below. An explicit
-`ARIS_INFRA` points to **Dr. Claw's `skills/aris-infra`**, not an upstream checkout.
+`ARIS_INFRA` points to **paper-claw's `skills/aris-infra`**, not an upstream checkout.
 No global pointer is written or required. All paths remain quoted, including
 paths with spaces. For copied installs without skill-dir metadata, use the
 project skill links or set `ARIS_INFRA` to the absolute bundle directory.

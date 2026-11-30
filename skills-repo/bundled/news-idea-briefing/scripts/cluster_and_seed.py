@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Aggregate news-results-*.json into a clustered candidate list for the
 news-idea-briefing skill.
@@ -17,7 +17,7 @@ SKILL.md workflow. This script never invents content.
 
 Usage:
     python cluster_and_seed.py \\
-        --news-data-dir "$DRCLAW_NEWS_DATA_DIR" \\
+        --news-data-dir "$PAPER_CLAW_NEWS_DATA_DIR" \\
         --output ./.cache/news-idea-briefing/candidates.json \\
         --top-n-per-cluster 6 \\
         --min-score 3.5

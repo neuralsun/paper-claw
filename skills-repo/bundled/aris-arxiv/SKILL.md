@@ -44,7 +44,7 @@ If the argument matches an arXiv ID pattern (`YYMM.NNNNN` or `category/NNNNNNN`)
 Locate the fetch script:
 
 ```bash
-# Locate the ARIS helper bundle (skills/aris-infra in Dr. Claw; it sits next to
+# Locate the ARIS helper bundle (skills/aris-infra in paper-claw; it sits next to
 # this skill's own folder). Non-fatal: the steps below fall back when it is missing.
 ARIS_INFRA="${ARIS_INFRA:-}"
 if [ ! -f "$ARIS_INFRA/tools/research_wiki.py" ]; then

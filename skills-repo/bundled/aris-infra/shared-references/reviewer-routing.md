@@ -1,4 +1,4 @@
-# Workflow M reviewer routing (Dr. Claw)
+# Workflow M reviewer routing (paper-claw)
 
 Scoped from upstream at the commit recorded in [provenance](../UPSTREAM.md).
 This pack does not claim the upstream HTTP fallback, Oracle, Copilot or other

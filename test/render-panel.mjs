@@ -15,8 +15,10 @@ const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..')
 const argv = process.argv.slice(2)
 const dark = argv.includes('--dark')
+const tabAt = argv.indexOf('--tab')
+const tab = tabAt >= 0 ? argv[tabAt + 1] : ''
 const outAt = argv.indexOf('--out')
-const outPath = outAt >= 0 ? argv[outAt + 1] : join(here, 'out', dark ? 'panel-dark.html' : 'panel.html')
+const outPath = outAt >= 0 ? argv[outAt + 1] : join(here, 'out', dark ? 'panel-dark.html' : tab ? `panel-${tab}.html` : 'panel.html')
 
 const source = readFileSync(join(root, 'client.js'), 'utf8')
 const cssStart = source.indexOf('const CSS = `') + 'const CSS = `'.length
@@ -42,7 +44,12 @@ const FIXTURE = {
   },
   'models/state': {
     kinds: ['openai', 'anthropic'],
-    roles: [{ key: 'advisor' }, { key: 'worker' }, { key: 'review' }, { key: 'image' }],
+    roles: [
+      { key: 'advisor', role: 'advisor', label: '导师', hint: '定方向、拆任务、指硬伤', kind: 'openai', providerId: 'gw', model: 'gpt-5.4', fallback: [{ providerId: 'gw', model: 'deepseek-v3.2' }], ready: true },
+      { key: 'worker', role: 'worker', label: '研究生', hint: '动手做实验、写正文', kind: 'openai', providerId: 'gw', model: 'deepseek-v3.2', fallback: [], ready: true },
+      { key: 'reviewer', role: 'reviewer', label: '审稿人', hint: '挑致命缺陷', kind: 'openai', providerId: 'gw', model: 'gpt-5.4-mini', fallback: [], ready: true },
+      { key: 'image', role: 'image', label: '画图', hint: '方法主图', kind: 'openai', providerId: 'gw', model: 'gpt-image-1', fallback: [], ready: true },
+    ],
     models: { providers: [{ id: 'gw', label: '自建网关', kind: 'openai', baseUrl: 'https://gw.local/v1', model: 'gpt-5.4', enabled: true, models: [] }], roles: {} },
     health: {
       complete: true, ready: 4, total: 4,
@@ -61,6 +68,63 @@ const FIXTURE = {
     { kind: 'plan', ref: 'r4', title: '画图：重画 Figure 1', status: 'running', at: ago(120), detail: '原生矢量重建中' },
     { kind: 'plan', ref: 'r5', title: '研究生：解析 12 篇 related work', status: 'done', at: ago(190), detail: '技能 nature-academic-search' },
   ] },
+  'news/list': {
+    latest: now - 3 * 60_000, total: 4,
+    sources: [
+      { key: 'arxiv', label: 'arXiv', home: 'https://arxiv.org', hint: '预印本', ok: true, fetchedAt: now - 3 * 60_000, attemptAt: now - 3 * 60_000, error: '', query: 'KV cache' },
+      { key: 'huggingface', label: 'HuggingFace', home: 'https://huggingface.co/papers', hint: '每日精选', ok: true, fetchedAt: now - 4 * 60_000, attemptAt: now - 4 * 60_000, error: '', query: '' },
+      { key: 'github', label: 'GitHub', home: 'https://github.com/trending', hint: '科研仓库', ok: false, fetchedAt: now - 90 * 60_000, attemptAt: now - 5 * 60_000, error: 'HTTP 403 rate limited', query: 'topic:research' },
+      { key: 'semantic', label: 'Semantic Scholar', home: 'https://www.semanticscholar.org', hint: '正式发表', ok: true, fetchedAt: now - 6 * 60_000, attemptAt: now - 6 * 60_000, error: '', query: 'efficiency' },
+    ],
+    items: [
+      { id: 'a1', source: 'arxiv', sourceLabel: 'arXiv', title: 'CacheFlow: Query-Aware KV Cache Compression for Long-Context Reasoning', summary: 'We compress the KV cache along the query dimension, keeping only tokens that survive a learned saliency score, and recover 92% of full-cache accuracy at 3.1x lower memory.', url: 'https://arxiv.org/abs/2601.00001', published: '2026-11-28', tags: ['cs.LG', 'cs.CL'], extra: 'cs.LG' },
+      { id: 'h1', source: 'huggingface', sourceLabel: 'HuggingFace', title: 'Sparse Attention Revisited: A Controlled Study of 14 Long-Context Kernels', summary: 'A single-benchmark comparison of sparse attention kernels under identical training budgets, with an honest account of where the speedups vanish.', url: 'https://huggingface.co/papers/2601.00002', published: '2026-11-27', tags: ['huggingface'], extra: '▲ 218' },
+      { id: 'g1', source: 'github', sourceLabel: 'GitHub', title: 'openlab/kv-cache-lab', summary: 'Benchmark harness for KV cache compression: one config, twelve baselines, reproducible numbers on a single 24GB card.', url: 'https://github.com/openlab/kv-cache-lab', published: '2026-11-26', tags: ['code', 'kv-cache'], extra: '★ 1.4k' },
+      { id: 's1', source: 'semantic', sourceLabel: 'Semantic Scholar', title: 'On the Limits of Token Eviction for Retrieval-Heavy Workloads', summary: 'Eviction policies that look strong on perplexity degrade sharply once the task requires exact recall over long spans.', url: 'https://www.semanticscholar.org/paper/abc', published: '2026-06-01', tags: ['ACL'], extra: '引用 84' },
+    ],
+  },
+  'news/digest': {
+    digest: {
+      generatedAt: Date.now(), total: 4,
+      clusters: [
+        { id: 'cluster-1', topic: ['cache', 'compression'], size: 3, items: [{ title: 'CacheFlow', url: '#', source: 'arXiv', published: '2026-11-28', extra: '' }] },
+        { id: 'cluster-2', topic: ['long-context', 'attention'], size: 2, items: [{ title: 'Sparse Attention Revisited', url: '#', source: 'HuggingFace', published: '2026-11-27', extra: '' }] },
+      ],
+      seeds: [
+        { id: 'seed-1', title: 'cache / compression：CacheFlow', why: '3 条相关动态指向同一处未解决的问题', shape: '把《CacheFlow》的做法搬到检索密集任务上，先做最小可行对比', sources: ['arXiv', 'GitHub'], citations: [{ title: 'CacheFlow', url: '#', source: 'arXiv' }, { title: 'kv-cache-lab', url: '#', source: 'GitHub' }] },
+        { id: 'seed-2', title: 'long-context / attention：Sparse Attention Revisited', why: '2 条相关动态指向同一处未解决的问题', shape: '用《Sparse Attention Revisited》的评测口径重做《CacheFlow》，看数字是否还成立', sources: ['HuggingFace'], citations: [{ title: 'Sparse Attention Revisited', url: '#', source: 'HuggingFace' }] },
+      ],
+    },
+  },
+  'autoresearch/list': {
+    available: true,
+    roles: [
+      { role: 'advisor', label: '导师', hint: '定方向、拆任务、指硬伤' },
+      { role: 'worker', label: '研究生', hint: '动手做实验、写正文、出图配方' },
+      { role: 'reviewer', label: '审稿人', hint: '挑致命缺陷、写反驳' },
+      { role: 'image', label: '画图', hint: '方法主图与示意图' },
+    ],
+    runs: [{
+      id: 'run-7f3a91c2', project: 'kv-cache-paper', projectPath: 'D:\\papers\\kv-cache-paper',
+      goal: '把 KV cache 压缩这条线推到能投 workshop 的程度', template: 'full', templateLabel: '全流程',
+      rounds: 2, round: 1, status: 'running', error: '',
+      createdAt: now - 26 * 60_000, startedAt: now - 25 * 60_000, finishedAt: 0, durationMs: 25 * 60_000,
+      jobId: 'job-1', doneSteps: 4, totalSteps: 14,
+      lanes: [
+        { role: 'advisor', label: '导师', hint: '定方向、拆任务、指硬伤', state: 'done', done: 2, failed: 0, current: '', model: 'gpt-5.4', steps: [] },
+        { role: 'worker', label: '研究生', hint: '动手做实验、写正文、出图配方', state: 'running', done: 2, failed: 0, current: '实验方案', model: 'deepseek-v3.2', steps: [] },
+        { role: 'reviewer', label: '审稿人', hint: '挑致命缺陷、写反驳', state: 'idle', done: 0, failed: 0, current: '', model: '', steps: [] },
+        { role: 'image', label: '画图', hint: '方法主图与示意图', state: 'idle', done: 0, failed: 0, current: '', model: '', steps: [] },
+      ],
+      log: [
+        { at: now - 25 * 60_000, level: 'info', text: '第 1/2 轮启动：全流程 · 7 步' },
+        { at: now - 21 * 60_000, level: 'ok', text: '文献调研 完成 · gpt-5.4 · 96s · paper-claw-pipeline/01-survey.md' },
+        { at: now - 14 * 60_000, level: 'ok', text: '选题成形 完成 · gpt-5.4 · 132s · paper-claw-pipeline/02-idea.md' },
+        { at: now - 6 * 60_000, level: 'warn', text: '降级到 deepseek-v3.2（前 1 层失败：gpt-5.4:499）' },
+        { at: now - 2 * 60_000, level: 'info', text: '第 3/7 步开始：实验方案（worker）' },
+      ],
+    }],
+  },
   progress: { stages: [], percent: 0 },
   'run/list': { runs: [] },
   'pipeline/list': { templates: [], runs: [] },
@@ -216,7 +280,7 @@ function renderNode(node) {
 let html = ''
 for (let pass = 0; pass < 30; pass += 1) {
   dirty = false
-  html = renderNode(React.createElement(panelSlot.component, { t: (key) => LABELS[key] ?? key }))
+  html = renderNode(React.createElement(panelSlot.component, { t: (key) => LABELS[key] ?? key, initialTab: tab || undefined }))
   for (const list of effectSlots.values()) for (const fn of list) fn()
   await new Promise((resolve) => setTimeout(resolve, 6))
   if (!dirty) break

@@ -1,6 +1,6 @@
 ---
 name: inno-grant-proposal
-source: dr-claw
+source: paper-claw
 description: >
   Help professors and researchers write, revise, adapt, and polish grant proposals
   for US agencies (NSF, NIH, DOE, DARPA, NASA), Chinese agencies (NSFC 国自然),

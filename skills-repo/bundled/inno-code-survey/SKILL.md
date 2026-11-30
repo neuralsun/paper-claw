@@ -43,7 +43,7 @@ These are aligned with outputs from **inno-idea-generation** and **inno-prepare-
 | `download_res` | `Ideation/references/logs/download_arxiv_source_by_title.json` (inno-prepare-resources) | Result log from downloading arXiv paper sources |
 | `prepare_res` | `prepare_result` in `Ideation/references/logs/prepare_agent.json` (inno-prepare-resources) | Contains `reference_codebases` and `reference_paths` |
 | `context_variables` | Shared context dict | Accumulated pipeline context |
-| `instance.json` | `<project_path>/instance.json` | Paths are **absolute** when created by Dr. Claw (`Experiment.code_references`, `Ideation.references`); use as-is or resolve with `path.join(project_path, value)` if relative. Also `date_limit` from context. |
+| `instance.json` | `<project_path>/instance.json` | Paths are **absolute** when created by paper-claw (`Experiment.code_references`, `Ideation.references`); use as-is or resolve with `path.join(project_path, value)` if relative. Also `date_limit` from context. |
 
 ## Outputs
 
@@ -128,8 +128,8 @@ For each cloned repo:
    ```json
    {
      "context_variables": {
-       "code_references_path": "<instance.Experiment.code_references if absolute (Dr. Claw), else path.join(project_path, ...)>",
-       "references_path": "<instance.Ideation.references if absolute (Dr. Claw), else path.join(project_path, ...)>",
+       "code_references_path": "<instance.Experiment.code_references if absolute (paper-claw), else path.join(project_path, ...)>",
+       "references_path": "<instance.Ideation.references if absolute (paper-claw), else path.join(project_path, ...)>",
        "date_limit": "YYYY-MM-DD",
        "prepare_result": { ... },
        "acquired_code_repos": {
@@ -213,8 +213,8 @@ Write `Experiment/code_references/logs/code_survey_agent.json`:
 ```json
 {
   "context_variables": {
-    "code_references_path": "<instance.Experiment.code_references if absolute (Dr. Claw), else path.join(project_path, ...)>",
-    "references_path": "<instance.Ideation.references if absolute (Dr. Claw), else path.join(project_path, ...)>",
+    "code_references_path": "<instance.Experiment.code_references if absolute (paper-claw), else path.join(project_path, ...)>",
+    "references_path": "<instance.Ideation.references if absolute (paper-claw), else path.join(project_path, ...)>",
     "date_limit": "YYYY-MM-DD",
     "prepare_result": { ... },
     "acquired_code_repos": { ... },

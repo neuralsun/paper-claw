@@ -1,18 +1,19 @@
 /**
- * paper-claw — dr-claw（本地 AI 科研助手）的 DeepSeek Harness 接入插件。
+ * paper-claw — paper-claw（本地 AI 科研助手）的 DeepSeek Harness 接入插件。
  *
  * 三层能力：
  *  1. SKILL.md 技能注册成 DSH 原生技能（技能目录 / `/名字`）。
  *  2. 9 个工具：status / skills / skill / progress / knowledge / advisor / image / ask / launch。
  *  3. 多模型编队：导师(GPT) / 研究生(DeepSeek) / 审稿人 / 画图，角色与 provider/URL/Key 全可热换，缺模型自动降级。
- *  3. 可视化面板：DSH 设置页的「dr-claw」段 + 右侧栏「dr-claw」标签页，
+ *  3. 可视化面板：DSH 设置页的「paper-claw」段 + 右侧栏「paper-claw」标签页，
  *     用来配置模型与应用 API、查看是否真的在用、看论文写作进度。
  *
  * 配置来源：profile 的 cordis.patch.yml（基础）+ 面板保存的覆盖项
- * （`~/.dsh/dr-claw/state.json`）。面板改动即时生效，无需重启。
+ * （`~/.dsh/paper-claw/state.json`）。面板改动即时生效，无需重启。
  */
 import { hasSkillManifest, normalizeConfig, resolveRoot } from './lib/config.js'
 import { readModels } from './lib/models.js'
+import { createAutoResearch } from './lib/autoresearch.js'
 import { createPipelineEngine } from './lib/pipeline.js'
 import { registerRoutes } from './lib/routes.js'
 import { effectiveConfig } from './lib/settings.js'
@@ -29,10 +30,10 @@ export const name = 'paper-claw'
 export const inject = ['tools']
 
 /** Reported by the panel so a stale build is visible at a glance. */
-export const VERSION = '1.4.0'
+export const VERSION = '1.7.0'
 
 /**
- * Mount the dr-claw bridge.
+ * Mount the paper-claw bridge.
  * @param ctx agent-scoped Cordis context exposing `tools`.
  * @param rawConfig loader config from the profile patch.
  */
@@ -44,7 +45,7 @@ export function apply(ctx, rawConfig) {
   markLoaded(VERSION)
 
   // The pipeline engine drives the bound role models directly, so the 科研流水线
-  // works with only this plugin installed: no dr-claw window, no agent endpoint.
+  // works with only this plugin installed: no paper-claw window, no agent endpoint.
   const pipeline = createPipelineEngine({
     getConfig,
     getDocument: () => readModels({}),
@@ -57,7 +58,16 @@ export function apply(ctx, rawConfig) {
     ctx.logger?.warn?.(`paper-claw: 流水线状态恢复失败：${error?.message ?? error}`)
   }
 
-  for (const tool of createTools(getConfig, { pipeline })) ctx.tools.register(tool)
+  // 自动研究：四个角色按轮次接力，每一轮都是一条真实流水线任务。
+  const autoresearch = createAutoResearch({ pipeline, logger: ctx.logger })
+  try {
+    const orphaned = autoresearch.reconcile()
+    if (orphaned > 0) ctx.logger?.info?.(`paper-claw: ${orphaned} 次自动研究因重启标记为中断`)
+  } catch (error) {
+    ctx.logger?.warn?.(`paper-claw: 自动研究状态恢复失败：${error?.message ?? error}`)
+  }
+
+  for (const tool of createTools(getConfig, { pipeline, autoresearch })) ctx.tools.register(tool)
 
   const provider = createSkillsProvider(getConfig, ctx.logger)
   if (typeof ctx.inject === 'function') ctx.inject(['skills'], (scoped) => scoped.skills.registerProvider(provider))
@@ -65,7 +75,7 @@ export function apply(ctx, rawConfig) {
 
   // The harness discovers skills from `<DSH_HOME>/skills` and watches that root,
   // which works in every composition. Keep one link per packaged skill there so
-  // the bundled dr-claw skills show up in the catalog and `/名字` invocation.
+  // the bundled paper-claw skills show up in the catalog and `/名字` invocation.
   try {
     const links = syncSkillLinks(getConfig(), ctx.logger)
     if (links.ok && links.linked > 0) {
@@ -82,9 +92,10 @@ export function apply(ctx, rawConfig) {
       registerRoutes(scoped, {
         getLoaderConfig: () => holder.loaderConfig,
         pipeline,
+        autoresearch,
         onChanged: () => {
           holder.state = loadState()
-          scoped.logger?.info?.('dr-claw: 面板设置已更新')
+          scoped.logger?.info?.('paper-claw: 面板设置已更新')
         },
       }),
     )
@@ -94,15 +105,15 @@ export function apply(ctx, rawConfig) {
     const config = getConfig()
     const root = resolveRoot(config)
     if (!root) {
-      ctx.logger?.info?.('dr-claw 插件已加载，但未找到 dr-claw 目录：在 DSH 设置 → dr-claw 面板填写安装目录')
+      ctx.logger?.info?.('paper-claw 插件已加载，但未找到 paper-claw 目录：在 DSH 设置 → paper-claw 面板填写安装目录')
       return
     }
     const { total } = loadSkills(root)
     ctx.logger?.info?.(
-      `dr-claw 插件已加载：${root} · 技能 ${hasSkillManifest(root) ? total : 0} 个 · 端口 ${config.port} · ${config.exposeSkills ? '技能已注册' : '技能未注册'}`,
+      `paper-claw 插件已加载：${root} · 技能 ${hasSkillManifest(root) ? total : 0} 个 · 端口 ${config.port} · ${config.exposeSkills ? '技能已注册' : '技能未注册'}`,
     )
   } catch (error) {
-    ctx.logger?.warn?.(`dr-claw 插件初始化提示失败：${error?.message ?? error}`)
+    ctx.logger?.warn?.(`paper-claw 插件初始化提示失败：${error?.message ?? error}`)
   }
 }
 

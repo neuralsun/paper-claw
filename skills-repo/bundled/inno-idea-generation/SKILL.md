@@ -57,7 +57,7 @@ following exists, in this order:
 |--------|----------------------|
 | The user's request | Topic, task, constraints, anything they ruled in or out |
 | `.pipeline/docs/research_brief.json` | `sections.ideation` (`research_goal`, `problem_framing`, `success_criteria`), `sections.survey` (`key_references`, `open_gaps`), `sections.experiment.dataset_or_data_source`, `meta.target_venue` |
-| `instance.json` | `Ideation.ideas` and `Ideation.references` paths. They are absolute in Dr. Claw projects; if relative, resolve with `path.join(project_path, value)`. If the file is missing, use `<project>/Ideation/ideas` and `<project>/Ideation/references` |
+| `instance.json` | `Ideation.ideas` and `Ideation.references` paths. They are absolute in paper-claw projects; if relative, resolve with `path.join(project_path, value)`. If the file is missing, use `<project>/Ideation/ideas` and `<project>/Ideation/references` |
 | `Survey/reports/`, `Survey/references/` | Earlier literature reviews and reference lists |
 | `Ideation/references/papers/` | Paper sources (`.tex`, `.md`, `.txt`, `.pdf`) |
 | `Experiment/code_references/`, `Experiment/datasets/` | Codebases and data already available, which bound feasibility |

@@ -20,7 +20,7 @@ if (close < 0) throw new Error('CSS template not closed')
 const css = client.slice(open + 'const CSS = `'.length, close)
 
 const svg = (d) => `<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`
-const badge = (tone, text) => `<span class="drc-badge"${tone ? ` data-tone="${tone}"` : ''}>${text}</span>`
+const badge = (tone, text) => `<span class="pc-badge"${tone ? ` data-tone="${tone}"` : ''}>${text}</span>`
 
 const GLYPH = {
   grid: 'M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z',
@@ -33,7 +33,7 @@ const GLYPH = {
   refresh: 'M16 8A6.5 6.5 0 1 0 16.4 12M16 3.5V8h-4.2',
   alert: 'M10 3.2 2.6 16.4h14.8zM10 8v4M10 14h.01',
 }
-const tab = (icon, label, active) => `<button class="drc-tab" data-active="${active ? 1 : 0}">${svg(GLYPH[icon] ?? GLYPH.claw)}${label}</button>`
+const tab = (icon, label, active) => `<button class="pc-tab" data-active="${active ? 1 : 0}">${svg(GLYPH[icon] ?? GLYPH.claw)}${label}</button>`
 
 const MARK = { done: '✓', running: '▶', error: '✗', skipped: '－', pending: '·' }
 const steps = [
@@ -47,13 +47,13 @@ const steps = [
 ]
 
 const stepHtml = steps.map((step, index) => `
-  <div class="drc-step" data-status="${step.status}">
-    <span class="drc-step-dot">${MARK[step.status]}</span>
-    <div class="drc-step-body">
-      <div class="drc-step-title">${index + 1}. ${step.title}<span class="drc-chip">${step.role}</span><span class="drc-mono" style="opacity:.55;font-size:10px">${index === 0 ? 'aris-research-lit' : index === 1 ? 'aris-idea-creator' : index === 2 ? 'aris-novelty-check' : index === 3 ? 'aris-experiment-plan' : index === 4 ? 'aris-paper-write' : index === 5 ? 'aris-paper-figure' : 'aris-rebuttal'}</span></div>
-      <div class="drc-step-meta">${step.meta}</div>
+  <div class="pc-step" data-status="${step.status}">
+    <span class="pc-step-dot">${MARK[step.status]}</span>
+    <div class="pc-step-body">
+      <div class="pc-step-title">${index + 1}. ${step.title}<span class="pc-chip">${step.role}</span><span class="pc-mono" style="opacity:.55;font-size:10px">${index === 0 ? 'aris-research-lit' : index === 1 ? 'aris-idea-creator' : index === 2 ? 'aris-novelty-check' : index === 3 ? 'aris-experiment-plan' : index === 4 ? 'aris-paper-write' : index === 5 ? 'aris-paper-figure' : 'aris-rebuttal'}</span></div>
+      <div class="pc-step-meta">${step.meta}</div>
     </div>
-    ${step.status === 'done' ? '<button class="drc-btn" data-kind="ghost">看产出</button>' : ''}
+    ${step.status === 'done' ? '<button class="pc-btn" data-kind="ghost">看产出</button>' : ''}
   </div>`).join('')
 
 const log = [
@@ -71,17 +71,17 @@ const html = `<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>
     font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;width:880px;color-scheme:${dark ? 'dark' : 'light'}}
   ${css}
 </style></head><body>
-<div class="drc-root">
-  <div class="drc-head">
-    <div class="drc-hero">
-      <span class="drc-logo"><svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor"><path d="${GLYPH.play}"/></svg></span>
-      <div class="drc-hero-text">
-        <h2>paper-claw 控制台 <span class="drc-ver">v${version}</span></h2>
+<div class="pc-root">
+  <div class="pc-head">
+    <div class="pc-hero">
+      <span class="pc-logo"><svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor"><path d="${GLYPH.play}"/></svg></span>
+      <div class="pc-hero-text">
+        <h2>paper-claw 控制台 <span class="pc-ver">v${version}</span></h2>
         <p>科研流水线：文献 → 选题 → 新颖性 → 实验 → 写作 → 图表 → 审稿，后台跑、随时叫停</p>
       </div>
     </div>
-    <div class="drc-hero-meta">
-      <span class="drc-live">运行中</span>
+    <div class="pc-hero-meta">
+      <span class="pc-live">运行中</span>
       ${badge('ok', '编队 4/4')}
       ${badge('info', '技能库')}
       ${badge('ok', '服务 在线')}
@@ -89,7 +89,7 @@ const html = `<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>
     </div>
   </div>
 
-  <div class="drc-tabstrip"><div class="drc-tabs">
+  <div class="pc-tabstrip"><div class="pc-tabs">
     ${tab('grid', '概览', false)}
     ${tab('desk', '模型编队', false)}
     ${tab('book', '知识库', false)}
@@ -99,58 +99,58 @@ const html = `<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>
     ${tab('gear', '设置', false)}
   </div></div>
 
-  <div class="drc-body">
-    <div class="drc-grid">
-      <div class="drc-card">
-        <div class="drc-row-between"><h3>启动流水线<span class="drc-chip">6 条模板</span></h3>${badge('info', '有任务在跑')}</div>
-        <div class="drc-role-form">
-          <div class="drc-field"><label>流水线</label><select class="drc-select"><option>全流程 · 7 步</option></select></div>
-          <p class="drc-hint">文献 → 选题 → 新颖性 → 实验方案 → 写作 → 图表 → 评审，一条链跑到底</p>
-          <div class="drc-field"><label>论文项目目录</label>
-            <div class="drc-role-grid">
-              <select class="drc-select"><option>D:\papers\kv-cache-paper</option></select>
-              <input class="drc-input" value="D:\\papers\\kv-cache-paper">
+  <div class="pc-body">
+    <div class="pc-grid">
+      <div class="pc-card">
+        <div class="pc-row-between"><h3>启动流水线<span class="pc-chip">6 条模板</span></h3>${badge('info', '有任务在跑')}</div>
+        <div class="pc-role-form">
+          <div class="pc-field"><label>流水线</label><select class="pc-select"><option>全流程 · 7 步</option></select></div>
+          <p class="pc-hint">文献 → 选题 → 新颖性 → 实验方案 → 写作 → 图表 → 评审，一条链跑到底</p>
+          <div class="pc-field"><label>论文项目目录</label>
+            <div class="pc-role-grid">
+              <select class="pc-select"><option>D:\papers\kv-cache-paper</option></select>
+              <input class="pc-input" value="D:\\papers\\kv-cache-paper">
             </div>
-            <p class="drc-hint">每步产出写进 &lt;项目&gt;/paper-claw-pipeline/</p>
+            <p class="pc-hint">每步产出写进 &lt;项目&gt;/paper-claw-pipeline/</p>
           </div>
-          <div class="drc-field"><label>这次的目标（可选）</label>
-            <textarea class="drc-input" rows="2">围绕 KV cache 压缩写一篇 workshop 论文，重点在延迟-精度权衡</textarea></div>
-          <div class="drc-row-between">
-            <button class="drc-btn" data-kind="primary">${svg(GLYPH.play)} 让编队跑起来</button>
-            <button class="drc-btn" data-kind="ghost">${svg(GLYPH.refresh)} 刷新</button>
+          <div class="pc-field"><label>这次的目标（可选）</label>
+            <textarea class="pc-input" rows="2">围绕 KV cache 压缩写一篇 workshop 论文，重点在延迟-精度权衡</textarea></div>
+          <div class="pc-row-between">
+            <button class="pc-btn" data-kind="primary">${svg(GLYPH.play)} 让编队跑起来</button>
+            <button class="pc-btn" data-kind="ghost">${svg(GLYPH.refresh)} 刷新</button>
           </div>
-          <p class="drc-hint">在对话里也可以直接说「@paper-claw 把这个项目走一遍全流程」，模型会调 paper_claw_pipeline 在后台启动。</p>
+          <p class="pc-hint">在对话里也可以直接说「@paper-claw 把这个项目走一遍全流程」，模型会调 paper_claw_pipeline 在后台启动。</p>
         </div>
       </div>
 
-      <div class="drc-card">
-        <div class="drc-row-between"><h3>当前流水线</h3>${badge('info', 'running')}</div>
-        <div class="drc-role-form">
-          <div class="drc-row-between">
-            <div class="drc-item-main">
-              <div class="drc-item-title">全流程 <span class="drc-chip">kv-cache-paper</span></div>
-              <div class="drc-item-meta">3/7 步 · 7 分 21 秒 · 18:44:02</div>
+      <div class="pc-card">
+        <div class="pc-row-between"><h3>当前流水线</h3>${badge('info', 'running')}</div>
+        <div class="pc-role-form">
+          <div class="pc-row-between">
+            <div class="pc-item-main">
+              <div class="pc-item-title">全流程 <span class="pc-chip">kv-cache-paper</span></div>
+              <div class="pc-item-meta">3/7 步 · 7 分 21 秒 · 18:44:02</div>
             </div>
-            <div class="drc-chips">
-              <button class="drc-btn" data-kind="ghost">暂停</button>
-              <button class="drc-btn" data-kind="ghost">恢复</button>
-              <button class="drc-btn" data-kind="ghost">取消</button>
+            <div class="pc-chips">
+              <button class="pc-btn" data-kind="ghost">暂停</button>
+              <button class="pc-btn" data-kind="ghost">恢复</button>
+              <button class="pc-btn" data-kind="ghost">取消</button>
             </div>
           </div>
-          <div class="drc-bar"><i style="width:43%"></i></div>
-          <div class="drc-steps">${stepHtml}</div>
-          <div class="drc-log">${log}</div>
+          <div class="pc-bar"><i style="width:43%"></i></div>
+          <div class="pc-steps">${stepHtml}</div>
+          <div class="pc-log">${log}</div>
         </div>
       </div>
     </div>
 
-    <div class="drc-card">
-      <div class="drc-row-between"><h3>历史<span class="drc-chip">4 条</span></h3><button class="drc-btn" data-kind="ghost">刷新</button></div>
-      <div class="drc-list">
-        <div class="drc-item"><div class="drc-item-main"><div class="drc-item-title">全流程 ${badge('info', 'running')}<span class="drc-mono" style="opacity:.55;font-size:10px">8f2c19ab</span></div><div class="drc-item-meta">3/7 步 · kv-cache-paper · 今天 18:44</div></div></div>
-        <div class="drc-item"><div class="drc-item-main"><div class="drc-item-title">审稿模拟 ${badge('ok', 'done')}<span class="drc-mono" style="opacity:.55;font-size:10px">2a77e014</span></div><div class="drc-item-meta">3/3 步 · transformer-paper · 今天 16:02</div></div></div>
-        <div class="drc-item"><div class="drc-item-main"><div class="drc-item-title">选题冲刺 ${badge('ok', 'done')}<span class="drc-mono" style="opacity:.55;font-size:10px">91bd4c02</span></div><div class="drc-item-meta">3/3 步 · diffusion-notes · 昨天 21:15</div></div></div>
-        <div class="drc-item"><div class="drc-item-main"><div class="drc-item-title">实验落地 ${badge('warn', 'cancelled')}<span class="drc-mono" style="opacity:.55;font-size:10px">7c0e5d18</span></div><div class="drc-item-meta">1/3 步 · kv-cache-paper · 昨天 19:40</div></div></div>
+    <div class="pc-card">
+      <div class="pc-row-between"><h3>历史<span class="pc-chip">4 条</span></h3><button class="pc-btn" data-kind="ghost">刷新</button></div>
+      <div class="pc-list">
+        <div class="pc-item"><div class="pc-item-main"><div class="pc-item-title">全流程 ${badge('info', 'running')}<span class="pc-mono" style="opacity:.55;font-size:10px">8f2c19ab</span></div><div class="pc-item-meta">3/7 步 · kv-cache-paper · 今天 18:44</div></div></div>
+        <div class="pc-item"><div class="pc-item-main"><div class="pc-item-title">审稿模拟 ${badge('ok', 'done')}<span class="pc-mono" style="opacity:.55;font-size:10px">2a77e014</span></div><div class="pc-item-meta">3/3 步 · transformer-paper · 今天 16:02</div></div></div>
+        <div class="pc-item"><div class="pc-item-main"><div class="pc-item-title">选题冲刺 ${badge('ok', 'done')}<span class="pc-mono" style="opacity:.55;font-size:10px">91bd4c02</span></div><div class="pc-item-meta">3/3 步 · diffusion-notes · 昨天 21:15</div></div></div>
+        <div class="pc-item"><div class="pc-item-main"><div class="pc-item-title">实验落地 ${badge('warn', 'cancelled')}<span class="pc-mono" style="opacity:.55;font-size:10px">7c0e5d18</span></div><div class="pc-item-meta">1/3 步 · kv-cache-paper · 昨天 19:40</div></div></div>
       </div>
     </div>
   </div>

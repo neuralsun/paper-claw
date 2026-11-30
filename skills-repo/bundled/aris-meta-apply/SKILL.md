@@ -54,7 +54,7 @@ never silently apply:
 3. **Author ≠ reviewer family.** The author is the producer's executor model; the reviewer
    is the codex model that just judged it. Run `python3 "$PROVENANCE" check --author "$AUTHOR" --reviewer "$JURY_MODEL"`
    (the CLI for `assert_cross_family`) — if it fails (same family / unknown), refuse **before editing**. Never assume the
-   producer is Claude: Dr. Claw supports other executors, including Codex.
+   producer is Claude: paper-claw supports other executors, including Codex.
 
 ## Workflow
 
@@ -68,7 +68,7 @@ echo "Staged:"; cat "$PENDING/manifest.jsonl"
 
 Resolve `provenance.py` via the bundle resolution chain in
 [`integration-contract.md`](../aris-infra/shared-references/integration-contract.md) §2
-(Dr. Claw bundle paths; set `$PROVENANCE`). Use the actual CLI:
+(paper-claw bundle paths; set `$PROVENANCE`). Use the actual CLI:
 `python3 "$PROVENANCE" check --author "$AUTHOR" --reviewer "$JURY_MODEL"`.
 Read [reviewer-routing.md](../aris-infra/shared-references/reviewer-routing.md) before
 calling the jury: capability fallback is limited to explicit pre-thread model/effort

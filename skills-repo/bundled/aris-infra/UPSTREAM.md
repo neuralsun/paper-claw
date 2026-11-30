@@ -19,7 +19,7 @@ Its server includes the continuation safeguards below; setup points to this
 bundle, never a remote download.
 No unrelated upstream skills or runtime-specific overlays were imported.
 
-## Dr. Claw adaptations
+## paper-claw adaptations
 
 - Namespaced both commands/paths as `aris-*`; preserved producer/applier split,
   model-delta diet, bottleneck succession, capture screening, trigger-rate evidence,

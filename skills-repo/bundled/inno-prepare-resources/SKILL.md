@@ -35,7 +35,7 @@ script). There is no separate agent or orchestrator to call.
 ## Inputs
 
 Paths come from `instance.json` (`Ideation.references`, `Experiment.code_references`,
-`Experiment.datasets`). They are absolute in Dr. Claw projects; if relative,
+`Experiment.datasets`). They are absolute in paper-claw projects; if relative,
 resolve with `path.join(project_path, value)`. If `instance.json` is missing,
 use `<project>/Ideation/references`, `<project>/Experiment/code_references`,
 and `<project>/Experiment/datasets`.
@@ -50,7 +50,7 @@ them:
 | 3 | `.pipeline/docs/research_brief.json` | `sections.ideation.research_goal` + `problem_framing` | `sections.survey.key_references` |
 | 4 | `Survey/reports/`, `Survey/references/` | Earlier survey summary | Papers listed there |
 
-Dr. Claw's own `instance.json` holds only paths; `task1`, `task2`, and
+paper-claw's own `instance.json` holds only paths; `task1`, `task2`, and
 `source_papers` exist only in imported benchmark instances. Do not fail when
 they are absent.
 

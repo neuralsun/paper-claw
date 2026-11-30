@@ -2,7 +2,7 @@
  * End-to-end smoke test for paper-claw 1.4.0.
  *
  * Runs the real plugin against a fake Cordis host: no DSH, no browser, no
- * network, no dr-claw server. Everything that touches disk is redirected into a
+ * network, no paper-claw server. Everything that touches disk is redirected into a
  * temp directory, so a test run never edits the user's profile or state.
  *
  * Covers: tool set, panel route surface, the skill knowledge base, model
@@ -17,21 +17,21 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const pluginRoot = join(here, '..')
-const drClawRoot = process.env.DR_CLAW_ROOT ?? join(homedir(), 'dr-claw')
+const paperClawRoot = process.env.PAPER_CLAW_ROOT ?? join(homedir(), 'paper-claw')
 
 const work = mkdtempSync(join(tmpdir(), 'paper-claw-smoke-'))
-// A stand-in dr-claw engine: the plugin ships its own skills, but first-run
+// A stand-in paper-claw engine: the plugin ships its own skills, but first-run
 // provider seeding reads the engine's .env / codex config, so the test needs
 // one on disk instead of the author's machine.
-const engineRoot = join(work, 'dr-claw-engine')
-mkdirSync(join(engineRoot, 'app', 'dr-claw', '.codex-home'), { recursive: true })
-writeFileSync(join(engineRoot, 'app', 'dr-claw', '.env'), 'SCOSINE_API_KEY=sk-test-fixture-key\n', 'utf8')
+const engineRoot = join(work, 'paper-claw-engine')
+mkdirSync(join(engineRoot, 'app', 'paper-claw', '.codex-home'), { recursive: true })
+writeFileSync(join(engineRoot, 'app', 'paper-claw', '.env'), 'SCOSINE_API_KEY=sk-test-fixture-key\n', 'utf8')
 writeFileSync(
-  join(engineRoot, 'app', 'dr-claw', '.codex-home', 'config.toml'),
+  join(engineRoot, 'app', 'paper-claw', '.codex-home', 'config.toml'),
   ['model = "relay-model"', 'model_provider = "relay"', '', '[model_providers.relay]', 'name = "relay"', 'base_url = "https://api.example/v1"', 'env_key = "SCOSINE_API_KEY"'].join('\n'),
   'utf8',
 )
-process.env.DR_CLAW_STATE_DIR = work
+process.env.PAPER_CLAW_STATE_DIR = work
 
 const load = (relative) => import(pathToFileURL(join(pluginRoot, relative)).href)
 
@@ -102,13 +102,13 @@ function makeCtx() {
 }
 
 const plugin = await load('index.js')
-assert.equal(plugin.VERSION, '1.4.0', 'plugin version')
+assert.equal(plugin.VERSION, '1.7.0', 'plugin version')
 assert.equal(plugin.name, 'paper-claw', 'loader identity')
 
 const config = {
   installDir: engineRoot,
   port: 3999,
-  apiKeyEnv: 'DR_CLAW_API_KEY',
+  apiKeyEnv: 'PAPER_CLAW_API_KEY',
   defaultProvider: 'codex',
   exposeSkills: true,
   skillRank: 600,
@@ -122,8 +122,9 @@ const expectedTools = [
   'paper_claw_status', 'paper_claw_skills', 'paper_claw_skill', 'paper_claw_progress',
   'paper_claw_knowledge', 'paper_claw_advisor', 'paper_claw_image', 'paper_claw_ask', 'paper_claw_launch',
   'paper_claw_pipeline',
+  'paper_claw_news', 'paper_claw_autoresearch',
 ]
-assert.deepEqual([...registeredTools.keys()].sort(), [...expectedTools].sort(), 'ten tools registered')
+assert.deepEqual([...registeredTools.keys()].sort(), [...expectedTools].sort(), 'twelve tools registered')
 for (const tool of registeredTools.values()) {
   assert.equal(typeof tool.execute, 'function', `${tool.name} has execute`)
   assert.equal(tool.parameters?.type, 'object', `${tool.name} declares an object schema`)
@@ -134,14 +135,14 @@ for (const tool of registeredTools.values()) {
 assert.ok(skillProvider, 'skills provider registered')
 // DSH calls the registered factory with a control object and uses what it returns.
 const provider = skillProvider({})
-assert.equal(provider.name, 'dr-claw', 'provider id')
+assert.equal(provider.name, 'paper-claw', 'provider id')
 const catalog = await provider.list({})
 assert.equal(catalog.complete, true, 'catalog complete')
 assert.ok(catalog.candidates.length > 50, 'skill catalog is populated')
 const paperCandidate = catalog.candidates.find((candidate) => candidate.name === 'aris-paper-write')
 assert.ok(paperCandidate, 'paper skill present')
 assert.equal(paperCandidate.rank, 600, 'candidate rank from config')
-assert.equal(paperCandidate.provider, 'dr-claw', 'candidate provider id')
+assert.equal(paperCandidate.provider, 'paper-claw', 'candidate provider id')
 const loaded = await provider.get(paperCandidate, {})
 assert.ok(loaded.content.length > 1_000, 'provider returns the skill body')
 
@@ -151,15 +152,15 @@ assert.ok(loaded.content.length > 1_000, 'provider returns the skill body')
 process.env.DSH_HOME = join(work, 'dsh-home')
 const { clearSkillLinks, skillLinkStatus, syncSkillLinks } = await load('lib/skill-links.js')
 const quiet = { info() {}, warn() {} }
-const farm = syncSkillLinks({ installDir: drClawRoot }, quiet)
+const farm = syncSkillLinks({ installDir: paperClawRoot }, quiet)
 assert.equal(farm.ok, true, 'link farm built')
 assert.ok(farm.linked >= 100, `linked ${farm.linked} of ${farm.total} skills`)
 assert.equal(farm.skipped, 0, 'every packaged skill has DSH-compatible frontmatter')
-assert.equal(skillLinkStatus({ installDir: drClawRoot }).linked, farm.linked, 'status matches the farm')
-assert.equal(syncSkillLinks({ installDir: drClawRoot }, quiet).linked, farm.linked, 're-sync is idempotent')
+assert.equal(skillLinkStatus({ installDir: paperClawRoot }).linked, farm.linked, 'status matches the farm')
+assert.equal(syncSkillLinks({ installDir: paperClawRoot }, quiet).linked, farm.linked, 're-sync is idempotent')
 // A directory the user made by hand must survive a sync and a clear.
 mkdirSync(join(process.env.DSH_HOME, 'skills', 'my-own-skill'), { recursive: true })
-syncSkillLinks({ installDir: drClawRoot }, quiet)
+syncSkillLinks({ installDir: paperClawRoot }, quiet)
 assert.ok(existsSync(join(process.env.DSH_HOME, 'skills', 'my-own-skill')), 'user skill dir untouched')
 assert.equal(clearSkillLinks(quiet).removed, farm.linked, 'clear removes exactly our links')
 assert.ok(existsSync(join(process.env.DSH_HOME, 'skills', 'my-own-skill')), 'clear keeps the user skill dir')
@@ -174,6 +175,8 @@ const expectedRoutes = [
   'advisor/review', 'advisor/plan', 'advisor/critique', 'advisor/history',
   'image/generate', 'timeline',
   'pipeline/list', 'pipeline/start', 'pipeline/act', 'pipeline/get',
+  'news/list', 'news/search', 'news/digest', 'news/config',
+  'autoresearch/list', 'autoresearch/start', 'autoresearch/act', 'autoresearch/get',
 ]
 assert.deepEqual(routes.sort(), [...expectedRoutes].sort(), `panel routes\n got: ${routes.join(', ')}`)
 
@@ -191,12 +194,12 @@ const call = async (path, body = {}) => {
 // ── 4) status: the panel's first paint ─────────────────────────────────────
 const status = await call('status')
 assert.equal(status.status, 200, 'status 200')
-assert.equal(status.body.version, '1.4.0', 'status reports version')
-assert.equal(status.body.loaded.version, '1.4.0', 'load stamp written')
+assert.equal(status.body.version, '1.7.0', 'status reports version')
+assert.equal(status.body.loaded.version, '1.7.0', 'load stamp written')
 assert.equal(status.body.loaded.pid, process.pid, 'load stamp pid')
 assert.ok(status.body.loaded.routeCount >= expectedRoutes.length, 'route stamp written')
 assert.ok(status.body.skills.total > 50, 'status sees the skill catalog')
-assert.equal(status.body.server.up, false, 'dr-claw service is offline in the test')
+assert.equal(status.body.server.up, false, 'paper-claw service is offline in the test')
 assert.equal(status.body.runtime.apiKeyConfigured, false, 'no app key configured yet')
 assert.equal(status.body.models.total, 4, 'four roles reported')
 assert.equal(status.body.usage.used, true, 'loading a skill through DSH counts as usage')
@@ -254,7 +257,7 @@ assert.ok(String(missing.body.error).includes('没有技能'), 'error names the 
 
 // ── 6) model registry: roles, fallback, masking ────────────────────────────
 const models = await call('models/state')
-assert.equal(models.body.models.providers.length, 1, 'seeded one provider from dr-claw .env')
+assert.equal(models.body.models.providers.length, 1, 'seeded one provider from paper-claw .env')
 assert.equal(models.body.models.providers[0].hasKey, true, 'seeded provider carries the relay key')
 assert.equal(models.body.models.providers[0].apiKey, '', 'key is never returned to the browser')
 assert.ok(models.body.models.providers[0].apiKeyHint.includes('…'), 'masked hint returned')
@@ -410,16 +413,16 @@ const savedState = stateLib.loadState()
 assert.equal(savedState.settings.allowLaunch, true, 'override persisted')
 assert.equal(stateLib.loadState().settings.timeoutMs, 900_000, 'second override persisted')
 
-const apiKeySave = await call('settings/save', { apiKey: 'dr-claw-api-abc' })
+const apiKeySave = await call('settings/save', { apiKey: 'paper-claw-api-abc' })
 assert.equal(apiKeySave.status, 200, 'app key saved')
-assert.equal(stateLib.loadState().apiKey, 'dr-claw-api-abc', 'app key persisted')
+assert.equal(stateLib.loadState().apiKey, 'paper-claw-api-abc', 'app key persisted')
 const statusAfter = await call('status')
 assert.equal(statusAfter.body.runtime.apiKeyConfigured, true, 'panel sees the key')
 assert.equal(statusAfter.body.runtime.apiKeySource, '面板（state.json）', 'key source reported')
 
 const masked = await call('settings')
 assert.equal(masked.body.apiKeyMasked.includes('…'), true, 'settings masks the key')
-assert.ok(!JSON.stringify(masked.body).includes('dr-claw-api-abc'), 'full key never leaves the host')
+assert.ok(!JSON.stringify(masked.body).includes('paper-claw-api-abc'), 'full key never leaves the host')
 
 // ── 12) launch stays gated ─────────────────────────────────────────────────
 // The gate must hold while allowLaunch is false; turn it back off explicitly so
@@ -433,7 +436,7 @@ assert.ok(String(launch.body.error).includes('allowLaunch'), 'refusal explains t
 const exec = { signal: AbortSignal.timeout(5_000) }
 const statusTool = await registeredTools.get('paper_claw_status').execute({}, exec)
 assert.ok(statusTool.skills.total > 50, 'status tool sees the catalog')
-assert.ok(statusTool.rendered.includes('dr-claw'), 'status tool renders text')
+assert.ok(statusTool.rendered.includes('paper-claw'), 'status tool renders text')
 assert.equal(statusTool.apiKeyConfigured, true, 'status tool sees the saved key')
 
 const knowledgeTool = await registeredTools.get('paper_claw_knowledge').execute({ action: 'search', query: '消融', limit: 3 }, exec)

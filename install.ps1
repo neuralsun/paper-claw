@@ -1,7 +1,7 @@
 ﻿# paper-claw 安装脚本：把本地插件挂进 DSH profile（可反复执行，幂等）。
 # 用法：
 #   powershell -ExecutionPolicy Bypass -File install.ps1
-#   powershell -ExecutionPolicy Bypass -File install.ps1 -InstallDir "B:\path\dr-claw-离线版"
+#   powershell -ExecutionPolicy Bypass -File install.ps1 -InstallDir "B:\path\paper-claw"
 #   powershell -ExecutionPolicy Bypass -File install.ps1 -ProfileDir "$env:USERPROFILE\.dsh\profiles\desktop" -SkipPnpm
 [CmdletBinding()]
 param(
@@ -16,24 +16,23 @@ $source = Split-Path -Parent $MyInvocation.MyCommand.Path
 function Info($m) { Write-Host "[install] $m" }
 function Fail($m) { Write-Host "[install] 失败：$m" -ForegroundColor Red; exit 1 }
 
-# ── 1. 定位 dr-claw ────────────────────────────────────────────────
-function Test-DrClawRoot([string]$dir) {
+# ── 1. 定位 paper-claw ────────────────────────────────────────────────
+function Test-PaperClawRoot([string]$dir) {
   if (-not $dir) { return $false }
   # A stale candidate on a missing drive must not abort the search.
   if (-not (Test-Path -LiteralPath $dir)) { return $false }
-  return (Test-Path (Join-Path $dir "app\dr-claw\server")) -or
-    (Test-Path (Join-Path $dir "app\dr-claw\package.json")) -or
+  return (Test-Path (Join-Path $dir "app\paper-claw\server")) -or
+    (Test-Path (Join-Path $dir "app\paper-claw\package.json")) -or
     (Test-Path (Join-Path $dir "skills-repo\skills.json"))
 }
 if (-not $InstallDir) {
   $candidates = @()
-  if ($env:DR_CLAW_HOME) { $candidates += $env:DR_CLAW_HOME }
+  if ($env:PAPER_CLAW_HOME) { $candidates += $env:PAPER_CLAW_HOME }
   $candidates += @(
-    (Join-Path $env:USERPROFILE "dr-claw-离线版"),
-    (Join-Path $env:USERPROFILE "dr-claw"),
-    (Join-Path $env:USERPROFILE "Downloads\dr-claw-离线版"),
-    (Join-Path $env:USERPROFILE "Desktop\dr-claw-离线版"),
-    "D:\tools\dr-claw", "D:\dr-claw"
+      (Join-Path $env:USERPROFILE "paper-claw"),
+    (Join-Path $env:USERPROFILE "Downloads\paper-claw"),
+    (Join-Path $env:USERPROFILE "Desktop\paper-claw"),
+    "D:\tools\paper-claw", "D:\paper-claw"
   )
   # 再扫一层常见盘符的深层目录（限定深度，避免全盘遍历）
   foreach ($drive in @("B:", "C:", "D:", "E:")) {
@@ -42,22 +41,22 @@ if (-not $InstallDir) {
       try {
         $base = Join-Path $drive $sub
         if (Test-Path $base) {
-          Get-ChildItem $base -Directory -Depth 2 -Filter "*dr-claw*" -ErrorAction SilentlyContinue |
+          Get-ChildItem $base -Directory -Depth 2 -Filter "*paper-claw*" -ErrorAction SilentlyContinue |
             ForEach-Object { $candidates += $_.FullName }
         }
       } catch { }
     }
   }
-  $InstallDir = ($candidates | Where-Object { Test-DrClawRoot $_ } | Select-Object -First 1)
+  $InstallDir = ($candidates | Where-Object { Test-PaperClawRoot $_ } | Select-Object -First 1)
 }
-$rootOk = Test-DrClawRoot $InstallDir
+$rootOk = Test-PaperClawRoot $InstallDir
 if ($rootOk) {
   $InstallDir = (Resolve-Path $InstallDir).Path
-  Info "dr-claw 目录：$InstallDir"
+  Info "paper-claw 目录：$InstallDir"
 } else {
   $InstallDir = ""
-    Write-Host "[install] 技能库随插件自带，无需 dr-claw 即可使用知识库与流水线。" -ForegroundColor Green
-    Write-Host "[install] 只有 paper_claw_ask（交 dr-claw agent 执行）需要本机引擎；有的话重跑一次：-InstallDir ""<解压路径>\dr-claw-离线版""" -ForegroundColor DarkGray
+    Write-Host "[install] 技能库随插件自带，无需 paper-claw 即可使用知识库与流水线。" -ForegroundColor Green
+    Write-Host "[install] 只有 paper_claw_ask（交 paper-claw agent 执行）需要本机引擎；有的话重跑一次：-InstallDir ""<解压路径>\paper-claw""" -ForegroundColor DarkGray
 }
 
 if (-not (Test-Path $ProfileDir)) { Fail "DSH profile 不存在：$ProfileDir" }
@@ -88,9 +87,9 @@ if ($sourcePath -ne $pluginPath) {
 $pkgPath = Join-Path $ProfileDir "package.json"
 $patchPath = Join-Path $ProfileDir "cordis.patch.yml"
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
-Copy-Item $pkgPath "$pkgPath.bak-dshdrclaw-$stamp" -Force
-if (Test-Path $patchPath) { Copy-Item $patchPath "$patchPath.bak-dshdrclaw-$stamp" -Force }
-Info "已备份：package.json / cordis.patch.yml（后缀 .bak-dshdrclaw-$stamp）"
+Copy-Item $pkgPath "$pkgPath.bak-dshpaperclaw-$stamp" -Force
+if (Test-Path $patchPath) { Copy-Item $patchPath "$patchPath.bak-dshpaperclaw-$stamp" -Force }
+Info "已备份：package.json / cordis.patch.yml（后缀 .bak-dshpaperclaw-$stamp）"
 
 $pkg = Get-Content $pkgPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $linkSpec = "link:" + ($PluginDir -replace '\\', '/')
@@ -122,7 +121,7 @@ if (Test-Path $patchPath) {
   config:
     installDir: '$InstallDir'
     port: 3001
-    apiKeyEnv: DR_CLAW_API_KEY
+    apiKeyEnv: PAPER_CLAW_API_KEY
     defaultProvider: codex
     exposeSkills: true
     skillRank: 600
@@ -139,12 +138,12 @@ if (Test-Path $patchPath) {
   name: paper-claw
   config:
     installDir: '$InstallDir'
-    apiKeyEnv: DR_CLAW_API_KEY
+    apiKeyEnv: PAPER_CLAW_API_KEY
     exposeSkills: true
     allowLaunch: false
 "@
   [IO.File]::WriteAllText($patchPath, $block + "`r`n", [Text.UTF8Encoding]::new($false))
-  Info "cordis.patch.yml：新建并写入 dr-claw 配置"
+  Info "cordis.patch.yml：新建并写入 paper-claw 配置"
 }
 
 # ── 3.5 找到 node（PATH 里没有就用 DSH 自带的 runtime）──────────────
@@ -192,8 +191,8 @@ if (-not (Test-Path $linkPath)) {
   Info "node_modules 链接已存在：$linkPath"
 }
 
-# ── 4.5 清掉旧版（dsh-dr-claw）的挂载，避免同一功能被加载两次 ──────
-$legacyKey = "dsh-" + "dr-claw"
+# ── 4.5 清掉旧版（dsh-paper-claw）的挂载，避免同一功能被加载两次 ──────
+$legacyKey = "dsh-" + "paper-claw"
 $legacyLink = Join-Path $nm $legacyKey
 if ($pkg.dependencies -and $pkg.dependencies.PSObject.Properties.Name -contains $legacyKey) {
   $pkg.dependencies.PSObject.Properties.Remove($legacyKey)
@@ -214,9 +213,9 @@ if (Test-Path -LiteralPath $legacyLink) {
 # ── 5. 自检 ────────────────────────────────────────────────────────
 $probe = @"
 // 自检隔离：探针绝不能把 pid 写进真实 state.json
-process.env.DR_CLAW_STATE_DIR = process.env.TEMP + '\\paper-claw-probe-' + Date.now();
+process.env.PAPER_CLAW_STATE_DIR = process.env.TEMP + '\\paper-claw-probe-' + Date.now();
 // 探针也不碰真实的 ~/.dsh/skills：技能链接农场改到同一个临时目录
-process.env.DSH_HOME = process.env.DR_CLAW_STATE_DIR;
+process.env.DSH_HOME = process.env.PAPER_CLAW_STATE_DIR;
 const tools = [], routes = [];
 const services = {
   skills: { registerProvider: (provider) => services.provider = provider },
@@ -252,7 +251,7 @@ Write-Host "  · 10 个工具：status / skills / skill / progress / knowledge /
 if ($rootOk) {
     Write-Host "  · 技能库随插件分发，已链接进 DSH 技能目录，面板「知识库」可按中文意图检索"
 } else {
-    Write-Host "  · 未接 dr-claw 引擎：paper_claw_ask 不可用，其余功能不受影响" -ForegroundColor DarkGray
+    Write-Host "  · 未接 paper-claw 引擎：paper_claw_ask 不可用，其余功能不受影响" -ForegroundColor DarkGray
 }
 Write-Host "  · 面板「模型编队」把四个角色指到 provider 后，「流水线」页可一键跑 文献→选题→实验→写作→审稿"
 Write-Host "  · 在对话里 @paper-claw 说「把这个项目走一遍全流程」，模型会调 paper_claw_pipeline 在后台跑"

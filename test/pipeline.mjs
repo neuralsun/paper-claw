@@ -1,5 +1,5 @@
 /**
- * Pipeline engine test — no network, no DSH, no dr-claw agent.
+ * Pipeline engine test — no network, no DSH, no paper-claw agent.
  *
  * The engine's `chatImpl` seam is what makes this possible: every step's model
  * call is a local stub, so the test proves the *orchestration* (steps, artifacts,
@@ -14,10 +14,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const pluginRoot = join(here, '..')
-const drClawRoot = process.env.DR_CLAW_ROOT ?? join(homedir(), 'dr-claw')
+const paperClawRoot = process.env.PAPER_CLAW_ROOT ?? join(homedir(), 'paper-claw')
 
 const work = mkdtempSync(join(tmpdir(), 'paper-claw-pipeline-'))
-process.env.DR_CLAW_STATE_DIR = work
+process.env.PAPER_CLAW_STATE_DIR = work
 process.env.DSH_HOME = join(work, 'dsh-home')
 
 const load = (relative) => import(pathToFileURL(join(pluginRoot, relative)).href)
@@ -28,7 +28,7 @@ const project = join(work, 'demo-paper')
 mkdirSync(join(project, 'figures'), { recursive: true })
 
 const quietLogger = { info() {}, warn() {} }
-const config = { root: drClawRoot, timeoutMs: 5_000 }
+const config = { root: paperClawRoot, timeoutMs: 5_000 }
 
 /** A document where every role is bound to one stub provider. */
 function documentWithRoles(roleKeys) {

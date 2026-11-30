@@ -463,7 +463,7 @@ citation style, page counting, and author blocks. See
 [references/acm_formatting_specs.md](references/acm_formatting_specs.md), and
 [references/writing_style_guide.md](references/writing_style_guide.md).
 
-**In a Dr. Claw project**, write the paper under `Publication/paper/` (the
+**In a paper-claw project**, write the paper under `Publication/paper/` (the
 `Publication.paper` path in `instance.json`), and take results from
 `Experiment/analysis/` and the selected idea from `Ideation/ideas/selected_idea.txt`.
 

@@ -137,7 +137,7 @@ Before searching online, check if the user already has relevant papers locally:
 Locate the ARIS helper bundle once (reused below for Semantic Scholar and the research wiki):
 
 ```bash
-# Locate the ARIS helper bundle (skills/aris-infra in Dr. Claw; it sits next to
+# Locate the ARIS helper bundle (skills/aris-infra in paper-claw; it sits next to
 # this skill's own folder). Non-fatal: the steps below fall back when it is missing.
 ARIS_INFRA="${ARIS_INFRA:-}"
 if [ ! -f "$ARIS_INFRA/tools/research_wiki.py" ]; then

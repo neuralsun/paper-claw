@@ -20,7 +20,7 @@ Create when missing:
 ```json
 {
   "version": "1.0",
-  "provider": "dr-claw-web",
+  "provider": "paper-claw-web",
   "initializedAt": "<ISO timestamp>"
 }
 ```

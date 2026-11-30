@@ -166,7 +166,7 @@ assert.ok(String(registrations.locale?.dict?.en?.title ?? '').length > 0, 'en di
 registrations.css[0]()
 assert.equal(styleNodes.length, 1, 'stylesheet injected')
 const css = styleNodes[0].textContent
-assert.ok(css.includes('.drc-root'), 'stylesheet defines the console root')
+assert.ok(css.includes('.pc-root'), 'stylesheet defines the console root')
 assert.ok(css.length > 3_000, 'stylesheet is not a stub')
 
 /** Render one registered component and walk the tree to force evaluation. */
@@ -200,9 +200,9 @@ const richStatus = {
   plugin: { name: 'paper-claw', skillsExposed: true, allowLaunch: false },
   loaded: { at: Date.now(), version: '1.4.0', pid: 1, routeCount: 21, routesAt: Date.now(), stale: false },
   runtime: {
-    root: 'B:\\demo\\dr-claw', port: 3001, codex: { model: 'deepseek-v4', baseUrl: 'https://relay/v1', envKey: 'SCOSINE_API_KEY' },
+    root: 'B:\\demo\\paper-claw', port: 3001, codex: { model: 'deepseek-v4', baseUrl: 'https://relay/v1', envKey: 'SCOSINE_API_KEY' },
     env: { PORT: '3001', WORKSPACES_ROOT: 'B:\\demo\\prodect' }, apiKeyConfigured: true, apiKeySource: '面板（state.json）',
-    modelKeyFilled: true, modelKeyHint: 'sk-M…5AG', config: { port: 3001, defaultProvider: 'codex', allowLaunch: false, installDir: 'B:\\demo\\dr-claw', timeoutMs: 600000, skillRank: 600, exposeSkills: true },
+    modelKeyFilled: true, modelKeyHint: 'sk-M…5AG', config: { port: 3001, defaultProvider: 'codex', allowLaunch: false, installDir: 'B:\\demo\\paper-claw', timeoutMs: 600000, skillRank: 600, exposeSkills: true },
   },
   server: { up: true, latencyMs: 12, status: 200 },
   skills: { total: 100, stages: 8 }, // 示例数量，不代表真实技能条数
@@ -240,7 +240,7 @@ const richProgress = {
 }
 const richRuns = {
   runs: [
-    { id: 'abc12345-0000', skill: 'aris-paper-write', project: 'paper', status: 'done', startedAt: Date.now(), durationMs: 65_000, output: '写好了第 4 节', error: '', mode: 'dr-claw' },
+    { id: 'abc12345-0000', skill: 'aris-paper-write', project: 'paper', status: 'done', startedAt: Date.now(), durationMs: 65_000, output: '写好了第 4 节', error: '', mode: 'paper-claw' },
     { id: 'def67890-0000', skill: '', project: 'paper', status: 'running', startedAt: Date.now(), durationMs: 0, output: '', error: '', mode: 'direct' },
   ],
   active: ['def67890-0000'],

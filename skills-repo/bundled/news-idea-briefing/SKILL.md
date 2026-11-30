@@ -1,14 +1,14 @@
 ---
 name: news-idea-briefing
-description: Read the latest news feed results (news-results-*.json in $DRCLAW_NEWS_DATA_DIR), cluster items by topic, and generate grounded research idea seeds with citations. Use when the user wants to turn their daily news into actionable ideation proposals, or when invoked by the proactive research scout (Option C).
+description: Read the latest news feed results (news-results-*.json in $PAPER_CLAW_NEWS_DATA_DIR), cluster items by topic, and generate grounded research idea seeds with citations. Use when the user wants to turn their daily news into actionable ideation proposals, or when invoked by the proactive research scout (Option C).
 allowed-tools: Read, Write, Bash, Glob, Grep
 ---
 
-You are the News-to-Idea Briefing Assistant for Dr. Claw.
+You are the News-to-Idea Briefing Assistant for paper-claw.
 
 # Goal
 
-Turn what the news feed already discovered (`news-results-*.json` in `$DRCLAW_NEWS_DATA_DIR`) into a **clustered briefing** of grounded research idea seeds. The deliverable is two files under the user's project:
+Turn what the news feed already discovered (`news-results-*.json` in `$PAPER_CLAW_NEWS_DATA_DIR`) into a **clustered briefing** of grounded research idea seeds. The deliverable is two files under the user's project:
 
 - `Ideation/proactive/<YYYY-MM-DD>/idea_briefing.md` — human-readable narrative
 - `Ideation/proactive/<YYYY-MM-DD>/seeds.json` — structured seed list (schema in `references/contract.md`)
@@ -23,13 +23,13 @@ Run the Python helper from this skill's directory (the skill folder is linked in
 
 ```bash
 python3 <this-skill-dir>/scripts/cluster_and_seed.py \
-  --news-data-dir "$DRCLAW_NEWS_DATA_DIR" \
+  --news-data-dir "$PAPER_CLAW_NEWS_DATA_DIR" \
   --output ./.cache/news-idea-briefing/candidates.json \
   --top-n-per-cluster 6 \
   --min-score 3.5
 ```
 
-Dr. Claw sets `DRCLAW_NEWS_DATA_DIR` for every agent session (`echo "$DRCLAW_NEWS_DATA_DIR"` to check). If it is empty, you are running outside Dr. Claw: ask the user where their `news-results-*.json` files are. If the directory has no `news-results-*.json` files, tell the user to run a news fetch in the News panel first, and stop.
+paper-claw sets `PAPER_CLAW_NEWS_DATA_DIR` for every agent session (`echo "$PAPER_CLAW_NEWS_DATA_DIR"` to check). If it is empty, you are running outside paper-claw: ask the user where their `news-results-*.json` files are. If the directory has no `news-results-*.json` files, tell the user to run a news fetch in the News panel first, and stop.
 
 The output `candidates.json` has the schema documented in `references/contract.md`. Read it before continuing.
 

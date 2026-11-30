@@ -1,15 +1,15 @@
 {
   "version": 1,
   "generatedAt": "2026-11-29T15:25:38.693Z",
-  "app": "dr-claw offline 1.3.0 (cracked, local)",
+  "app": "paper-claw offline 1.3.0 (cracked, local)",
   "repoRoot": "skills-repo",
-  "description": "dr-claw 专用技能仓库清单（JSON API）。bundled/ 为软件内置技能快照；library/ 为本应用独立用户技能库（个人全局技能已隔离，不会出现在本应用中）。",
+  "description": "paper-claw 专用技能仓库清单（JSON API）。bundled/ 为软件内置技能快照；library/ 为本应用独立用户技能库（个人全局技能已隔离，不会出现在本应用中）。",
   "sources": {
     "bundled": "bundled/",
     "library": "library/"
   },
   "env": {
-    "DR_CLAW_USER_SKILLS_DIR": "./skills-repo/library"
+    "PAPER_CLAW_USER_SKILLS_DIR": "./skills-repo/library"
   },
   "counts": {
     "total": 146,

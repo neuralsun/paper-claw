@@ -16,9 +16,9 @@ $pkgPath = Join-Path $ProfileDir "package.json"
 $patchPath = Join-Path $ProfileDir "cordis.patch.yml"
 
 if ($RestoreBackup) {
-  $pkgBak = Get-ChildItem "$pkgPath.bak-dshdrclaw-*" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  $pkgBak = Get-ChildItem "$pkgPath.bak-dshpaperclaw-*" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
   if ($pkgBak) { Copy-Item $pkgBak.FullName $pkgPath -Force; Info "package.json 已从 $($pkgBak.Name) 还原" }
-  $patchBak = Get-ChildItem "$patchPath.bak-dshdrclaw-*" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  $patchBak = Get-ChildItem "$patchPath.bak-dshpaperclaw-*" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
   if ($patchBak) { Copy-Item $patchBak.FullName $patchPath -Force; Info "cordis.patch.yml 已从 $($patchBak.Name) 还原" }
 }
 
@@ -34,17 +34,17 @@ Info "package.json：bundles 已移除 paper-claw"
 
 if (Test-Path $patchPath) {
   $text = Get-Content $patchPath -Raw -Encoding UTF8
-  $pattern = "(?ms)^# ── dr-claw（本地插件.*?(?=^- id: |\z)"
+  $pattern = "(?ms)^# ── paper-claw（本地插件.*?(?=^- id: |\z)"
   if ($text -match $pattern) {
     $text = [regex]::Replace($text, $pattern, "")
     [IO.File]::WriteAllText($patchPath, $text, [Text.UTF8Encoding]::new($false))
-    Info "cordis.patch.yml：已移除 dr-claw 配置块"
+    Info "cordis.patch.yml：已移除 paper-claw 配置块"
   } elseif ($text -match "(?ms)^- id: paper-claw\r?\n(?:  .*\r?\n)*") {
     $text = [regex]::Replace($text, "(?ms)^- id: paper-claw\r?\n(?:  .*\r?\n)*", "")
     [IO.File]::WriteAllText($patchPath, $text, [Text.UTF8Encoding]::new($false))
-    Info "cordis.patch.yml：已移除 dr-claw 配置行"
+    Info "cordis.patch.yml：已移除 paper-claw 配置行"
   } else {
-    Info "cordis.patch.yml：没有 dr-claw 配置行，跳过"
+    Info "cordis.patch.yml：没有 paper-claw 配置行，跳过"
   }
 }
 
