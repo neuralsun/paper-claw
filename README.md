@@ -42,6 +42,8 @@ paper-claw 把这支队伍做进插件里——**导师定方向，研究生跑�
 
 七页面板，深浅色跟随 DSH 主题：所有颜色从 `currentColor` 与半透明边框推导，不需要额外配置。
 
+概览页把运行数据直接画出来：四个 KPI、编队就绪环、近 12 小时活动折线、技能调用与降级层数条形；卡片带错峰进场，动效在系统「减弱动态效果」下自动关闭。图表全部是内联 SVG，不引入图表库。
+
 <div align="center">
 
 <img src="docs/preview-panel.png" width="49%" alt="paper-claw 面板（浅色）" />
@@ -51,7 +53,7 @@ paper-claw 把这支队伍做进插件里——**导师定方向，研究生跑�
 
 | 页面 | 用途 |
 | --- | --- |
-| 概览 | 版本、运行状态、技能链接情况、常用入口 |
+| 概览 | 四个 KPI、编队就绪环、12 小时活动折线、技能调用榜、运行状态与时间线 |
 | 编队 | 四个角色的 kind / 模型 / base URL / key，一键测连接 |
 | 知识库 | 中文意图搜索技能、按科研阶段浏览、读 SKILL.md 全文、重建技能链接 |
 | 流水线 | 选模板、填项目、看每步用了哪个模型、暂停 / 继续 / 取消 |
@@ -197,10 +199,10 @@ paper-claw/
 node test/smoke.mjs                  # 工具、端点、技能库、降级链、状态文件
 node test/pipeline.mjs               # 模板、暂停 / 恢复 / 取消 / 重启对账
 node test/client.mjs                 # 面板渲染、slot 注册、样式表
-node test/preview-panel.mjs --dark   # 生成面板静态预览 HTML
+node test/render-panel.mjs           # 用假数据把真面板渲染成 HTML（--dark 出深色）
 ```
 
-`node test/preview-*.mjs` 会输出 HTML，浏览器打开即可看样式，不必起 DSH。
+`test/render-panel.mjs` 按 DSH 的方式加载 `client.js`（`__ModuleLoader__.load` → `apply(ctx)`），用迷你 React 跑真实状态与副作用，输出 `test/out/panel.html`；浏览器打开或截图即可看样式，不必起 DSH。
 
 ## 第三方技能
 

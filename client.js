@@ -94,7 +94,8 @@ window.__ModuleLoader__.load({
 
 /* ── layout ─────────────────────────────────────────── */
 .drc-body{display:flex;flex-direction:column;gap:12px}
-.drc-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.drc-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));align-items:start}
+  .drc-charts{align-items:start}
 .drc-grid-2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
 .drc-split{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @container(max-width:520px){.drc-split{grid-template-columns:minmax(0,1fr)}.drc-hero-text p{font-size:11px}}
@@ -300,6 +301,115 @@ window.__ModuleLoader__.load({
 .drc-log div[data-level="ok"]{color:color-mix(in srgb,var(--drc-ok) 82%,currentColor)}
 .drc-log div[data-level="warn"]{color:color-mix(in srgb,var(--drc-warn) 88%,currentColor)}
 
+/* ── v1.6 视觉层：动态图、图表、玻璃卡片 ─────────────── */
+.drc-body{
+  background-image:
+    radial-gradient(60% 40% at 8% -6%,color-mix(in srgb,var(--drc-brand) 11%,transparent),transparent 70%),
+    radial-gradient(55% 38% at 96% 0%,color-mix(in srgb,var(--drc-brand-2) 10%,transparent),transparent 72%);
+  background-repeat:no-repeat}
+.drc-card{
+  background:
+    linear-gradient(180deg,color-mix(in srgb,currentColor 3.5%,transparent),transparent 44%),
+    color-mix(in srgb,currentColor 1.2%,transparent);
+  border:1px solid color-mix(in srgb,var(--drc-line) 78%,transparent);
+  box-shadow:0 1px 2px rgba(16,20,32,.04),inset 0 1px 0 color-mix(in srgb,currentColor 7%,transparent);
+  animation:drc-rise .52s cubic-bezier(.22,.68,.28,1) both;
+  animation-delay:calc(var(--i,0) * 55ms);
+  transition:border-color .18s ease,box-shadow .22s ease,transform .22s cubic-bezier(.22,.68,.28,1)}
+.drc-card:hover{
+  transform:translateY(-1.5px);
+  border-color:color-mix(in srgb,var(--drc-brand) 34%,var(--drc-line));
+  box-shadow:0 10px 26px -18px color-mix(in srgb,var(--drc-brand) 70%,transparent),0 1px 2px rgba(16,20,32,.05)}
+@keyframes drc-rise{from{opacity:0;transform:translateY(7px) scale(.996)}to{opacity:1;transform:none}}
+
+.drc-head:before{animation:drc-head-flow 9s linear infinite;background-size:100% 220%}
+@keyframes drc-head-flow{0%{background-position:0 0}50%{background-position:0 100%}100%{background-position:0 0}}
+.drc-head:after{animation:drc-orbit 14s ease-in-out infinite alternate}
+@keyframes drc-orbit{from{transform:translate(38%,-56%) scale(1)}to{transform:translate(24%,-44%) scale(1.12)}}
+
+.drc-tab{position:relative;transition:background .16s ease,color .16s ease,opacity .16s ease}
+.drc-tab[data-active="1"]:after{
+  content:"";position:absolute;left:8px;right:8px;bottom:1px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--drc-brand),var(--drc-brand-3) 55%,var(--drc-brand-2));
+  box-shadow:0 0 10px -1px color-mix(in srgb,var(--drc-brand) 72%,transparent);
+  animation:drc-tab-in .3s ease-out both}
+@keyframes drc-tab-in{from{transform:scaleX(.3);opacity:0}to{transform:scaleX(1);opacity:1}}
+
+/* KPI 条 */
+.drc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+@container(max-width:640px){.drc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.drc-kpi{position:relative;display:flex;flex-direction:column;gap:3px;padding:10px 11px 9px;border-radius:13px;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--drc-line) 76%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--drc-tone,var(--drc-brand)) 9%,transparent),transparent 68%),color-mix(in srgb,currentColor 1.5%,transparent);
+  animation:drc-rise .55s cubic-bezier(.22,.68,.28,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+.drc-kpi:before{content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--drc-tone,var(--drc-brand)) 78%,transparent),transparent)}
+.drc-kpi[data-tone="ok"]{--drc-tone:var(--drc-ok)}
+.drc-kpi[data-tone="warn"]{--drc-tone:var(--drc-warn)}
+.drc-kpi[data-tone="bad"]{--drc-tone:var(--drc-bad)}
+.drc-kpi[data-tone="info"]{--drc-tone:var(--drc-info)}
+.drc-kpi[data-tone="image"]{--drc-tone:var(--drc-image)}
+.drc-kpi-label{font-size:10px;font-weight:600;letter-spacing:.34px;text-transform:uppercase;opacity:.58}
+.drc-kpi-value{font-size:21px;font-weight:680;line-height:1.15;letter-spacing:-.2px;font-variant-numeric:tabular-nums;
+  color:color-mix(in srgb,var(--drc-tone,var(--drc-brand)) 62%,currentColor)}
+.drc-kpi-sub{font-size:10px;opacity:.6;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+
+/* 迷你折线 */
+.drc-spark{display:block;width:100%;overflow:hidden;color:var(--drc-tone,var(--drc-brand))}
+.drc-spark[data-tone="ok"]{--drc-tone:var(--drc-ok)}
+.drc-spark[data-tone="warn"]{--drc-tone:var(--drc-warn)}
+.drc-spark[data-tone="image"]{--drc-tone:var(--drc-image)}
+.drc-spark-empty{border-radius:6px;background:linear-gradient(90deg,var(--drc-soft),var(--drc-softer),var(--drc-soft));
+  background-size:220% 100%;animation:drc-shimmer 1.9s linear infinite}
+@keyframes drc-shimmer{from{background-position:0 0}to{background-position:-220% 0}}
+.drc-spark-line{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;stroke-dasharray:100;stroke-dashoffset:0;animation:drc-draw 1.15s .12s cubic-bezier(.3,.8,.3,1) both}
+@keyframes drc-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.drc-spark-area{opacity:0;animation:drc-fade .8s .45s ease-out forwards}
+@keyframes drc-fade{to{opacity:1}}
+.drc-spark-dot{fill:currentColor;animation:drc-dot-pulse 2.4s ease-in-out infinite}
+@keyframes drc-dot-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* 环形进度 */
+.drc-ring{position:relative;display:grid;place-items:center;flex:0 0 auto}
+.drc-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.drc-ring-track{fill:none;stroke:var(--drc-line);stroke-width:7}
+.drc-ring-fill{fill:none;stroke-width:7;stroke-linecap:round;
+  stroke:var(--drc-tone,var(--drc-brand));
+  animation:drc-ring-in 1.1s cubic-bezier(.25,.75,.3,1) both}
+@keyframes drc-ring-in{from{stroke-dasharray:0 999}}
+.drc-ring[data-tone="ok"]{--drc-tone:var(--drc-ok)}
+.drc-ring[data-tone="warn"]{--drc-tone:var(--drc-warn)}
+.drc-ring-text{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.drc-ring-text strong{font-size:17px;font-weight:680;font-variant-numeric:tabular-nums}
+.drc-ring-text span{font-size:9.5px;opacity:.6;letter-spacing:.2px}
+
+/* 横向条形 */
+.drc-bars{display:flex;flex-direction:column;gap:6px}
+.drc-bars-row{display:grid;grid-template-columns:minmax(64px,1fr) minmax(40px,30%) 30px;gap:8px;align-items:center;font-size:10.5px;
+  animation:drc-rise .5s cubic-bezier(.22,.68,.28,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+.drc-bars-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.82}
+.drc-bars-track{position:relative;height:6px;border-radius:999px;background:var(--drc-soft);overflow:hidden}
+.drc-bars-track i{display:block;height:100%;border-radius:999px;transform-origin:left;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--drc-brand) 78%,transparent),var(--drc-brand-2));
+  animation:drc-bars-in .85s .1s cubic-bezier(.25,.8,.3,1) both}
+@keyframes drc-bars-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.drc-bars-num{font-variant-numeric:tabular-nums;opacity:.62;text-align:right}
+
+/* 图表区与指标卡 */
+.drc-charts{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:11px}
+@container(max-width:560px){.drc-charts{grid-template-columns:minmax(0,1fr)}}
+.drc-gauge{display:flex;align-items:center;gap:13px}
+.drc-gauge-side{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 auto}
+.drc-legend{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:10px;opacity:.72}
+.drc-legend i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px;vertical-align:1px}
+.drc-statline{display:flex;align-items:baseline;gap:6px;font-size:10.5px;opacity:.72}
+.drc-statline strong{font-size:14px;font-weight:660;opacity:1;font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion:reduce){
+  .drc-card,.drc-kpi,.drc-bars-row,.drc-spark-line,.drc-spark-area,.drc-spark-dot,.drc-ring-fill,.drc-bars-track i,
+  .drc-head:before,.drc-head:after,.drc-tab[data-active="1"]:after,.drc-spark-empty{animation:none!important}
+}
 @media (prefers-reduced-motion:reduce){
   .drc-body,.drc-tab,.drc-card,.drc-item,.drc-imgs img,.drc-btn{animation:none!important;transition:none!important}
   .drc-live:before{animation:none}
@@ -354,6 +464,81 @@ window.__ModuleLoader__.load({
     const Empty = ({ children }) => h('div', { className: 'drc-empty' }, children)
     const Spinner = () => h('span', { className: 'drc-spin' })
 
+    // ── v1.6 图表原子：真实数据驱动的迷你折线 / 环形 / 条形 ──
+    /** 迷你折线：描边进场，末点呼吸；序列不足两个点时显示骨架。 */
+    function Spark({ values, tone = 'brand', height = 30 }) {
+      const series = (values ?? []).filter((value) => Number.isFinite(value))
+      if (series.length < 2) return h('div', { className: 'drc-spark drc-spark-empty', style: { height } })
+      const max = Math.max(...series)
+      const min = Math.min(...series, 0)
+      const span = max - min || 1
+      const step = 100 / (series.length - 1)
+      const flat = max === min
+      const points = series.map((value, index) => [
+        2 + (index * step * 96) / 100,
+        flat ? 56 : 90 - ((value - min) / span) * 76,
+      ])
+      const line = points.map(([x, y]) => x.toFixed(2) + ',' + y.toFixed(2)).join(' ')
+      const last = points[points.length - 1]
+      const gradientId = 'drcSparkFill-' + tone
+      return h('svg', {
+        className: 'drc-spark', viewBox: '0 0 100 100', preserveAspectRatio: 'none',
+        style: { height }, 'data-tone': tone, 'aria-hidden': 'true', focusable: 'false',
+      },
+      h('defs', null,
+        h('linearGradient', { id: gradientId, x1: '0', y1: '0', x2: '0', y2: '1' },
+          h('stop', { offset: '0', stopColor: 'currentColor', stopOpacity: '0.32' }),
+          h('stop', { offset: '1', stopColor: 'currentColor', stopOpacity: '0' }))),
+      h('polygon', { className: 'drc-spark-area', points: '0,100 ' + line + ' 100,100', fill: 'url(#' + gradientId + ')' }),
+      h('polyline', { className: 'drc-spark-line', points: line, pathLength: '100' }),
+      h('circle', { className: 'drc-spark-dot', cx: last[0].toFixed(2), cy: last[1].toFixed(2), r: '2.4' }))
+    }
+
+    /** 环形进度：dasharray 由数值算出，进场动画交给 CSS。 */
+    function Ring({ value, sub, size = 88, tone = 'brand' }) {
+      const percent = Math.max(0, Math.min(100, Number(value) || 0))
+      const radius = 42
+      const circumference = 2 * Math.PI * radius
+      const filled = ((circumference * percent) / 100).toFixed(1)
+      return h('div', { className: 'drc-ring', 'data-tone': tone, style: { width: size, height: size } },
+        h('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true', focusable: 'false' },
+          h('defs', null,
+            h('linearGradient', { id: 'drcRingFill', x1: '0', y1: '0', x2: '1', y2: '1' },
+              h('stop', { offset: '0', stopColor: 'var(--drc-brand)' }),
+              h('stop', { offset: '0.62', stopColor: 'var(--drc-brand-3)' }),
+              h('stop', { offset: '1', stopColor: 'var(--drc-brand-2)' }))),
+          h('circle', { className: 'drc-ring-track', cx: '50', cy: '50', r: radius }),
+          h('circle', {
+            className: 'drc-ring-fill', cx: '50', cy: '50', r: radius,
+            style: { strokeDasharray: filled + ' ' + circumference.toFixed(1), stroke: 'url(#drcRingFill)' },
+          })),
+        h('div', { className: 'drc-ring-text' },
+          h('strong', null, Math.round(percent) + '%'),
+          sub ? h('span', null, sub) : null))
+    }
+
+    /** 横向条形：角色降级层数、技能调用次数这类离散量。 */
+    function Bars({ rows }) {
+      return h('div', { className: 'drc-bars' },
+        (rows ?? []).map((row, index) =>
+          h('div', { key: row.label, className: 'drc-bars-row', style: { '--i': index } },
+            h('span', { className: 'drc-bars-label', title: row.title ?? row.label }, row.label),
+            h('span', { className: 'drc-bars-track' }, h('i', { style: { width: Math.max(2, Math.min(100, Number(row.value) || 0)) + '%' } })),
+            h('span', { className: 'drc-bars-num' }, row.text ?? ''))))
+    }
+
+    /** 时间线按小时分桶，喂给 Spark。 */
+    function hourlyBuckets(events, hours = 12) {
+      const buckets = new Array(hours).fill(0)
+      const now = Date.now()
+      for (const event of events ?? []) {
+        const at = new Date(event && event.at ? event.at : 0).getTime()
+        if (!Number.isFinite(at)) continue
+        const index = hours - 1 - Math.floor((now - at) / 3600000)
+        if (index >= 0 && index < hours) buckets[index] += 1
+      }
+      return buckets
+    }
     function useRemote(path, body, initial) {
       const [data, setData] = useState(initial)
       const [error, setError] = useState('')
@@ -452,9 +637,75 @@ window.__ModuleLoader__.load({
       const pluginOk = Boolean(status)
       const up = Boolean(status?.server?.up)
       const used = Boolean(status?.usage?.used)
+      const ready = models?.health?.ready ?? 0
+      const total = models?.health?.total ?? 0
+      const events = timeline ?? []
+      const activity = hourlyBuckets(events, 12)
+      const counts = events.reduce((acc, event) => {
+        const key = event.kind ?? 'other'
+        acc[key] = (acc[key] ?? 0) + 1
+        return acc
+      }, {})
+      const topSkills = status?.usage?.topSkills ?? []
+      const skillPeak = Math.max(1, ...topSkills.map(([, count]) => Number(count) || 0))
+      const fallbackRows = roles
+        .filter((role) => role.ready)
+        .slice(0, 4)
+        .map((role) => ({ label: role.label, value: Math.min(100, (role.fallbackCount ?? 0) * 25), text: String(role.fallbackCount ?? 0) + ' 层' }))
+
       return h('div', { className: 'drc-body' },
+        h('div', { className: 'drc-kpis' },
+          h('div', { className: 'drc-kpi', 'data-tone': 'info', style: { '--i': 0 } },
+            h('span', { className: 'drc-kpi-label' }, '技能库'),
+            h('strong', { className: 'drc-kpi-value' }, String(status?.skills?.total ?? 0)),
+            h('span', { className: 'drc-kpi-sub' }, String(status?.skills?.stages ?? 0) + ' 个阶段 · 全内置')),
+          h('div', { className: 'drc-kpi', 'data-tone': total > 0 && ready === total ? 'ok' : 'warn', style: { '--i': 1 } },
+            h('span', { className: 'drc-kpi-label' }, '编队就绪'),
+            h('strong', { className: 'drc-kpi-value' }, ready + '/' + total),
+            h('span', { className: 'drc-kpi-sub' }, models?.health?.complete ? '四条链路都在线' : '还有角色没绑定')),
+          h('div', { className: 'drc-kpi', 'data-tone': used ? 'brand' : 'warn', style: { '--i': 2 } },
+            h('span', { className: 'drc-kpi-label' }, '工具调用'),
+            h('strong', { className: 'drc-kpi-value' }, String(status?.usage?.toolTotal ?? 0)),
+            h('span', { className: 'drc-kpi-sub' }, '技能 ' + String(status?.usage?.skillTotal ?? 0) + ' · 派活 ' + String(status?.usage?.ask ?? 0)),
+            h(Spark, { values: activity, tone: 'brand', height: 24 })),
+          h('div', { className: 'drc-kpi', 'data-tone': 'image', style: { '--i': 3 } },
+            h('span', { className: 'drc-kpi-label' }, '出图'),
+            h('strong', { className: 'drc-kpi-value' }, String(status?.usage?.images ?? 0)),
+            h('span', { className: 'drc-kpi-sub' }, up ? '服务在线 ' + String(status?.server?.latencyMs ?? 0) + ' ms' : '服务离线'))),
+
+        h('div', { className: 'drc-charts' },
+          h(Card, {
+            title: '编队健康', sub: 'health', style: { '--i': 4 },
+            right: h(Badge, { t: models?.health?.complete ? 'ok' : 'warn' }, (models?.health?.total ?? 0) + ' 个角色'),
+          },
+            h('div', { className: 'drc-gauge' },
+              h(Ring, { value: total > 0 ? (ready / total) * 100 : 0, sub: '就绪', tone: total > 0 && ready === total ? 'ok' : 'warn' }),
+              h('div', { className: 'drc-gauge-side' },
+                h('div', { className: 'drc-statline' }, '就绪 ', h('strong', null, String(ready)), ' / ' + String(total)),
+                h('div', { className: 'drc-legend' },
+                  h('span', null, h('i', { style: { background: 'var(--drc-advisor)' } }), '导师'),
+                  h('span', null, h('i', { style: { background: 'var(--drc-worker)' } }), '研究生'),
+                  h('span', null, h('i', { style: { background: 'var(--drc-review)' } }), '审稿'),
+                  h('span', null, h('i', { style: { background: 'var(--drc-image)' } }), '画图')),
+                fallbackRows.length > 0
+                  ? h(Bars, { rows: fallbackRows })
+                  : h('p', { className: 'drc-hint' }, '绑定模型后这里显示每条链路的降级层数。')))),
+
+          h(Card, {
+            title: '近 12 小时活动', sub: 'timeline', style: { '--i': 5 },
+            right: h('button', { className: 'drc-btn', 'data-kind': 'ghost', onClick: reloadAll }, t('refresh')),
+          },
+            h(Spark, { values: activity, tone: events.length > 0 ? 'ok' : 'warn', height: 46 }),
+            h('div', { className: 'drc-legend' },
+              h('span', null, h('i', { style: { background: 'var(--drc-worker)' } }), '派活 ' + String(counts.plan ?? 0)),
+              h('span', null, h('i', { style: { background: 'var(--drc-review)' } }), '评审 ' + String(counts.review ?? 0)),
+              h('span', null, h('i', { style: { background: 'var(--drc-info)' } }), '批评 ' + String(counts.critique ?? 0))),
+            topSkills.length > 0
+              ? h(Bars, { rows: topSkills.slice(0, 4).map(([name, count]) => ({ label: name, value: ((Number(count) || 0) / skillPeak) * 100, text: '×' + count })) })
+              : h('p', { className: 'drc-hint' }, '还没有技能调用记录。'))),
+
         h('div', { className: 'drc-grid' },
-          h(Card, { title: '插件状态', right: h(Badge, { t: pluginOk ? 'ok' : 'bad' }, pluginOk ? '已加载' : '未响应') },
+          h(Card, { title: '插件状态', style: { '--i': 6 }, right: h(Badge, { t: pluginOk ? 'ok' : 'bad' }, pluginOk ? '已加载' : '未响应') },
             h('dl', { className: 'drc-kv' },
               h('dt', null, '版本'), h('dd', null, `${status?.version ?? '—'}（运行 ${status?.loaded?.version ?? '—'}）`),
               h('dt', null, '进程'), h('dd', null, `pid ${status?.loaded?.pid ?? '—'} · ${status?.loaded?.routesAt ? `路由 ${status.loaded.routeCount} 个` : '路由未注册'}`),
@@ -463,7 +714,7 @@ window.__ModuleLoader__.load({
             status?.loaded?.stale ? h('div', { className: 'drc-hint' }, '⚠ 运行的是旧版本，重启 DSH 后生效') : null),
 
           h(Card, {
-            title: 'paper-claw 服务',
+            title: 'paper-claw 服务', style: { '--i': 7 },
             right: h(Badge, { t: up ? 'ok' : 'bad' }, up ? `在线 ${status?.server?.latencyMs ?? 0} ms` : '离线'),
           },
             h('dl', { className: 'drc-kv' },
@@ -473,7 +724,7 @@ window.__ModuleLoader__.load({
               h('dt', null, '模型 Key'), h('dd', null, status?.runtime?.modelKeyFilled ? `已填写 ${status.runtime.modelKeyHint}` : '未填写')),
             h('p', { className: 'drc-hint' }, up ? '执行方式：优先走 dr-claw 的 agent（有 CLI/文件权限），失败自动降级为直连模型。' : 'dr-claw 离线时仍可用「直连模型」派活，技能由插件自己的知识库注入。')),
 
-          h(Card, { title: '模型编队', right: h(Badge, { t: models?.health?.complete ? 'ok' : 'warn' }, `${models?.health?.ready ?? 0}/${models?.health?.total ?? 0} 就绪`) },
+          h(Card, { title: '模型编队', style: { '--i': 8 }, right: h(Badge, { t: models?.health?.complete ? 'ok' : 'warn' }, `${models?.health?.ready ?? 0}/${models?.health?.total ?? 0} 就绪`) },
             roles.length === 0 ? h(Empty, null, '打开「模型编队」绑定导师与研究生') : null,
             h('div', { className: 'drc-list', style: { maxHeight: 200 } },
               roles.map((role) =>
@@ -488,19 +739,19 @@ window.__ModuleLoader__.load({
                         : (role.missing || '未绑定'))))
               ))),
 
-          h(Card, { title: '使用证据', right: h(Badge, { t: used ? 'ok' : 'warn' }, used ? '已被调用' : '还没有调用') },
+          h(Card, { title: '使用证据', style: { '--i': 9 }, right: h(Badge, { t: used ? 'ok' : 'warn' }, used ? '已被调用' : '还没有调用') },
             h('dl', { className: 'drc-kv' },
               h('dt', null, '工具调用'), h('dd', null, String(status?.usage?.toolTotal ?? 0)),
               h('dt', null, '技能加载'), h('dd', null, String(status?.usage?.skillTotal ?? 0)),
               h('dt', null, '派活'), h('dd', null, String(status?.usage?.ask ?? 0)),
               h('dt', null, '出图'), h('dd', null, String(status?.usage?.images ?? 0)),
               h('dt', null, '最近'), h('dd', null, time(status?.usage?.lastUsedAt))),
-            (status?.usage?.topSkills ?? []).length > 0
-              ? h('div', { className: 'drc-chips' }, status.usage.topSkills.map(([name, count]) => h('span', { key: name, className: 'drc-chip' }, `${name} ×${count}`)))
+            topSkills.length > 0
+              ? h('div', { className: 'drc-chips' }, topSkills.map(([name, count]) => h('span', { key: name, className: 'drc-chip' }, `${name} ×${count}`)))
               : h('p', { className: 'drc-hint' }, 'DSH 里用 `/技能名` 或让模型读技能，这里就会开始计数。'))),
 
-        h(Card, { title: '动态时间线', right: h('button', { className: 'drc-btn', 'data-kind': 'ghost', onClick: reloadAll }, t('refresh')) },
-          (timeline ?? []).length === 0
+        h(Card, { title: '动态时间线', style: { '--i': 10 }, right: h('button', { className: 'drc-btn', 'data-kind': 'ghost', onClick: reloadAll }, t('refresh')) },
+          events.length === 0
             ? h(Empty, null, '还没有动作。去「导师工作台」让导师巡视一次，或派活给研究生。')
             : h('div', { className: 'drc-list' },
               timeline.map((event) => h('div', { key: `${event.kind}-${event.ref}`, className: 'drc-item' },

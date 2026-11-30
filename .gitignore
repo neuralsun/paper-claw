@@ -6,6 +6,7 @@ build/
 
 # 测试与本地状态
 test/tmp/
+test/out/
 test/preview*.html
 coverage/
 *.log
