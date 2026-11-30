@@ -1,7 +1,7 @@
 {
   "name": "paper-claw",
   "version": "1.7.0",
-  "description": "paper-claw: a multi-model research team inside DeepSeek Harness — a GPT advisor sets direction, a DeepSeek worker executes, a reviewer audits, an image role draws, and a bundled skill library keeps every step grounded. / paper-claw：把 DSH 变成多模型科研编队——导师定方向、研究生干活、审稿人挑错、画图出图，技能全内置，provider 随时换。",
+  "description": "A research crew inside DeepSeek Harness: a GPT advisor sets direction, a DeepSeek worker executes, a reviewer audits, an image role draws. Auto-research rounds, a four-source paper feed, and a bundled skill library.",
   "type": "module",
   "license": "MIT",
   "author": "YG",
@@ -47,16 +47,13 @@
     "dsh-plugin",
     "deepseek-harness",
     "paper-claw",
-    "skills",
     "research",
-    "paper-writing",
-    "multi-model",
-    "llm-router",
-    "panel",
-    "skill-library",
     "auto-research",
     "paper-feed",
+    "multi-model",
+    "paper-writing",
     "figure-generation",
+    "skill-library",
     "topconf"
   ],
   "repository": {
@@ -76,7 +73,8 @@
     "uninstall.ps1",
     "LICENSE",
     "icon.svg",
-    "docs/"
+    "docs/",
+    "README.zh-CN.md"
   ],
   "homepage": "https://github.com/neuralsun/paper-claw#readme"
 }

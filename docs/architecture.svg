@@ -1,198 +1,203 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 700" width="1240" height="700" role="img" aria-label="paper-claw 架构图：入口客户端、插件内核、上游模型三层，动线表示一次科研任务的流向">
-  <title>paper-claw 架构</title>
-  <desc>入口（面板 / 工具 / 流水线 / 技能）→ 插件内核（状态、角色解析、技能注入、调用重试、产物落盘）→ 上游模型（导师 / 研究生 / 审稿人 / 画图）。</desc>
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="paper-claw architecture: you and the paper feed hand work to the auto-research engine, which drives the advisor, worker, reviewer and image roles, and every role writes artifacts back into the project.">
+  <title>paper-claw — animated architecture</title>
+  <desc>You and the paper feed feed the auto-research engine. The engine drives four model roles (advisor, worker, reviewer, image) across rounds. Each role writes Markdown artifacts into paper-claw-pipeline/ and grounded idea seeds into the project.</desc>
+
   <defs>
-    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fbfaf8"/><stop offset="100%" stop-color="#f6f3ee"/>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6C5CE7"/><stop offset="0.55" stop-color="#3D7BE0"/><stop offset="1" stop-color="#1FBFA6"/>
     </linearGradient>
-    <linearGradient id="coreBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fffdfa"/><stop offset="100%" stop-color="#fdf6f0"/>
+    <linearGradient id="flowA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6C5CE7" stop-opacity="0.15"/><stop offset="0.5" stop-color="#6C5CE7" stop-opacity="0.85"/><stop offset="1" stop-color="#3D7BE0" stop-opacity="0.5"/>
     </linearGradient>
-    <filter id="card" x="-12%" y="-12%" width="124%" height="130%">
-      <feDropShadow dx="0" dy="1.2" stdDeviation="2.2" flood-color="#8a7a6a" flood-opacity="0.13"/>
-    </filter>
-    <filter id="core" x="-8%" y="-8%" width="116%" height="118%">
-      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#a4643f" flood-opacity="0.14"/>
+    <linearGradient id="flowB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3D7BE0" stop-opacity="0.2"/><stop offset="0.55" stop-color="#3D7BE0" stop-opacity="0.9"/><stop offset="1" stop-color="#1FBFA6" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="engineFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f4ff"/><stop offset="1" stop-color="#eefbff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6C5CE7" stop-opacity="0.22"/><stop offset="1" stop-color="#6C5CE7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-14%" y="-14%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#3b2f77" flood-opacity="0.12"/>
     </filter>
     <style>
-      .t { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #2c2723; }
-      .serif { font-family: Georgia, "Times New Roman", "Songti SC", serif; }
-      .cap { font-size: 10.5px; letter-spacing: 1.6px; fill: #9a8f84; font-weight: 600; }
-      .h { font-size: 17px; font-weight: 700; }
-      .card-t { font-size: 14px; font-weight: 650; }
-      .sub { font-size: 11.5px; fill: #7d7367; }
-      .row { font-size: 12.5px; }
-      .rowEn { font-size: 11px; fill: #a3968a; }
-      .foot { font-size: 10.5px; fill: #8b8075; }
-      .line { fill: none; stroke: #c9b8a6; stroke-width: 1.1; }
-      .line-accent { fill: none; stroke: #c1653f; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 5 7; animation: march 1.6s linear infinite; }
-      @keyframes march { to { stroke-dashoffset: -24; } }
-      .sweep { animation: sweep 6s ease-in-out infinite; }
-      .sweep-2 { animation: sweep 6s ease-in-out infinite 1.2s; }
-      .sweep-3 { animation: sweep 6s ease-in-out infinite 2.4s; }
-      .sweep-4 { animation: sweep 6s ease-in-out infinite 3.6s; }
-      .sweep-5 { animation: sweep 6s ease-in-out infinite 4.8s; }
-      @keyframes sweep {
-        0%, 8%   { opacity: .62 }
-        14%, 24% { opacity: 1 }
-        40%, 100%{ opacity: .62 }
+      .bg { fill: #ffffff; }
+      .card { fill: #ffffff; stroke: #e7e4f3; stroke-width: 1.1; }
+      .card-soft { fill: #faf9ff; stroke: #ece9f8; stroke-width: 1; }
+      .ink { fill: #171429; }
+      .muted { fill: #726d8c; }
+      .faint { fill: #9a95b3; }
+      .cap { font-size: 10px; letter-spacing: 1.6px; font-weight: 700; fill: #8b86a8; }
+      .h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.2px; }
+      .h2 { font-size: 13px; font-weight: 650; }
+      .body { font-size: 10.5px; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 9.6px; fill: #55507a; }
+      .t { font-family: "Inter", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .flow { fill: none; stroke-linecap: round; stroke-width: 1.7; }
+      .flow-warm { stroke: url(#flowA); stroke-dasharray: 7 11; animation: dash 1.9s linear infinite; }
+      .flow-cool { stroke: url(#flowB); stroke-dasharray: 7 11; animation: dash 1.9s linear infinite; animation-delay: -0.7s; }
+      .flow-back { stroke: #c9c3e6; stroke-width: 1.2; stroke-dasharray: 3 7; animation: dash 2.6s linear infinite reverse; }
+      .pulse { animation: pulse 2.6s ease-in-out infinite; transform-origin: center; }
+      .pulse-a { animation-delay: 0s; }
+      .pulse-b { animation-delay: 0.45s; }
+      .pulse-c { animation-delay: 0.9s; }
+      .pulse-d { animation-delay: 1.35s; }
+      .ring { fill: none; stroke: url(#ink); stroke-width: 2.4; stroke-dasharray: 5 9; animation: spin 9s linear infinite; transform-box: fill-box; transform-origin: center; }
+      .ring-2 { fill: none; stroke: #d9d4f0; stroke-width: 1; }
+      .sheen { animation: sheen 4.4s ease-in-out infinite; }
+      .dot { r: 3.1; }
+      .s-adv { fill: #6C5CE7; }
+      .s-wrk { fill: #3D7BE0; }
+      .s-rev { fill: #e0604f; }
+      .s-img { fill: #f0b429; }
+      .accent-adv { fill: #6C5CE7; }
+      .accent-wrk { fill: #3D7BE0; }
+      .accent-rev { fill: #e0604f; }
+      .accent-img { fill: #f0b429; }
+      @keyframes dash { to { stroke-dashoffset: -36; } }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+      @keyframes sheen { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-warm, .flow-cool, .flow-back, .pulse, .ring, .sheen { animation: none; }
       }
-      .dotPulse { animation: pulse 3.4s ease-in-out infinite; transform-origin: center; }
-      @keyframes pulse { 0%,100% { opacity: .45; r: 4.5 } 50% { opacity: 1; r: 6.4 } }
-      .floaty { animation: floaty 5.5s ease-in-out infinite; }
-      .floaty-2 { animation: floaty 5.5s ease-in-out infinite 1.6s; }
-      @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-2.5px) } }
     </style>
   </defs>
 
-  <rect width="1240" height="700" fill="url(#paper)"/>
+  <rect class="bg" x="0" y="0" width="1200" height="640" rx="18"/>
+  <text class="t cap" x="36" y="40">PAPER-CLAW · RESEARCH CREW</text>
+  <text class="t faint" x="1164" y="40" text-anchor="end" font-size="10">one trigger · many rounds · artifacts on disk</text>
 
-  <!-- 标题 -->
-  <text class="t serif" x="44" y="52" style="font-size:20px;font-weight:700">paper-claw</text>
-  <text class="t cap" x="186" y="52" style="letter-spacing:1.2px">RESEARCH CREW · 科研编队</text>
-  <circle cx="1196" cy="46" r="4" fill="#7a9a5b" class="dotPulse"/>
-  <text class="t foot" x="1186" y="50" text-anchor="end">running</text>
+  <!-- ── you ─────────────────────────────────────────────────────────── -->
+  <g filter="url(#soft)">
+    <rect class="card" x="36" y="208" width="196" height="108" rx="14"/>
+  </g>
+  <rect x="36" y="208" width="5" height="108" rx="2.5" fill="url(#ink)"/>
+  <text class="t h1 ink" x="58" y="240">You</text>
+  <text class="t body muted" x="58" y="260">chat · panel · CLI</text>
+  <text class="t mono" x="58" y="286">@paper-claw</text>
+  <text class="t mono" x="58" y="301" fill="#8b86a8">auto research: &lt;goal&gt;</text>
 
-  <!-- 列标题 -->
-  <text class="t cap" x="96" y="104">ENTRY · 入口</text>
-  <text class="t cap" x="470" y="104">CORE · 插件内核</text>
-  <text class="t cap" x="944" y="104">UPSTREAMS · 上游模型</text>
+  <!-- ── paper feed ──────────────────────────────────────────────────── -->
+  <g filter="url(#soft)">
+    <rect class="card" x="36" y="392" width="196" height="152" rx="14"/>
+  </g>
+  <text class="t cap" x="56" y="418">PAPER FEED</text>
+  <g class="t body muted">
+    <text x="56" y="444">arXiv</text>
+    <text x="56" y="466">HuggingFace</text>
+    <text x="56" y="488">GitHub</text>
+    <text x="56" y="510">Semantic Scholar</text>
+  </g>
+  <circle class="s-wrk pulse" cx="212" cy="440" r="2.6"/>
+  <circle class="s-wrk pulse pulse-b" cx="212" cy="462" r="2.6"/>
+  <circle class="s-wrk pulse pulse-c" cx="212" cy="484" r="2.6"/>
+  <circle class="s-adv pulse pulse-d" cx="212" cy="506" r="2.6"/>
+  <text class="t mono" x="56" y="532" fill="#8b86a8">clusters → idea seeds</text>
 
-  <!-- ── 入口卡片 ── -->
-  <g filter="url(#card)" class="floaty">
-    <rect x="96" y="126" width="232" height="62" rx="10" fill="#ffffff" stroke="#e7ddd1"/>
-    <text class="t card-t" x="114" y="152">控制台面板</text>
-    <text class="t sub" x="114" y="172">七页 · 角色卡 · 进度</text>
+  <!-- ── engine ──────────────────────────────────────────────────────── -->
+  <circle cx="404" cy="322" r="128" fill="url(#glow)"/>
+  <g filter="url(#soft)">
+    <rect x="300" y="216" width="208" height="212" rx="20" fill="url(#engineFill)" stroke="#ded8f5" stroke-width="1.2"/>
   </g>
-  <g filter="url(#card)" class="floaty-2">
-    <rect x="96" y="202" width="232" height="62" rx="10" fill="#ffffff" stroke="#e7ddd1"/>
-    <text class="t card-t" x="114" y="228">工具 paper_claw_*</text>
-    <text class="t sub" x="114" y="248">模型直接调用</text>
-  </g>
-  <g filter="url(#card)" class="floaty" style="animation-delay:2.4s">
-    <rect x="96" y="278" width="232" height="62" rx="10" fill="#ffffff" stroke="#e7ddd1"/>
-    <text class="t card-t" x="114" y="304">后台流水线</text>
-    <text class="t sub" x="114" y="324">模板 · 暂停 · 重启对账</text>
-  </g>
-  <g filter="url(#card)" class="floaty-2" style="animation-delay:3.2s">
-    <rect x="96" y="354" width="232" height="62" rx="10" fill="#ffffff" stroke="#e7ddd1"/>
-    <text class="t card-t" x="114" y="380">DSH 技能 /名字</text>
-    <text class="t sub" x="114" y="400">技能目录直接点名</text>
-  </g>
+  <circle class="ring-2" cx="404" cy="322" r="74"/>
+  <circle class="ring" cx="404" cy="322" r="74"/>
+  <text class="t cap" x="404" y="252" text-anchor="middle">AUTO RESEARCH</text>
+  <text class="t h1 ink" x="404" y="318" text-anchor="middle">rounds</text>
+  <text class="t body muted" x="404" y="338" text-anchor="middle">R1 → R2 → …</text>
+  <text class="t mono" x="404" y="366" text-anchor="middle" fill="#6C5CE7">feeds critiques back</text>
+  <text class="t faint" x="404" y="404" text-anchor="middle" font-size="9.6">pause · resume · cancel</text>
 
-  <!-- ── 内核 ── -->
-  <rect x="404" y="126" width="404" height="330" rx="16" fill="url(#coreBg)" stroke="#dfa887" stroke-opacity="0.85" filter="url(#core)"/>
-  <circle cx="426" cy="152" r="4" fill="#c1653f"/>
-  <text class="t serif" x="440" y="157" style="font-size:16px;font-weight:700">paper-claw 内核</text>
-  <text class="t foot" x="770" y="157" text-anchor="end">单进程 · 与 DSH 同源</text>
-  <line x1="426" y1="172" x2="786" y2="172" stroke="#ead9c9"/>
+  <!-- ── roles ───────────────────────────────────────────────────────── -->
+  <g filter="url(#soft)"><rect class="card" x="572" y="86" width="272" height="86" rx="13"/></g>
+  <rect x="572" y="86" width="5" height="86" rx="2.5" class="accent-adv"/>
+  <text class="t h2 ink" x="592" y="114">Advisor</text>
+  <text class="t body muted" x="592" y="134">direction · task split · weak-claim hunt</text>
+  <text class="t mono" x="592" y="156">strong model</text>
+  <circle class="s-adv pulse" cx="824" cy="104" r="3"/>
 
-  <!-- 五步 -->
-  <g class="sweep">
-    <rect x="426" y="186" width="360" height="36" rx="9" fill="#fdf1e8" stroke="#f0d3bd"/>
-    <circle cx="449" cy="204" r="10" fill="#f6e2d3" stroke="#e6c3a8"/>
-    <text class="t" x="449" y="208" text-anchor="middle" style="font-size:11px;fill:#b3592f;font-weight:700">1</text>
-    <text class="t row" x="470" y="209">状态与凭据</text>
-    <text class="t rowEn" x="770" y="209" text-anchor="end">state &amp; credentials</text>
-  </g>
-  <g class="sweep-2">
-    <rect x="426" y="232" width="360" height="36" rx="9" fill="#fdf1e8" stroke="#f0d3bd"/>
-    <circle cx="449" cy="250" r="10" fill="#f6e2d3" stroke="#e6c3a8"/>
-    <text class="t" x="449" y="254" text-anchor="middle" style="font-size:11px;fill:#b3592f;font-weight:700">2</text>
-    <text class="t row" x="470" y="255">角色解析与降级链</text>
-    <text class="t rowEn" x="770" y="255" text-anchor="end">role resolution &amp; fallback</text>
-  </g>
-  <g class="sweep-3">
-    <rect x="426" y="278" width="360" height="36" rx="9" fill="#fdf1e8" stroke="#f0d3bd"/>
-    <circle cx="449" cy="296" r="10" fill="#f6e2d3" stroke="#e6c3a8"/>
-    <text class="t" x="449" y="300" text-anchor="middle" style="font-size:11px;fill:#b3592f;font-weight:700">3</text>
-    <text class="t row" x="470" y="301">技能按意图注入</text>
-    <text class="t rowEn" x="770" y="301" text-anchor="end">skill retrieval</text>
-  </g>
-  <g class="sweep-4">
-    <rect x="426" y="324" width="360" height="36" rx="9" fill="#fdf1e8" stroke="#f0d3bd"/>
-    <circle cx="449" cy="342" r="10" fill="#f6e2d3" stroke="#e6c3a8"/>
-    <text class="t" x="449" y="346" text-anchor="middle" style="font-size:11px;fill:#b3592f;font-weight:700">4</text>
-    <text class="t row" x="470" y="347">调用 · 超时 · 逐层重试</text>
-    <text class="t rowEn" x="770" y="347" text-anchor="end">call · timeout · retry</text>
-  </g>
-  <g class="sweep-5">
-    <rect x="426" y="370" width="360" height="36" rx="9" fill="#fdf1e8" stroke="#f0d3bd"/>
-    <circle cx="449" cy="388" r="10" fill="#f6e2d3" stroke="#e6c3a8"/>
-    <text class="t" x="449" y="392" text-anchor="middle" style="font-size:11px;fill:#b3592f;font-weight:700">5</text>
-    <text class="t row" x="470" y="393">产物落盘与对账</text>
-    <text class="t rowEn" x="770" y="393" text-anchor="end">artifacts &amp; reconcile</text>
-  </g>
+  <g filter="url(#soft)"><rect class="card" x="572" y="186" width="272" height="86" rx="13"/></g>
+  <rect x="572" y="186" width="5" height="86" rx="2.5" class="accent-wrk"/>
+  <text class="t h2 ink" x="592" y="214">Worker</text>
+  <text class="t body muted" x="592" y="234">runs experiments · drafts · code</text>
+  <text class="t mono" x="592" y="256">cheap, long-output model</text>
+  <circle class="s-wrk pulse pulse-b" cx="824" cy="204" r="3"/>
 
-  <rect x="426" y="416" width="360" height="26" rx="8" fill="#fbf3ec" stroke="#f0dcc9"/>
-  <text class="t foot" x="606" y="433" text-anchor="middle">面板点一下 = 模型调一次工具：同一份状态与同一套端点</text>
+  <g filter="url(#soft)"><rect class="card" x="572" y="286" width="272" height="86" rx="13"/></g>
+  <rect x="572" y="286" width="5" height="86" rx="2.5" class="accent-rev"/>
+  <text class="t h2 ink" x="592" y="314">Reviewer</text>
+  <text class="t body muted" x="592" y="334">novelty score · fatal flaws · rebuttal</text>
+  <text class="t mono" x="592" y="356">strict model</text>
+  <circle class="s-rev pulse pulse-c" cx="824" cy="304" r="3"/>
 
-  <!-- ── 上游卡片 ── -->
-  <g filter="url(#card)" class="floaty-2">
-    <rect x="900" y="126" width="256" height="66" rx="10" fill="#ffffff" stroke="#e7ddd1"/>
-    <text class="t card-t" x="918" y="152">导师 · 大脑</text>
-    <text class="t sub" x="918" y="172">GPT 系 · 定方向 / 拆任务</text>
-  </g>
-  <g filter="url(#card)" class="floaty">
-    <rect x="900" y="206" width="256" height="66" rx="10" fill="#ffffff" stroke="#e7ddd1"/>
-    <text class="t card-t" x="918" y="232">研究生 · 执行</text>
-    <text class="t sub" x="918" y="252">DeepSeek 系 · 跑实验 / 写初稿</text>
-  </g>
-  <g filter="url(#card)" class="floaty-2" style="animation-delay:2.2s">
-    <rect x="900" y="286" width="256" height="66" rx="10" fill="#ffffff" stroke="#e7ddd1"/>
-    <text class="t card-t" x="918" y="312">审稿人 · 质检</text>
-    <text class="t sub" x="918" y="332">Claude 系 · 挑硬伤 / 打回</text>
-  </g>
-  <g filter="url(#card)" class="floaty" style="animation-delay:3s">
-    <rect x="900" y="366" width="256" height="66" rx="10" fill="#ffffff" stroke="#e7ddd1"/>
-    <text class="t card-t" x="918" y="392">画图 · 出图</text>
-    <text class="t sub" x="918" y="412">GPT image / Gemini · 示意图</text>
+  <g filter="url(#soft)"><rect class="card" x="572" y="386" width="272" height="86" rx="13"/></g>
+  <rect x="572" y="386" width="5" height="86" rx="2.5" class="accent-img"/>
+  <text class="t h2 ink" x="592" y="414">Image</text>
+  <text class="t body muted" x="592" y="434">method figure · vector rebuild</text>
+  <text class="t mono" x="592" y="456">GPT image / Gemini image</text>
+  <circle class="s-img pulse pulse-d" cx="824" cy="404" r="3"/>
+
+  <!-- ── outputs ─────────────────────────────────────────────────────── -->
+  <g filter="url(#soft)"><rect class="card" x="906" y="112" width="258" height="196" rx="14"/></g>
+  <text class="t cap" x="928" y="138">ARTIFACTS</text>
+  <text class="t mono" x="928" y="162">paper-claw-pipeline/</text>
+  <g class="t mono" fill="#55507a">
+    <text x="940" y="184">01-survey.md</text>
+    <text x="940" y="204">02-idea.md</text>
+    <text x="940" y="224">03-novelty.md</text>
+    <text x="940" y="244">04-experiment.md</text>
+    <text x="940" y="264">05-draft.md</text>
+    <text x="940" y="284">06-figures.md</text>
+    <text x="940" y="304">07-review.md</text>
   </g>
 
-  <!-- ── 动线：入口 → 内核 ── -->
-  <path class="line" d="M328 157 C 372 157, 372 204, 414 204"/>
-  <path class="line" d="M328 233 C 372 233, 372 250, 414 250"/>
-  <path class="line" d="M328 309 C 372 309, 372 296, 414 296"/>
-  <path class="line" d="M328 385 C 372 385, 372 342, 414 342"/>
-  <circle r="3" fill="#c1653f"><animateMotion dur="3.4s" repeatCount="indefinite" path="M328 157 C 372 157, 372 204, 414 204"/></circle>
-  <circle r="3" fill="#c1653f"><animateMotion dur="3.4s" begin="0.85s" repeatCount="indefinite" path="M328 233 C 372 233, 372 250, 414 250"/></circle>
-  <circle r="3" fill="#c1653f"><animateMotion dur="3.4s" begin="1.7s" repeatCount="indefinite" path="M328 309 C 372 309, 372 296, 414 296"/></circle>
-  <circle r="3" fill="#c1653f"><animateMotion dur="3.4s" begin="2.55s" repeatCount="indefinite" path="M328 385 C 372 385, 372 342, 414 342"/></circle>
+  <g filter="url(#soft)"><rect class="card-soft" x="906" y="340" width="258" height="150" rx="14"/></g>
+  <text class="t cap" x="928" y="366">IDEA SEEDS</text>
+  <text class="t body muted" x="928" y="390">why it matters · how to start</text>
+  <text class="t body muted" x="928" y="410">grounded in cited papers</text>
+  <text class="t mono" x="928" y="438" fill="#1FBFA6">→ feed straight into R1</text>
+  <text class="t faint" x="928" y="464" font-size="9.6">nothing invented, nothing dropped</text>
 
-  <!-- 内核 → 上游 -->
-  <path class="line line-accent" d="M808 204 C 856 204, 856 159, 900 159"/>
-  <path class="line line-accent" d="M808 240 C 856 240, 856 239, 900 239"/>
-  <path class="line line-accent" d="M808 300 C 856 300, 856 319, 900 319"/>
-  <path class="line line-accent" d="M808 340 C 856 340, 856 399, 900 399"/>
-  <circle r="3.2" fill="#a4643f"><animateMotion dur="3.2s" repeatCount="indefinite" path="M808 204 C 856 204, 856 159, 900 159"/></circle>
-  <circle r="3.2" fill="#a4643f"><animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite" path="M808 240 C 856 240, 856 239, 900 239"/></circle>
-  <circle r="3.2" fill="#a4643f"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M808 300 C 856 300, 856 319, 900 319"/></circle>
-  <circle r="3.2" fill="#a4643f"><animateMotion dur="3.2s" begin="2.4s" repeatCount="indefinite" path="M808 340 C 856 340, 856 399, 900 399"/></circle>
+  <!-- ── flows ───────────────────────────────────────────────────────── -->
+  <path class="flow flow-warm" d="M232 262 C 262 262, 268 300, 300 306"/>
+  <path class="flow flow-warm" d="M232 440 C 268 440, 268 360, 300 344"/>
+  <path class="flow flow-cool" d="M508 268 C 540 240, 540 150, 572 132"/>
+  <path class="flow flow-cool" d="M508 300 C 540 292, 540 226, 572 228"/>
+  <path class="flow flow-cool" d="M508 344 C 540 344, 540 330, 572 328"/>
+  <path class="flow flow-cool" d="M508 376 C 540 396, 540 424, 572 428"/>
+  <path class="flow flow-back" d="M844 132 C 876 140, 880 176, 906 190"/>
+  <path class="flow flow-back" d="M844 228 C 876 220, 880 216, 906 216"/>
+  <path class="flow flow-back" d="M844 328 C 876 320, 880 254, 906 244"/>
+  <path class="flow flow-back" d="M844 428 C 876 400, 880 300, 906 272"/>
+  <path class="flow-back" d="M1035 308 L 1035 340" stroke="#c9c3e6" stroke-dasharray="3 7"/>
 
-  <!-- ── 底座：落盘与外部 ── -->
-  <text class="t cap" x="96" y="516">SINKS · 落地</text>
-  <g filter="url(#card)">
-    <rect x="96" y="534" width="346" height="58" rx="10" fill="#ffffff" stroke="#e7ddd1"/>
-    <text class="t card-t" x="114" y="558">&lt;项目&gt;/paper-claw-pipeline/</text>
-    <text class="t sub" x="114" y="578">每步一份 markdown，可增量重跑</text>
-  </g>
-  <g filter="url(#card)">
-    <rect x="462" y="534" width="346" height="58" rx="10" fill="#ffffff" stroke="#e7ddd1"/>
-    <text class="t card-t" x="480" y="558">~/.dsh/skills</text>
-    <text class="t sub" x="480" y="578">技能链接进 DSH，不覆盖你已有的</text>
-  </g>
-  <g filter="url(#card)">
-    <rect x="828" y="534" width="328" height="58" rx="10" fill="#ffffff" stroke="#e7ddd1"/>
-    <text class="t card-t" x="846" y="558">任意 OpenAI 兼容网关</text>
-    <text class="t sub" x="846" y="578">base URL / key / 模型名随时换</text>
-  </g>
-  <path class="line" d="M606 456 C 606 496, 269 496, 269 534"/>
-  <path class="line" d="M606 470 C 606 508, 635 508, 635 534"/>
-  <path class="line" d="M606 456 C 606 512, 992 500, 992 534"/>
-  <circle r="2.8" fill="#b9a892"><animateMotion dur="4.2s" repeatCount="indefinite" path="M606 456 C 606 496, 269 496, 269 534"/></circle>
-  <circle r="2.8" fill="#b9a892"><animateMotion dur="4.2s" begin="1.4s" repeatCount="indefinite" path="M606 470 C 606 508, 635 508, 635 534"/></circle>
-  <circle r="2.8" fill="#b9a892"><animateMotion dur="4.2s" begin="2.8s" repeatCount="indefinite" path="M606 456 C 606 512, 992 500, 992 534"/></circle>
+  <!-- travelling pulses -->
+  <circle class="dot s-adv" r="3.1">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M232 262 C 262 262, 268 300, 300 306"/>
+  </circle>
+  <circle class="dot s-wrk" r="3.1">
+    <animateMotion dur="3.4s" begin="0.6s" repeatCount="indefinite" path="M232 440 C 268 440, 268 360, 300 344"/>
+  </circle>
+  <circle class="dot s-adv" r="3.1">
+    <animateMotion dur="3s" begin="0.2s" repeatCount="indefinite" path="M508 268 C 540 240, 540 150, 572 132"/>
+  </circle>
+  <circle class="dot s-wrk" r="3.1">
+    <animateMotion dur="3.2s" begin="0.9s" repeatCount="indefinite" path="M508 300 C 540 292, 540 226, 572 228"/>
+  </circle>
+  <circle class="dot s-rev" r="3.1">
+    <animateMotion dur="3.6s" begin="1.4s" repeatCount="indefinite" path="M508 344 C 540 344, 540 330, 572 328"/>
+  </circle>
+  <circle class="dot s-img" r="3.1">
+    <animateMotion dur="3.8s" begin="1.9s" repeatCount="indefinite" path="M508 376 C 540 396, 540 424, 572 428"/>
+  </circle>
+  <circle class="dot s-adv" r="2.8">
+    <animateMotion dur="2.6s" begin="0.4s" repeatCount="indefinite" path="M844 132 C 876 140, 880 176, 906 190"/>
+  </circle>
+  <circle class="dot s-img" r="2.8">
+    <animateMotion dur="3.1s" begin="1.2s" repeatCount="indefinite" path="M844 428 C 876 400, 880 300, 906 272"/>
+  </circle>
 
-  <text class="t foot" x="96" y="640">换模型只改一行绑定；某个角色没模型也能跑 —— 降级链会往下试，日志写明每层为什么失败。</text>
-  <text class="t foot" x="96" y="662">四角色、七页面板、六个流水线模板共用一份统计口径：产物在磁盘，证据在每次调用的 attempts 里。</text>
+  <text class="t faint" x="36" y="600" font-size="9.8">every step = one role + one model + one artifact · degrade chain switches model on 429 / 500 / timeout</text>
+  <text class="t faint" x="1164" y="600" text-anchor="end" font-size="9.8">paper-claw · MIT</text>
 </svg>
