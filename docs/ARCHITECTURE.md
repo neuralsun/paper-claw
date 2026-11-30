@@ -1,4 +1,4 @@
-# 架构说明
+﻿# 架构说明
 
 这份文档解释 `paper-claw` 为什么这样分层，以及改代码时哪些边界不能破。
 
@@ -74,7 +74,7 @@ start({template, projectPath, goal})
       for step of steps:
         gate(job)                     // status==='paused' 时每 250ms 轮询
         runStep → callRole(role) → chat 链
-        writeArtifact(projectPath/paper-claw-pipeline/NN-id.md)
+        writeArtifact(projectPath/paper-claw-pipeline/run-<stamp>/NN-id.md)
         persist(job)                  // 每步落盘，断电也有中间态
 ```
 
@@ -82,7 +82,7 @@ start({template, projectPath, goal})
 
 - **一步一角色**：模板里每步声明 `role`，链路解析复用 (a)，所以换 provider 不影响流水线定义。
 - **角色可缺**：该步链路为空或全部失败 → 该步 `skipped`，链条继续；只有「一步都没产出」才整体 `error`。
-- **只写项目内**：产物路径固定 `<projectPath>/paper-claw-pipeline/`，不接受外部路径。
+- **只写项目内**：产物路径固定 <projectPath>/paper-claw-pipeline/run-<时间戳>/，不接受外部路径；每次运行一个目录，重跑不覆盖历史。
 - **单条并发**：`MAX_ACTIVE=1`（外部最多排队到 2），面板与工具共享同一个引擎实例。
 - **重启诚实**：`reconcile()` 在 `apply()` 里把残留的 running/queued/paused 改成 `interrupted`，不假装还在跑。
 - **取消的粒度**：`cancel` 只 abort 当前 HTTP 调用并停止后续步骤；已完成的步骤产出保留。

@@ -1,6 +1,6 @@
-{
+﻿{
   "name": "paper-claw",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "A research crew inside DeepSeek Harness: a GPT advisor sets direction, a DeepSeek worker executes, a reviewer audits, an image role draws. Auto-research rounds, a four-source paper feed, and a bundled skill library.",
   "type": "module",
   "license": "MIT",

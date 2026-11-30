@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Pipeline engine test — no network, no DSH, no paper-claw agent.
  *
  * The engine's `chatImpl` seam is what makes this possible: every step's model
@@ -86,10 +86,12 @@ assert.deepEqual(finishedJob.steps.map((step) => step.status), ['done', 'done', 
 
 const artifactDir = join(project, 'paper-claw-pipeline')
 assert.ok(existsSync(artifactDir), 'artifact directory created inside the project')
-const artifacts = readdirSync(artifactDir).sort()
+assert.ok(finishedJob.runDir.startsWith('run-'), 'job records its run directory')
+const runDir = join(artifactDir, finishedJob.runDir)
+const artifacts = readdirSync(runDir).sort()
 assert.equal(artifacts.length, 3, 'one artifact per step')
 assert.match(artifacts[0], /^01-survey\.md$/, 'artifact names carry order and step id')
-assert.ok(readFileSync(join(artifactDir, artifacts[0]), 'utf8').includes('流水线'), 'artifact has a header')
+assert.ok(readFileSync(join(runDir, artifacts[0]), 'utf8').includes('流水线'), 'artifact has a header')
 
 const persisted = state.findPipeline(started.id)
 assert.ok(persisted, 'job persisted to state.json')
@@ -176,11 +178,104 @@ assert.throws(() => okEngine.start({ template: 'nope', projectPath: project }), 
 assert.throws(() => okEngine.start({ template: 'full', projectPath: '' }), /projectPath/)
 assert.throws(() => okEngine.start({ template: 'full', projectPath: join(work, 'missing-dir') }), /不存在/)
 
-// ── 6) restart reconciliation ──────────────────────────────────────────────
+// ── 6) an empty 200 is a failure, and exactly one retry is allowed ─────────
+const retryProject = join(work, 'retry-paper')
+mkdirSync(retryProject, { recursive: true })
+let emptyRounds = 0
+const emptyThenOk = createPipelineEngine({
+  getConfig: () => config,
+  getDocument: () => documentWithRoles(['advisor', 'worker', 'reviewer']),
+  logger: quietLogger,
+  chatImpl: async () => {
+    emptyRounds += 1
+    // First call mimics a reasoning model that spent the budget thinking.
+    if (emptyRounds === 1) return { ok: true, text: '', finishReason: 'length', reasoningChars: 4_200 }
+    return { ok: true, text: `重试后拿到的正文。${'这部分是有效产出。'.repeat(20)}` }
+  },
+})
+const retryJob = emptyThenOk.start({ template: 'review', projectPath: retryProject })
+const retryDone = await waitFor(() => {
+  const job = emptyThenOk.get(retryJob.id)
+  return job && !['queued', 'running', 'paused'].includes(job.status) ? job : null
+})
+assert.equal(retryDone.status, 'done', `retry rescued the run (${retryDone.error})`)
+const retriedStep = retryDone.steps[0]
+assert.ok(retriedStep.retries >= 1, 'step recorded the retry')
+assert.ok(
+  retriedStep.attempts.some((item) => /空产出/.test(item.error) && item.chars === 0),
+  'the empty answer is recorded as a failed attempt, not as output',
+)
+assert.ok(
+  retriedStep.attempts.some((item) => Number(item.maxTokens) > 6_000),
+  'finish_reason=length doubled the completion budget instead of giving up',
+)
+
+// an engine that only ever returns an empty body must fail honestly
+const alwaysEmpty = createPipelineEngine({
+  getConfig: () => config,
+  getDocument: () => documentWithRoles(['advisor', 'worker', 'reviewer']),
+  logger: quietLogger,
+  chatImpl: async () => ({ ok: true, text: '   \n  ', finishReason: 'length', reasoningChars: 9_000 }),
+})
+const emptyJob = alwaysEmpty.start({ template: 'review', projectPath: retryProject })
+const emptyDone = await waitFor(() => {
+  const job = alwaysEmpty.get(emptyJob.id)
+  return job && !['queued', 'running', 'paused'].includes(job.status) ? job : null
+})
+assert.equal(emptyDone.status, 'error', 'empty-only engine fails instead of reporting done')
+assert.equal(emptyDone.done, 0, 'nothing counted as produced')
+assert.match(emptyDone.error, /空内容|空产出/, `error names the real cause: ${emptyDone.error}`)
+
+// ── 7) a second run does not overwrite the first run's artifacts ───────────
+const firstRunFile = join(runDir, '01-survey.md')
+const firstRunBytes = readFileSync(firstRunFile, 'utf8')
+const rerun = createPipelineEngine({
+  getConfig: () => config,
+  getDocument: () => documentWithRoles(['advisor', 'worker', 'reviewer']),
+  logger: quietLogger,
+  chatImpl: async () => ({ ok: true, text: `第二次跑的正文。${'内容不同。'.repeat(30)}` }),
+})
+const rerunJob = rerun.start({ template: 'idea', projectPath: project })
+const rerunDone = await waitFor(() => {
+  const job = rerun.get(rerunJob.id)
+  return job && !['queued', 'running', 'paused'].includes(job.status) ? job : null
+})
+assert.equal(rerunDone.status, 'done', 'second run completes')
+assert.notEqual(rerunDone.runDir, finishedJob.runDir, 'each run gets its own directory')
+assert.equal(readFileSync(firstRunFile, 'utf8'), firstRunBytes, 'the first run keeps its bytes')
+assert.ok(existsSync(join(artifactDir, rerunDone.runDir, '01-survey.md')), 'the second run writes its own copy')
+
+// ── 8) per-call budget and deadline are capped, not inherited ──────────────
+const callers = await load('lib/callers.js')
+assert.equal(callers.isReasoningModel('deepseek-v4.1-flash-max'), true, 'reasoning model detected')
+assert.equal(callers.isReasoningModel('glm-5.3-flash-low'), false, 'plain model not over-allocated')
+assert.ok(callers.tokenBudgetFor('deepseek-v4.1-flash-max', 6_000) >= 18_000, 'reasoning models get more headroom')
+assert.equal(callers.tokenBudgetFor('glm-5.3-flash-low', 6_000), 6_000, 'plain models keep the base budget')
+
+const generous = { root: paperClawRoot, timeoutMs: 900_000 }
+const seen = { timeout: 0, tokens: 0 }
+const capped = createPipelineEngine({
+  getConfig: () => generous,
+  getDocument: () => documentWithRoles(['advisor']),
+  logger: quietLogger,
+  chatImpl: async (options) => {
+    seen.timeout = Math.max(seen.timeout, options.timeoutMs)
+    seen.tokens = Math.max(seen.tokens, options.maxTokens)
+    return { ok: true, text: `产出。${'正文。'.repeat(80)}` }
+  },
+})
+const cappedJob = capped.start({ template: 'idea', projectPath: project })
+await waitFor(() => {
+  const job = capped.get(cappedJob.id)
+  return job && !['queued', 'running', 'paused'].includes(job.status) ? job : null
+})
+assert.ok(seen.timeout <= 240_000, `one call may not hold a step for 15 minutes (got ${seen.timeout})`)
+
+// ── 9) restart reconciliation ──────────────────────────────────────────────
 state.recordPipeline({ id: 'stale-job', status: 'running', label: '全流程', steps: [], log: [], template: 'full', project: 'x', projectPath: project })
 const repaired = okEngine.reconcile()
 assert.ok(repaired >= 1, 'stale running jobs are reconciled')
 assert.equal(state.findPipeline('stale-job').status, 'interrupted', 'stale job marked interrupted')
 
 rmSync(work, { recursive: true, force: true })
-console.log(`pipeline OK — ${TEMPLATES.length} templates, ${calls} stub calls, artifacts in paper-claw-pipeline/, pause/resume/cancel/reconcile verified`)
+console.log(`pipeline OK — ${TEMPLATES.length} templates, ${calls} stub calls, one artifact dir per run, empty-200 retry + token-budget + per-call deadline caps verified, pause/resume/cancel/reconcile verified`)

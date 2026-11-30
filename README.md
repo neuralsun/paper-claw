@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 <img src="icon.svg" width="104" height="104" alt="paper-claw">
 
@@ -76,7 +76,9 @@ Each role takes a provider + model, and optionally a **fallback chain**. Every a
 - Rounds: 2 by default, up to 6. From round 2 on, the previous round's output is fed back in, and the first thing every round must do is name the three most fatal problems.
 - Lanes: four live columns show who is working, with which model, and how long the step took.
 - Control: pause / resume / cancel take effect immediately; after a DSH restart the run is marked `interrupted` (never faked as running) and history is kept.
-- Record: each run lands in `~/.dsh/paper-claw/autoresearch.json`; every step's output lands in `<project>/paper-claw-pipeline/`.
+- Record: each run lands in `~/.dsh/paper-claw/autoresearch.json`; every step''s output lands in `<project>/paper-claw-pipeline/run-<timestamp>/`, so a rerun never overwrites the previous one.
+- An empty answer is a failure: when a model returns 200 with no body — a reasoner that spent the budget thinking, or a relay that swallowed `content` — the step is marked failed and retried once instead of being recorded as done. The budget is sized per model, and `finish_reason=length` doubles it.
+- One call has a ceiling: 240 s per model call (`stepTimeoutMs`), never the whole run''s wall clock; a failed link falls through to the next model in the chain.
 
 ```
 @paper-claw auto research: push KV-cache compression to workshop level, round 2 fills in ablations
@@ -122,7 +124,7 @@ Six templates, or compose steps yourself:
 
 ```
 <your project>/
-├─ paper-claw-pipeline/     01-survey.md … 07-review.md, one file per step
+├─ paper-claw-pipeline/     run-<timestamp>/01-survey.md … 07-review.md — one folder per run
 ├─ paper/                   your LaTeX, compiled by you
 └─ figures/
 ```

@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 <img src="icon.svg" width="104" height="104" alt="paper-claw">
 
@@ -76,7 +76,9 @@
 - 轮次接力：默认 2 轮，可到 6 轮。第 2 轮起自动把上一轮产出喂回去，并强制先回答「上一轮最致命的 3 个问题」。
 - 角色泳道：面板四列实时显示谁在做什么、用哪个模型、这一步花了多久。
 - 可控：暂停 / 恢复 / 取消都立即生效；DSH 重启后不会假装还在跑，状态标成 `interrupted` 并保留历史。
-- 可查：每次运行写进 `~/.dsh/paper-claw/autoresearch.json`，每轮每步的产出写进 `<项目>/paper-claw-pipeline/`。
+- 可查：每次运行写进 `~/.dsh/paper-claw/autoresearch.json`，每轮每步的产出写进 `<项目>/paper-claw-pipeline/run-<时间戳>/`，重跑不会覆盖上一跑。
+- 空产出算失败：模型返回 200 但没有正文时（推理模型把预算烧在思考里、或中转吞了 content），这一步记为失败并自动重试一次，而不是记成「完成」。预算会按模型能力分档，`finish_reason=length` 时自动翻倍。
+- 单次调用有上限：一次模型调用最多 240 s（`stepTimeoutMs`），不占用整条流水线的墙钟；失败自动沿 fallback 链换模型。
 
 ```
 @paper-claw 自动研究：把 KV cache 压缩这条线推到能投 workshop 的程度，第 2 轮专门补消融
@@ -122,7 +124,7 @@ cache / compression：CacheFlow
 
 ```
 <你的论文项目>/
-├─ paper-claw-pipeline/     01-survey.md … 07-review.md，每步一份
+├─ paper-claw-pipeline/     run-<时间戳>/01-survey.md … 07-review.md，每跑一个目录
 ├─ paper/                   自己组装 LaTeX，编译成 PDF
 └─ figures/
 ```
