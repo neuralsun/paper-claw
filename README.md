@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <img src="icon.svg" width="104" height="104" alt="paper-claw">
 

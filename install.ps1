@@ -1,4 +1,4 @@
-﻿# paper-claw 安装脚本：把本地插件挂进 DSH profile（可反复执行，幂等）。
+# paper-claw 安装脚本：把本地插件挂进 DSH profile（可反复执行，幂等）。
 # 用法：
 #   powershell -ExecutionPolicy Bypass -File install.ps1
 #   powershell -ExecutionPolicy Bypass -File install.ps1 -InstallDir "B:\path\paper-claw"

@@ -1,4 +1,4 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="paper-claw architecture: you and the paper feed hand work to the auto-research engine, which drives the advisor, worker, reviewer and image roles, and every role writes artifacts back into the project.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="paper-claw architecture: you and the paper feed hand work to the auto-research engine, which drives the advisor, worker, reviewer and image roles, and every role writes artifacts back into the project.">
   <title>paper-claw — animated architecture</title>
   <desc>You and the paper feed feed the auto-research engine. The engine drives four model roles (advisor, worker, reviewer, image) across rounds. Each role writes Markdown artifacts into paper-claw-pipeline/ and grounded idea seeds into the project.</desc>
 

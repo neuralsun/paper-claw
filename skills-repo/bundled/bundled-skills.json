@@ -112,6 +112,7 @@
     "optimization/flash-attention",
     "paper-analyzer",
     "paper-image-extractor",
+    "paper-structure-playbook",
     "post-training/openrlhf",
     "post-training/trl-fine-tuning",
     "post-training/verl",

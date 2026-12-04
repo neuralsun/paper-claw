@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Pipeline engine test — no network, no DSH, no paper-claw agent.
  *
  * The engine's `chatImpl` seam is what makes this possible: every step's model

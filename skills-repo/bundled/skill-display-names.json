@@ -249,6 +249,16 @@
         "name": "科学写作",
         "summary": "以完整段落撰写科学论文，先列提纲再成文。"
       }
+    },
+    "paper-structure-playbook": {
+      "zh": {
+        "name": "论文结构总纲（计算机/医学）",
+        "summary": "把实验和想法压成审稿人读得懂的骨架：摘要七句、引言四段、相关工作三线、方法与图公式伪代码、实验与消融、讨论与结论，附投稿前自查表。"
+      },
+      "en": {
+        "name": "Paper structure playbook (CS & medical)",
+        "summary": "Section scaffolding for CS and medical papers with a pre-submission checklist."
+      }
     }
   },
   "version": 1

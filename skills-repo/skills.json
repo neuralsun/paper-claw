@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T15:25:38.693Z",
-  "app": "paper-claw offline 1.3.0 (cracked, local)",
+  "generatedAt": "2026-12-04T00:27:36.022Z",
+  "app": "paper-claw 1.7.2",
   "repoRoot": "skills-repo",
   "description": "paper-claw 专用技能仓库清单（JSON API）。bundled/ 为软件内置技能快照；library/ 为本应用独立用户技能库（个人全局技能已隔离，不会出现在本应用中）。",
   "sources": {
@@ -12,8 +12,8 @@
     "PAPER_CLAW_USER_SKILLS_DIR": "./skills-repo/library"
   },
   "counts": {
-    "total": 146,
-    "shipped": 146
+    "total": 147,
+    "shipped": 147
   },
   "skills": [
     {
@@ -1262,6 +1262,18 @@
       "shipped": true,
       "stage": "阶段: 图片提取",
       "domain": "领域: cs",
+      "origin": "bundled"
+    },
+    {
+      "name": "paper-structure-playbook",
+      "dir": "paper-structure-playbook",
+      "command": "/paper-structure-playbook",
+      "displayName": "论文结构总纲（计算机/医学）",
+      "displayNameEn": "Paper structure playbook (CS & medical)",
+      "description": "计算机与医学技术论文的结构化写作总纲：摘要七句骨架、引言四段与三条贡献、Related Work 三线结构、方法主图文字稿与公式/伪代码规范、实验与消融表骨架、讨论与结论收口，附多阶段 harness agent 与临床数据工作的专属套路及投稿前自查表。",
+      "shipped": true,
+      "stage": "阶段: 论文撰写",
+      "domain": "领域: cs+biomedical",
       "origin": "bundled"
     },
     {

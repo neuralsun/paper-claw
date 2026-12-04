@@ -1,4 +1,4 @@
-﻿# paper-claw 卸载脚本：从 DSH profile 摘掉插件，保留插件目录本体。
+# paper-claw 卸载脚本：从 DSH profile 摘掉插件，保留插件目录本体。
 # 用法：powershell -ExecutionPolicy Bypass -File uninstall.ps1
 [CmdletBinding()]
 param(

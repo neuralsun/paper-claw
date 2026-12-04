@@ -11,6 +11,7 @@
  * 配置来源：profile 的 cordis.patch.yml（基础）+ 面板保存的覆盖项
  * （`~/.dsh/paper-claw/state.json`）。面板改动即时生效，无需重启。
  */
+import { readFileSync } from 'node:fs'
 import { hasSkillManifest, normalizeConfig, resolveRoot } from './lib/config.js'
 import { readModels } from './lib/models.js'
 import { createAutoResearch } from './lib/autoresearch.js'
@@ -30,7 +31,7 @@ export const name = 'paper-claw'
 export const inject = ['tools']
 
 /** Reported by the panel so a stale build is visible at a glance. */
-export const VERSION = '1.7.0'
+export const VERSION = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version
 
 /**
  * Mount the paper-claw bridge.

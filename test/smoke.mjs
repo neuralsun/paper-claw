@@ -10,10 +10,14 @@
  * advisor graceful failure, and the callers' JSON/text extraction.
  */
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+
+/** The published version, so a release bump never breaks the suite. */
+const PKG = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), 'utf8'))
 
 const here = dirname(fileURLToPath(import.meta.url))
 const pluginRoot = join(here, '..')
@@ -102,7 +106,7 @@ function makeCtx() {
 }
 
 const plugin = await load('index.js')
-assert.equal(plugin.VERSION, '1.7.0', 'plugin version')
+assert.equal(plugin.VERSION, PKG.version, 'plugin version')
 assert.equal(plugin.name, 'paper-claw', 'loader identity')
 
 const config = {
@@ -194,8 +198,8 @@ const call = async (path, body = {}) => {
 // ── 4) status: the panel's first paint ─────────────────────────────────────
 const status = await call('status')
 assert.equal(status.status, 200, 'status 200')
-assert.equal(status.body.version, '1.7.0', 'status reports version')
-assert.equal(status.body.loaded.version, '1.7.0', 'load stamp written')
+assert.equal(status.body.version, PKG.version, 'status reports version')
+assert.equal(status.body.loaded.version, PKG.version, 'load stamp written')
 assert.equal(status.body.loaded.pid, process.pid, 'load stamp pid')
 assert.ok(status.body.loaded.routeCount >= expectedRoutes.length, 'route stamp written')
 assert.ok(status.body.skills.total > 50, 'status sees the skill catalog')
