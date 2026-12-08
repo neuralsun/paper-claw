@@ -17,7 +17,7 @@ apply(ctx, rawConfig)
 
 技能暴露走两条路，哪条在目标宿主里可靠就以哪条为准：
 
-1. **harness 技能目录（主路径）**。`lib/skill-links.js` 在 `~/.dsh/skills` 下给每个技能建一条 junction 指向 `skills-repo/.../<name>`，并写一份 `.paper-claw-skills.json` 记录「这些链接是本插件建的」。DSH 自带的 `skill-filesystem` provider 本来就在监听这个目录，所以插件一加载技能就进目录，连重启都不需要；技能里的 `references/`、`scripts/`、`assets/` 相对路径仍然指向原目录，不复制、不改写。重复同步是幂等的，只替换/删除清单里属于本插件的链接，用户自己放进去的技能目录既不会被覆盖也不会被删；`uninstall.ps1` 按清单逐条删。
+1. **harness 技能目录（主路径）**。`lib/skill-links.js` 在 `~/.dsh/skills` 下给每个技能建一条 junction 指向 `skiil-my/.../<name>`，并写一份 `.paper-claw-skills.json` 记录「这些链接是本插件建的」。DSH 自带的 `skill-filesystem` provider 本来就在监听这个目录，所以插件一加载技能就进目录，连重启都不需要；技能里的 `references/`、`scripts/`、`assets/` 相对路径仍然指向原目录，不复制、不改写。重复同步是幂等的，只替换/删除清单里属于本插件的链接，用户自己放进去的技能目录既不会被覆盖也不会被删；`uninstall.ps1` 按清单逐条删。
 2. **原生 provider（可选路径）**。`lib/skills-provider.js` 仍然实现 DSH 的 provider 契约（`list`/`get`，rank 600），能在 profile 级插件里拿到 `skills` 服务时就直接注册。实测某些 composition 下 profile 插件 `ctx.inject(['skills'], …)` 的 fiber 等不到服务就绪（服务挂在更里层的 scope 上），所以这条路只当锦上添花，不作为唯一依赖。
 
 前端是另一个产物：`client.js` 通过 `window.__ModuleLoader__.load({ id, factory })` 加载，`factory(require)` 里只允许 `require('react')`。注册的插槽：
@@ -51,7 +51,7 @@ apply(ctx, rawConfig)
 
 **(b) 知识库**
 
-`knowledge.indexSkills(root)` 按 `skills-repo/skills.json` 的 mtime 缓存索引；`searchSkills` 先用元数据打分（名字 8、显示名 5、阶段/领域 3、描述 2），再用缓存正文补齐剩余名额（每次 1 分）。中文没有空格，所以 tokenize 会保留整段、展开 2/3 字 n-gram，再过一张领域同义词表（`示意图 → figure/diagram/schematic`），否则中文意图永远打不中英文技能正文。
+`knowledge.indexSkills(root)` 按 `skiil-my/skills.json` 的 mtime 缓存索引；`searchSkills` 先用元数据打分（名字 8、显示名 5、阶段/领域 3、描述 2），再用缓存正文补齐剩余名额（每次 1 分）。中文没有空格，所以 tokenize 会保留整段、展开 2/3 字 n-gram，再过一张领域同义词表（`示意图 → figure/diagram/schematic`），否则中文意图永远打不中英文技能正文。
 
 **(c) 派活**
 
@@ -151,7 +151,7 @@ start({projectPath, goal, rounds, template})
 
 1. 面板不新增第二条执行路径：要跑东西，要么转给本地运行时的 `/api/agent`，要么统一 `callers.chat`；论文动态只读网络、不产生模型调用。
 2. 角色名固定四个（`advisor` / `worker` / `reviewer` / `image`），自动研究的泳道也常量于此；新增的应该是 provider，不是角色。
-3. 技能正文来自 `skills-repo/`：插件自带一份（`skills.json` + 每个技能一份 `SKILL.md`），解析顺序是先插件目录、再 `installDir` / `PAPER_CLAW_HOME` / `~` 下的 paper-claw 目录，所以装了引擎就能指向更新的一份。暴露给 DSH 的方式是链接，不是拷贝。
+3. 技能正文来自 `skiil-my/`：插件自带一份（`skills.json` + 每个技能一份 `SKILL.md`），解析顺序是先插件目录、再 `installDir` / `PAPER_CLAW_HOME` / `~` 下的 paper-claw 目录，所以装了引擎就能指向更新的一份。暴露给 DSH 的方式是链接，不是拷贝。
 4. 对 `~/.dsh/skills` 的写入只增删 `.paper-claw-skills.json` 清单里属于本插件的条目，用户目录永不覆盖。
 5. 任何「缺模型」的路径都必须给出人能读懂的原因（`missing` / `keyless` / `attempts`），不允许静默返回空。
 6. 前端不引入构建依赖，所有样式进 `client.js` 的 `CSS` 字符串，靠 `currentColor` 与半透明边框适配明暗主题。

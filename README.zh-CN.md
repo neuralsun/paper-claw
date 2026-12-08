@@ -140,7 +140,7 @@ git clone https://github.com/neuralsun/paper-claw.git "$HOME\plugins\paper-claw"
 powershell -ExecutionPolicy Bypass -File "$HOME\plugins\paper-claw\install.ps1" -SkipPnpm
 ```
 
-脚本做三件事：注册本地插件、把技能链接进 `~/.dsh/skills`、跑一次自检。技能库随包自带（`skills-repo/`），不依赖任何外部目录。装完**重启 DSH**，右侧栏出现 paper-claw 图标。
+脚本做三件事：注册本地插件、把技能链接进 `~/.dsh/skills`、跑一次自检。技能库随包自带（`skiil-my/`），不依赖任何外部目录。装完**重启 DSH**，右侧栏出现 paper-claw 图标。
 
 已有 pnpm 环境可去掉 `-SkipPnpm`。挂进 workspace 的 `dependencies`：`"paper-claw": "link:C:/Users/<you>/plugins/paper-claw"`。卸载：`uninstall.ps1 -RestoreBackup`。macOS / Linux 目录同为 `~/plugins/paper-claw`，`install.ps1` 在 `pwsh` 下执行。
 
@@ -249,7 +249,7 @@ node test/render-panel.mjs           # 用假数据把真面板渲染成 HTML（
 
 包内有两套第三方技能，版权归各自作者，随包分发保持原许可：
 
-- [`Yuan1z0825/nature-skills`](https://github.com/Yuan1z0825/nature-skills) —— Apache-2.0，医学/生物医学写作全流程。许可与来源见 `skills-repo/bundled/NATURE-SKILLS-LICENSE.txt` 与 `NATURE-SKILLS-NOTICE.md`。
+- [`Yuan1z0825/nature-skills`](https://github.com/Yuan1z0825/nature-skills) —— Apache-2.0，医学/生物医学写作全流程。许可与来源见 `skiil-my/bundled/NATURE-SKILLS-LICENSE.txt` 与 `NATURE-SKILLS-NOTICE.md`。
 - [`neuralsun/topconf-figure-skill`](https://github.com/neuralsun/topconf-figure-skill) —— MIT，顶会方法主图的画法与质量门。
 
 为控制包体，只内置技能正文与 `references/`、`scripts/`，示例图片、PDF、PPT 与上游测试夹具未打包。
@@ -279,6 +279,6 @@ node test/render-panel.mjs           # 用假数据把真面板渲染成 HTML（
 
 ---
 
-技能库**随插件分发**：`skills-repo/` 一起打包，装好就能检索、就能 `/技能名` 调用，不需要另装引擎。
+技能库**随插件分发**：`skiil-my/` 一起打包，装好就能检索、就能 `/技能名` 调用，不需要另装引擎。
 
 MIT © 2026 YG · [LICENSE](LICENSE) · 问题与建议走 [Issues](https://github.com/neuralsun/paper-claw/issues) · [English README](README.md)

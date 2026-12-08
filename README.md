@@ -140,7 +140,7 @@ git clone https://github.com/neuralsun/paper-claw.git "$HOME\plugins\paper-claw"
 powershell -ExecutionPolicy Bypass -File "$HOME\plugins\paper-claw\install.ps1" -SkipPnpm
 ```
 
-The script registers the plugin, links the bundled skills into `~/.dsh/skills`, and runs a self-check. The skill library ships with the package (`skills-repo/`), so nothing external is needed. Restart DSH afterwards and the paper-claw icon appears in the right sidebar.
+The script registers the plugin, links the bundled skills into `~/.dsh/skills`, and runs a self-check. The skill library ships with the package (`skiil-my/`), so nothing external is needed. Restart DSH afterwards and the paper-claw icon appears in the right sidebar.
 
 Drop `-SkipPnpm` if pnpm is already available. To pin it inside a workspace: `"paper-claw": "link:C:/Users/<you>/plugins/paper-claw"`. Uninstall with `uninstall.ps1 -RestoreBackup`. On macOS / Linux the path is `~/plugins/paper-claw` and `install.ps1` runs under `pwsh`.
 
@@ -249,7 +249,7 @@ node test/render-panel.mjs   # render the real panel to HTML (--dark, --tab news
 
 Two third-party libraries ship inside the package; copyright stays with their authors and the original licenses are kept:
 
-- [`Yuan1z0825/nature-skills`](https://github.com/Yuan1z0825/nature-skills) — Apache-2.0, medical / biomedical writing workflows. License and provenance: `skills-repo/bundled/NATURE-SKILLS-LICENSE.txt`, `NATURE-SKILLS-NOTICE.md`.
+- [`Yuan1z0825/nature-skills`](https://github.com/Yuan1z0825/nature-skills) — Apache-2.0, medical / biomedical writing workflows. License and provenance: `skiil-my/bundled/NATURE-SKILLS-LICENSE.txt`, `NATURE-SKILLS-NOTICE.md`.
 - [`neuralsun/topconf-figure-skill`](https://github.com/neuralsun/topconf-figure-skill) — MIT, how to draw a top-conference method figure and gate it.
 
 To keep the package small, only skill bodies plus `references/` and `scripts/` are bundled; sample images, PDFs, slides and upstream test fixtures are not.
@@ -279,6 +279,6 @@ Yes. Keys are never committed and never travel with the repo — they live only 
 
 ---
 
-The skill library **ships with the plugin** (`skills-repo/`), so search and `/skill-name` work immediately after install — no separate engine required.
+The skill library **ships with the plugin** (`skiil-my/`), so search and `/skill-name` work immediately after install — no separate engine required.
 
 MIT © 2026 YG · [LICENSE](LICENSE) · ideas and bugs → [Issues](https://github.com/neuralsun/paper-claw/issues) · [中文说明](README.zh-CN.md)

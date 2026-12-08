@@ -1,6 +1,6 @@
 # 把 paper-claw 交给同事
 
-这份文件是分享给别人时的检查表。**压缩包本身就能用**：插件代码、七页面板、10 个工具、技能库（`skills-repo/`，约 10 MB）都在里面，不需要再装别的引擎。
+这份文件是分享给别人时的检查表。**压缩包本身就能用**：插件代码、七页面板、10 个工具、技能库（`skiil-my/`，约 10 MB）都在里面，不需要再装别的引擎。
 
 ## 对方需要什么
 
@@ -23,7 +23,7 @@ powershell -ExecutionPolicy Bypass -File "$HOME\plugins\paper-claw\install.ps1" 
 # 3) 重启 DSH，然后在「接口」「编队」页配模型
 ```
 
-自检里 `skills` 应当是一个大于 50 的数——技能来自压缩包里的 `skills-repo/`。如果是 0，说明 `skills-repo/` 没被解压出来，检查解压层级（应当是 `plugins\paper-claw\skills-repo\skills.json`）。
+自检里 `skills` 应当是一个大于 50 的数——技能来自压缩包里的 `skiil-my/`。如果是 0，说明 `skiil-my/` 没被解压出来，检查解压层级（应当是 `plugins\paper-claw\skiil-my\skills.json`）。
 
 ## 别把这些一起发出去
 

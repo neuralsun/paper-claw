@@ -23,7 +23,7 @@ function Test-PaperClawRoot([string]$dir) {
   if (-not (Test-Path -LiteralPath $dir)) { return $false }
   return (Test-Path (Join-Path $dir "app\paper-claw\server")) -or
     (Test-Path (Join-Path $dir "app\paper-claw\package.json")) -or
-    (Test-Path (Join-Path $dir "skills-repo\skills.json"))
+    (Test-Path (Join-Path $dir "skiil-my\skills.json"))
 }
 if (-not $InstallDir) {
   $candidates = @()
