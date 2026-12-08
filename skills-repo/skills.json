@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T00:27:36.022Z",
+  "generatedAt": "2026-12-08T10:52:39.188Z",
   "app": "paper-claw 1.7.2",
   "repoRoot": "skills-repo",
   "description": "paper-claw 专用技能仓库清单（JSON API）。bundled/ 为软件内置技能快照；library/ 为本应用独立用户技能库（个人全局技能已隔离，不会出现在本应用中）。",
@@ -12,8 +12,9 @@
     "PAPER_CLAW_USER_SKILLS_DIR": "./skills-repo/library"
   },
   "counts": {
-    "total": 147,
-    "shipped": 147
+    "total": 148,
+    "shipped": 147,
+    "library": 1
   },
   "skills": [
     {
@@ -1779,6 +1780,19 @@
       "stage": "阶段: 论文撰写",
       "domain": "领域: biomedical",
       "origin": "bundled"
+    },
+    {
+      "name": "ei-conference-paper",
+      "dir": "ei-conference-paper",
+      "command": "/ei-conference-paper",
+      "displayName": "EI会议论文与返修",
+      "displayNameEn": "EI conference paper and revision",
+      "description": "基于真实代码与实验记录的EI会议写作、逐点返修、成本补证和终稿交付；录用与EI检索分开记录。",
+      "shipped": false,
+      "stage": "阶段: 投稿返修",
+      "domain": "领域: 通用",
+      "origin": "library",
+      "sourceUrl": "https://github.com/neuralsun/ei-conference-paper"
     }
   ]
 }

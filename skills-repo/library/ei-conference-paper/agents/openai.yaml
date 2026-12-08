@@ -1,0 +1,4 @@
+interface:
+  display_name: "EI会议论文与返修"
+  short_description: "面向EI会议论文的证据组织、逐点返修、真实实验补证与终稿代码交付"
+  default_prompt: "请用 $ei-conference-paper，根据现有稿件、审稿意见和实验记录推进本轮EI会议投稿或返修。"

@@ -20,12 +20,13 @@
     "@deepseek-ai/cordis": "^4.0.1"
   },
   "scripts": {
-    "test": "node test/smoke.mjs && node test/client.mjs && node test/pipeline.mjs && node test/agents.mjs",
+    "test": "node test/smoke.mjs && node test/client.mjs && node test/pipeline.mjs && node test/agents.mjs && node test/ei-conference-skill.mjs",
     "test:server": "node test/smoke.mjs",
     "test:client": "node test/client.mjs",
     "test:pipeline": "node test/pipeline.mjs",
     "test:agents": "node test/agents.mjs",
-    "render": "node test/render-panel.mjs"
+    "render": "node test/render-panel.mjs",
+    "test:skills": "node test/ei-conference-skill.mjs"
   },
   "dsh": {
     "bundle": {

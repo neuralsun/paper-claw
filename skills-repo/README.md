@@ -17,3 +17,11 @@
 | `CLAUDE_CONFIG_DIR` | claude 会话使用 app\.claude-home，不读 ~/.claude（个人技能不可见） |
 
 个人仓库只读不写，本应用永不修改它们。
+
+## 应用技能：EI会议论文与返修
+
+- 目录：`library/ei-conference-paper/`，通过 `skills.json` 注册，保留内置快照不变。
+- 命令：`/ei-conference-paper`；可搜索“EI会议”“投稿返修”。
+- 功能：版本身份、意见台账、实验/成本补证、差异高亮、终稿与代码交付。
+- 包含参考材料、返修台账和交接模板；来源：[独立技能仓库](https://github.com/neuralsun/ei-conference-paper)，MIT许可。
+- 仅加入本应用技能库，不修改个人全局技能或模型配置，不启动付费实验。
